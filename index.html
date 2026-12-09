@@ -32,7 +32,7 @@ main{padding-bottom:calc(var(--bandh) + env(safe-area-inset-bottom))}
 /* 기본(스크립트 없음·정지 화면): 흐름 배치 */
 html:not(.js) #band,html:not(.js) #panel,html:not(.js) .lb.t-btn,html:not(.js) input.lb,html:not(.js) .lb.row12,html:not(.js) .lb:has([data-dyn="trans"]){display:none}
 html:not(.js) main{padding-bottom:0}
-.sc{position:relative;padding:28px 16px;border-top:2px solid var(--ink)}
+.sc{position:relative;padding:28px max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left));border-top:2px solid var(--ink)}
 .sc[data-kind="nz"]{display:none}
 .pin{position:relative;max-width:960px;margin:0 auto}
 .st-h{font-size:clamp(26px,5vw,44px)} .st-f{font-family:var(--fm);font-weight:500;margin-right:.4em}
@@ -120,7 +120,7 @@ html.js:not(.flow) .sc[data-pin="0"]:not(#ledger) .cue{position:sticky;top:calc(
 @media (max-width:720px){html.js:not(.flow) .sc[data-pin="0"]:not(#ledger) .cue{top:calc(100svh - var(--bandh) - 20svh);margin:0;width:auto}}
 html.flow .card .ring{background:var(--ink)}
 /* 정지 화면 모드 */
-html.flow .sc{padding:22px 12px} html.flow .pin{pointer-events:auto}
+html.flow .sc{padding:22px max(12px,env(safe-area-inset-right)) 22px max(12px,env(safe-area-inset-left))} html.flow .pin{pointer-events:auto}
 html.flow .lb.onfig{position:absolute;left:0;top:0;margin:0}
 .figwrap{position:relative;margin:6px 0 10px}
 .lb[hidden]{display:none!important}
