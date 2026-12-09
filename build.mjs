@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import * as D from './src/data.mjs';
 import { LABELS, ALT } from './src/labels.mjs';
+const LOG = readFileSync(new URL('./research/listening-log.md', import.meta.url), 'utf8');
 const src = f => readFileSync(new URL('./src/' + f, import.meta.url), 'utf8');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const len = s => Array.from(s).length;
@@ -49,7 +50,7 @@ const slotsTbl = () => `<table><caption class="sr">송신 제원표 스물아홉
 const basis = id => { const a = D.ITEMS.filter(i => i.c.includes(id)).map(i => '대장 ' + i.n), b = D.SLOTS.filter(s => s.c.includes(id)).map(s => '제원 ' + s.n); return a.concat(b).join(' · ') || '—'; };
 const det = [];
 det.push(`<div id="det-items" hidden><h3>주파수 대장</h3>${D.ITEMS.map(it => `<details><summary><b>${it.n}. ${esc(it.name)}</b> ${esc(it.v)} ${vd(it.vd)}</summary><p>원래 항목: ${esc(it.orig)}<br>판정 사유: ${esc(it.why)}</p><ul>${it.c.map(id => { const c = D.CARDS.find(x => x.id === id); return `<li><a class="kr" href="#${id}">${id}</a> ${esc(c.title)} — ${esc(c.org)} · ${esc(c.date)} · 열람 ${R.date}<br><span class="url">${esc(c.url)}</span></li>`; }).join('')}</ul></details>`).join('')}</div>`);
-det.push(`<div id="det-cmp" hidden><h3>청취 일지와 카드</h3><table><thead><tr><th>항목</th><th>청취 일지(기억)</th><th>카드(조사)</th><th>상태</th></tr></thead><tbody>${D.ITEMS.map(it => `<tr><th scope="row">${it.n}. ${esc(it.name)}</th><td>${esc(it.mem)}</td><td>${esc(it.card)}</td><td>${it.cmp === 'same' ? '겹침' : it.cmp === 'diff' ? '어긋남: ' + esc(it.fx) : it.cmp === 'label' ? '표기 다름(틈 0)' : '기억 없음'}</td></tr>`).join('')}</tbody></table></div>`);
+det.push(`<div id="det-cmp" hidden><h3>청취 일지와 카드</h3><table><thead><tr><th>항목</th><th>청취 일지(기억)</th><th>카드(조사)</th><th>상태</th></tr></thead><tbody>${D.ITEMS.map(it => `<tr><th scope="row">${it.n}. ${esc(it.name)}</th><td>${esc(it.mem)}</td><td>${esc(it.card)}</td><td>${it.cmp === 'same' ? '겹침' : it.cmp === 'diff' ? '어긋남: ' + esc(it.fx) : it.cmp === 'label' ? '표기 다름(틈 0)' : '기억 없음'}</td></tr>`).join('')}</tbody></table><details><summary>청취 일지 전문(조회 전에 적고 고치지 않음)</summary><pre class="log">${esc(LOG)}</pre></details></div>`);
 for (const c of D.CARDS.slice(0, 12)) det.push(`<div id="det-${c.id}" hidden><h3>${c.id} 뒷면</h3><p><b>${esc(c.title)}</b><br>${esc(c.org)} · ${c.grade}등급<br><span class="url">${esc(c.url)}</span><br>${esc(c.date)} · 열람 ${R.date}<br>근거가 된 칸: ${basis(c.id)}</p><p><a class="kr" href="#${c.id}">철에서 보기</a></p></div>`);
 det.push(`<div id="det-chan" hidden><h3>채널 성적표</h3><p>시험 Global-MMLU(42개 언어) · zero-shot · 적응형 사고 · max effort · 같은 모델의 영어 점수 대비 % · 측정 주체 Anthropic(개발사 발표) ${cards(['K05'])}<br>1%p 미만의 차는 측정 잡음입니다. 차단·무응답 문항(최대 1.7%)은 빠져 있습니다.</p><table><thead><tr><th>언어</th><th>영어 대비</th></tr></thead><tbody>${D.LANGS.map(l => `<tr><th scope="row">${esc(l.ko)} <small lang="en">${esc(l.en)}</small></th><td>${l.score}%</td></tr>`).join('')}</tbody></table></div>`);
 det.push(`<div id="det-term" hidden><h3>단자 목록</h3><p>형식상 연결 가능(Anthropic 제공 도구 11종) ${cards(['K09'])}</p><ul>${D.TOOLS.map(t => `<li><b>${esc(t.ko)}</b> <small lang="en">${esc(t.en)}</small> · ${t.side} — ${esc(t.does)} · 오늘 밤 같은 설비인지 확인 불가</li>`).join('')}</ul><p>중계소 단자 14곳 ${cards(['K01', 'K19'])}</p><ul>${D.RELAYS.map(r => `<li lang="en">${esc(r)}</li>`).join('')}</ul><p>오늘 밤 꽂힌 회선(이 세션에서 실제로 쓴 것, ${vd('feel')}): ${D.TONIGHT.map(t => esc(t[0]) + (t[1] ? '(조사에 씀)' : '')).join(' · ')}</p></div>`);
@@ -76,7 +77,7 @@ function section(sc) {
 }
 function ledger(attrs) {
   const rec = (k, v, n) => `<div><dt>${k}</dt><dd${n ? ` data-n="${n}"` : ''}>${v}</dd></div>`;
-  const dynr = (k, key, u) => `<div><dt>${k}</dt><dd><span data-n="page" data-dyn="${key}">—</span>${u || ''}</dd></div>`;
+  const dynr = (k, key, u) => `<div><dt>${k}</dt><dd><b class="fz" aria-hidden="true">—</b><span class="sr" data-n="page" data-dyn="${key}">—</span>${u || ''}</dd></div>`;
   return `<section ${attrs} aria-labelledby="h-ledger"><div class="pin"><div class="ldg tbl">
 <h2 class="st-h" id="h-ledger">확인증 철</h2>
 <p class="lhead">조사일 <b data-n="record">${R.date}</b> · 오늘 밤 듣는 당신에게는 이미 지난 전파일 수 있습니다. · 목표 ${R.goal}장에 모자람 없음: 채택 <b data-n="record">${R.adopted}</b>장(1등급 ${R.grade.g1} · 2등급 ${R.grade.g2} · 3등급 ${R.grade.g3}). 문서는 같은 주소의 마크다운 판으로도 열었습니다.</p>

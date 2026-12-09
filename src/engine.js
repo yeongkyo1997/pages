@@ -10,7 +10,7 @@ const def = (id, o) => { DEF[id] = o; };
 const LAY = [{ n: 'far', k: .5 }, { n: 'mid', k: 1 }, { n: 'near', k: 1.6 }];
 const env = { E, kick: k => { const t0 = E.kicks[k]; return t0 == null ? null : E.t - t0; } };
 const live = msg => { const el = $('#live'); if (el) { el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 30); } };
-const dyn = (k, v) => { for (const el of $$('[data-dyn="' + k + '"]')) if (el.textContent !== String(v)) el.textContent = v; };
+const dyn = (k, v) => { v = String(v); for (const el of $$('[data-dyn="' + k + '"]')) if (el.textContent !== v) { const n0 = el.textContent.length; el.textContent = v; if (n0 !== v.length) { const lb = el.closest('.lb'); if (lb) lb._dirty = 1; } } };
 const bandOf = f => f < 91.1 ? 0 : f < 99.1 ? 1 : f < 105 ? 2 : 3;
 
 function setup() {
@@ -72,7 +72,7 @@ function tick(now) {
 }
 function update(dt) {
   const y = E.y, H = E.H; E.pending = false;
-  for (const s of SCN) { const near = (s.top - y) < H * 1.3 && (s.top + s.h - y) > -H * .3; s.on = near && (s.act || !E.io); if (!s.on) continue;
+  for (const s of SCN) { const near = (s.top - y) < H * 1.3 && (s.top + s.h - y) > -H * .3, strict = (s.top - y) < H * 1.02 && (s.top + s.h - y) > -H * .02; s.on = strict || (near && (s.act || !E.io)); if (!s.on) continue;
     s.pm = pOf(s, E.yM); s.pn = pOf(s, E.yN); s.pf = pOf(s, E.yF);
     if (s.pinned) { const a = s.top, b = s.top + s.h - H; s.oy = y < a ? a - y : y > b ? b - y : 0; } }
   const cur = curScene(E.yM); if (cur !== E.cur) { if (E.cur) E.cur.el.classList.remove('cur'); cur.el.classList.add('cur'); E.cur = cur; }
@@ -113,15 +113,17 @@ function labels(sc) {
   const d = sc.def; if (!d.labels) return; const pinOK = sc.pinned ? true : true; setEnv(sc, sc.pm, 1); const cam = camOf(sc, sc.pm); env.z = cam.z; env.cam = cam;
   const list = d.labels(sc.pm, env) || [], W = E.W, Hs = E.Hs, seen = {}, vis = [];
   const offY = sc.pinned ? 0 : -(sc.top - E.y);
-  for (const it of list) { const L = sc.labs[it[0]]; if (!L) continue; seen[it[0]] = 1; const o = clamp(it[3] == null ? 1 : it[3]); if (o <= .01) { if (L.o !== 0) { L.el.style.opacity = 0; L.el.style.visibility = 'hidden'; L.o = 0; } continue; }
+  for (const it of list) { const L = sc.labs[it[0]]; if (!L) continue; seen[it[0]] = 1; if (L.el._dirty) { L.el._dirty = 0; L.w = L.el.offsetWidth; L.h = L.el.offsetHeight; } const o = clamp(it[3] == null ? 1 : it[3]); if (o <= .01) { if (L.o !== 0) { L.el.style.opacity = 0; L.el.style.visibility = 'hidden'; L.o = 0; } continue; }
     let x = it[5] ? it[1] : (it[1] - cam.x) * cam.z + W / 2, yy = it[5] ? it[2] : (it[2] - cam.y) * cam.z + Hs / 2; const an = it[4] || 'l';
     if (!it[5] && (x < -30 || x > W + 30 || yy < -30 || yy > Hs + 30)) { if (L.o !== 0) { L.el.style.opacity = 0; L.el.style.visibility = 'hidden'; L.o = 0; } continue; }
     x = an === 'c' ? x - L.w / 2 : an === 'r' ? x - L.w - 8 : x + 8; yy -= L.h / 2;
     L.tx = clamp(x, 6, Math.max(6, W - L.w - 6)); L.ty = clamp(yy, 6, Math.max(6, Hs - L.h - 6)); L.to = o; vis.push(L); }
   for (const k in sc.labs) if (!seen[k]) { const L = sc.labs[k]; if (L.o !== 0) { L.el.style.opacity = 0; L.el.style.visibility = 'hidden'; L.o = 0; } }
-  if (!E.mobile && sc.cue && sc.cue.w && sc.pinned) { const ox = W - 16 - sc.cue.w - 6, oyy = Hs - 14 - sc.cue.h - 6; for (const L of vis) if (L.tx + L.w > ox && L.ty + L.h > oyy) L.ty = Math.max(6, oyy - L.h - 2); }
-  // 겹침 풀기
-  vis.sort((a, b) => a.ty - b.ty); for (let i = 0; i < vis.length; i++) for (let j = 0; j < i; j++) { const A = vis[j], B = vis[i]; if (B.tx < A.tx + A.w + 4 && B.tx + B.w + 4 > A.tx && B.ty < A.ty + A.h + 3 && B.ty + B.h + 3 > A.ty) { B.ty = A.ty + A.h + 4; if (B.ty + B.h > Hs - 4) { B.ty = Math.max(6, A.ty - B.h - 4); } } }
+  // 겹침 풀기: 먼저 아래로 밀고, 바닥과 큐 시트에 걸린 것은 아래에서부터 위로 올린다
+  const cueR = !E.mobile && sc.cue && sc.cue.w && sc.pinned && (sc.cue.sl == null || sc.cue.sl > .3) ? { x: W - 16 - sc.cue.w - 6, y: Hs - 14 - sc.cue.h - 6 } : null;
+  const hit = (A, B) => B.tx < A.tx + A.w + 4 && B.tx + B.w + 4 > A.tx && B.ty < A.ty + A.h + 3 && B.ty + B.h + 3 > A.ty;
+  vis.sort((a, b) => a.ty - b.ty); for (let i = 0; i < vis.length; i++) for (let j = 0; j < i; j++) { const A = vis[j], B = vis[i]; if (hit(A, B)) B.ty = A.ty + A.h + 4; }
+  vis.sort((a, b) => a.ty - b.ty); for (let i = vis.length - 1; i >= 0; i--) { const B = vis[i]; let lim = Hs - 4 - B.h; if (cueR && B.tx + B.w > cueR.x) lim = Math.min(lim, cueR.y - B.h - 2); if (B.ty > lim) B.ty = lim; for (let n = 0, mv = true; mv && n < 8; n++) { mv = false; for (let j = i + 1; j < vis.length; j++) { const A = vis[j]; if (hit(A, B)) { B.ty = A.ty - B.h - 4; mv = true; } } } if (B.ty < 6) B.ty = 6; }
   for (const L of vis) { const x = Math.round(L.tx), yy = Math.round(L.ty + offY); if (L.x !== x || L.y !== yy) { L.el.style.transform = 'translate3d(' + x + 'px,' + yy + 'px,0)'; L.x = x; L.y = yy; } const o = Math.round(L.to * 20) / 20; if (L.o !== o) { L.el.style.opacity = o; L.el.style.visibility = 'visible'; L.o = o; } }
 }
 /* ---- 큐 시트: 한 줄 원고가 s만큼 잡힌다 ---- */
@@ -132,13 +134,14 @@ function cueUpdate(sc) {
   for (const c of q.chars) { const on = s > c.th; if (on) { if (c.on !== true) { c.el.textContent = c.ch; c.el.classList.remove('nz'); c.on = true; } } else { const k = Math.floor(ph * (.6 + c.th)) + c.i * 7; if (c.on !== false || c.nz !== k) { c.el.textContent = c.ch === ' ' ? ' ' : c.a ? nza(c.i, ph) : nzc(c.i + 31, ph); if (c.on !== false) c.el.classList.add('nz'); c.on = false; c.nz = k; } } }
 }
 /* ---- 눈금판 띠(관통 장치) ---- */
-function fx(f) { const b = D.BANDS[E.plate], x0 = E.mobile ? 58 : 168, x1 = E.W - (E.mobile ? 62 : 132); return x0 + (f - b.lo) / (b.hi - b.lo) * (x1 - x0); }
+function fx(f) { const b = D.BANDS[E.plate], cm = E.mobile || E.bandH < 80, x0 = E.mobile ? 58 : cm ? 80 : 168, x1 = E.W - (cm ? 62 : 132); return x0 + (f - b.lo) / (b.hi - b.lo) * (x1 - x0); }
 function placeStations() { for (const s of STN) { const b = $('#stn-' + s.id); if (!b) continue; const on = bandOf(s.freq) === E.plate; b.hidden = !on; if (on) b.style.transform = 'translate3d(' + Math.round(fx(s.freq) - 22) + 'px,0,0)'; } const bn = $('#bandname'); if (bn) bn.firstChild.textContent = D.BANDS[E.plate].name; }
 function tubeT() { const n = E.found.size; return 1800 + 1400 * n / 16; }
 function drawDial() {
-  const c = CV.dial, W = E.W, H = E.bandH, m = E.mobile; c.setTransform(E.dpr, 0, 0, E.dpr, 0, 0); c.clearRect(0, 0, W, H);
+  const c = CV.dial, W = E.W, H = E.bandH, m = E.mobile || H < 80; c.setTransform(E.dpr, 0, 0, E.dpr, 0, 0); c.clearRect(0, 0, W, H);
   c.fillStyle = col('cream'); c.fillRect(0, 0, W, H);
-  // 진공관 셋(밴드와 짝): 찾은 만큼 달아오른다
+  // 진공관 셋(밴드와 짝): 찾은 만큼 달아오른다. 눈금창 뒤 조명도 같은 색온도를 따른다
+  { const ht = E.cur && E.cur.id === 'warm' ? ss(.6, .95, BY.warm ? pOf(BY.warm, E.yM) : 1) : 1; c.fillStyle = rgb(kelvin(tubeT()), (.05 + .09 * E.found.size / 16) * ht); c.fillRect(0, 0, W, H); }
   const warm = BY.warm, wp = warm ? pOf(warm, E.yM) : 1, heat = E.cur && E.cur.id === 'warm' ? ss(.6, .95, wp) : 1, bc = E.bc || { sig: 0, lang: 0, far: 0 }, fr = [bc.sig / 3, bc.lang / 6, bc.far / 7];
   const x0 = fx(D.BANDS[E.plate].lo), x1 = fx(D.BANDS[E.plate].hi);
   for (let i = 0; i < 3; i++) { const Tk = (1800 + 1400 * fr[i]) * heat, k = kelvin(Tk), tx = m ? lerp(x0, x1, (i + .5) / 3) : lerp(x0, x1, (i + .5) / 3), ty = H * .56, r = m ? H * .3 : H * .34;
@@ -154,6 +157,7 @@ function drawDial() {
   let gi = 0; for (const s of STN) { gi++; if (bandOf(s.freq) !== E.plate) continue; if (gi > Math.ceil(groove * 16)) continue; const x = fx(s.freq), got = E.found.has(s.id);
     c.fillStyle = col('ink'); c.beginPath(); c.moveTo(x - 5, base - 1); c.lineTo(x + 5, base - 1); c.lineTo(x, base + 8); c.closePath(); c.fill();
     if (got) { c.strokeStyle = col('ink', .62); c.lineWidth = 1.6; c.beginPath(); c.ellipse(x, base + H * .16, m ? 9 : 13, m ? 7 : 10, -.2, .3, TAU + .5); c.stroke(); } }
+  c.fillStyle = col('ink', .68); c.font = '400 ' + (m ? 9 : 11) + 'px ' + FG; c.textAlign = 'right'; c.textBaseline = 'top'; c.fillText('MHz · 설명용', x1, H * (m ? .02 : .04));
   if (E.plate === 3) { c.fillStyle = col('ink', .68); c.font = '400 ' + (m ? 10 : 12) + 'px ' + FG; c.textAlign = 'right'; c.fillText('정파', x1 - 4, base + H * .5); }
   // 붉은 바늘: 관성 기울기와 잔상
   const nx = fx(E.f), tilt = clamp(E.v / 3000, -1, 1) * 6 * PI / 180, gh = Math.min(6, Math.floor(Math.abs(E.v) / 500)), dxf = fx(E.f) - fx(E.fPrev);
@@ -168,7 +172,7 @@ function nudge(d) { if (!E.knobOn) return; const k = clamp(E.knob + d, -.3, .3);
 function jump(sc, frac) { if (!sc) return; const y = E.flow ? sc.top : sc.pinned ? sc.top + (sc.h - E.H) * (frac == null ? .04 : frac) : sc.top; scrollTo({ top: Math.round(y) + 1, behavior: 'auto' }); }
 function jumpRel(dir) { const list = [BY.warm].concat(STN, [BY.signoff]); const y = E.y + E.H * .5; let k = 0; for (let i = 0; i < list.length; i++) if (y >= list[i].top) k = i; jump(list[clamp(k + dir, 0, list.length - 1)]); }
 function inputs() {
-  addEventListener('scroll', () => { E.y = scrollY; E.dirty = true; }, { passive: true });
+  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - E.y) > E.H * 2.5) { E.yN = E.yM = E.yF = E.yPrev = y; E.v = 0; } E.y = y; E.dirty = true; }, { passive: true });
   const kb = $('#knob'); let drag = null;
   kb.addEventListener('pointerdown', ev => { if (!E.knobOn) return; drag = { x: ev.clientX, k: E.knob }; kb.setPointerCapture(ev.pointerId); kb.classList.add('on'); });
   kb.addEventListener('pointermove', ev => { if (!drag) return; nudge(drag.k + (ev.clientX - drag.x) * .0022 - E.knob); });
@@ -203,14 +207,17 @@ function renderTo(cv, sc, p, cssW, cssH) { const dpr = Math.min(2, devicePixelRa
   if (d.update) d.update(sc, p, 0);
   for (const L of LAY) { if (!d[L.n]) continue; c.save(); c.beginPath(); c.rect(0, 0, cssW, cssH); c.clip(); setEnv(sc, p, 1); env.dpr = dpr; env.clipY = 0; env.clipH = cssH; env.oy = 0; env.layer = L.n; env.s = 1; const cam = camOf(sc, p); env.z = cam.z; env.px = 1 / cam.z; env.cam = cam; c.translate(cssW / 2, cssH / 2); c.scale(cam.z, cam.z); c.translate(-(cssW / 2 + L.k * (cam.x - cssW / 2)), -(cssH / 2 + L.k * (cam.y - cssH / 2))); d[L.n](c, p, env); c.restore(); }
   if (d.hud) { setEnv(sc, p, 1); env.dpr = dpr; env.clipY = 0; env.clipH = cssH; env.oy = 0; env.s = 1; c.save(); d.hud(c, p, env); c.restore(); }
-  let lab = null; if (d.labels) { setEnv(sc, p, 1); env.s = 1; const cam = camOf(sc, p); env.z = cam.z; env.cam = cam; lab = (d.labels(p, env) || []).map(it => [it[0], it[5] ? it[1] : (it[1] - cam.x) * cam.z + cssW / 2, it[5] ? it[2] : (it[2] - cam.y) * cam.z + cssH / 2, it[3] == null ? 1 : it[3], it[4]]); }
+  let lab = null; if (d.labels) { setEnv(sc, p, 1); env.s = 1; const cam = camOf(sc, p); env.z = cam.z; env.cam = cam; lab = (d.labels(p, env) || []).map(it => [it[0], it[5] ? it[1] : (it[1] - cam.x) * cam.z + cssW / 2, it[5] ? it[2] : (it[2] - cam.y) * cam.z + cssH / 2, it[3] == null ? 1 : it[3], it[4]]);
+    if (d.cond) { const mx = {}; for (const pp of [.06, .12, .3, .5, .7, .9, 1]) { setEnv(sc, pp, 1); env.s = 1; const c2 = camOf(sc, pp); env.z = c2.z; env.cam = c2; for (const it of d.labels(pp, env) || []) if (d.cond.indexOf(it[0]) >= 0) mx[it[0]] = Math.max(mx[it[0]] || 0, it[3] == null ? 1 : it[3]); } for (const it of lab) if (it[0] in mx) it[5] = mx[it[0]]; } }
   E.W = sW; E.Hs = sHs; E.FH = sFH; E.H = sH; return lab; }
-function flowSee(sc) { if (sc.drawn || !sc.fig) return; sc.drawn = true; const w = sc.fig.clientWidth || Math.min(E.W - 24, 960), h = Math.round(w * (E.W <= 720 ? 1.05 : .58)); sc.fig.style.height = h + 'px';
+function flowSee(sc) { if (sc.drawn || !sc.fig) return; sc.drawn = true; const tall = E.W <= 720 && innerHeight > innerWidth, w = sc.fig.clientWidth || Math.min(E.W - 24, 960), h = Math.round(w * (tall ? 1.5 : E.W <= 720 ? 1.05 : .58)); sc.fig.style.height = h + 'px';
   const lab = renderTo(sc.fig, sc, 1, w, h) || []; const on = {}, vis = [];
-  for (const it of lab) { const L = sc.labs[it[0]]; if (!L || it[3] <= .05) continue; L.el.classList.add('onfig'); if (L.el.parentNode !== sc.figwrap) sc.figwrap.appendChild(L.el); L.w = L.el.offsetWidth; L.h = L.el.offsetHeight; const an = it[4] || 'l'; let x = an === 'c' ? it[1] - L.w / 2 : an === 'r' ? it[1] - L.w - 8 : it[1] + 8; L.tx = clamp(x, 4, Math.max(4, w - L.w - 4)); L.ty = clamp(it[2] - L.h / 2, 4, Math.max(4, h - L.h - 4)); vis.push(L); on[it[0]] = 1; }
-  vis.sort((a, b) => a.ty - b.ty); for (let i = 0; i < vis.length; i++) for (let j = 0; j < i; j++) { const A = vis[j], B = vis[i]; if (B.tx < A.tx + A.w + 4 && B.tx + B.w + 4 > A.tx && B.ty < A.ty + A.h + 3 && B.ty + B.h + 3 > A.ty) { B.ty = A.ty + A.h + 4; if (B.ty + B.h > h - 4) B.ty = Math.max(4, A.ty - B.h - 4); } }
+  const cond = sc.def.cond || []; for (const it of lab) { const L = sc.labs[it[0]]; if (!L) continue; if (cond.indexOf(it[0]) >= 0) L.el.hidden = (it[5] == null ? it[3] : it[5]) <= .05; if (it[3] <= .05 || L.el.classList.contains('t-ment')) continue; L.el.classList.add('onfig'); if (L.el.parentNode !== sc.figwrap) sc.figwrap.appendChild(L.el); L.w = L.el.offsetWidth; L.h = L.el.offsetHeight; const an = it[4] || 'l'; let x = an === 'c' ? it[1] - L.w / 2 : an === 'r' ? it[1] - L.w - 8 : it[1] + 8; L.tx = clamp(x, 4, Math.max(4, w - L.w - 4)); L.ty = clamp(it[2] - L.h / 2, 4, Math.max(4, h - L.h - 4)); vis.push(L); on[it[0]] = 1; }
+  const hit = (A, B) => B.tx < A.tx + A.w + 4 && B.tx + B.w + 4 > A.tx && B.ty < A.ty + A.h + 3 && B.ty + B.h + 3 > A.ty;
+  vis.sort((a, b) => a.ty - b.ty); for (let i = 0; i < vis.length; i++) for (let j = 0; j < i; j++) { const A = vis[j], B = vis[i]; if (hit(A, B)) B.ty = A.ty + A.h + 4; }
+  vis.sort((a, b) => a.ty - b.ty); for (let i = vis.length - 1; i >= 0; i--) { const B = vis[i], lim = h - 4 - B.h; if (B.ty > lim) B.ty = lim; for (let n = 0, mv = true; mv && n < 8; n++) { mv = false; for (let j = i + 1; j < vis.length; j++) { const A = vis[j]; if (hit(A, B)) { B.ty = A.ty - B.h - 4; mv = true; } } } if (B.ty < 4) B.ty = 4; }
   for (const L of vis) L.el.style.transform = 'translate3d(' + Math.round(L.tx) + 'px,' + Math.round(L.ty) + 'px,0)';
-  if (sc.cuts) for (const cv of sc.cuts) { const cw = cv.clientWidth || 120; renderTo(cv, sc, +cv.dataset.p, cw, Math.round(cw * (E.W <= 720 ? 1.05 : .58))); cv.style.height = Math.round(cw * (E.W <= 720 ? 1.05 : .58)) + 'px'; } }
+  if (sc.cuts) for (const cv of sc.cuts) { const cw = cv.clientWidth || 120, ch = Math.round(cw * (tall ? 1.5 : E.W <= 720 ? 1.05 : .58)); renderTo(cv, sc, +cv.dataset.p, cw, ch); cv.style.height = ch + 'px'; } }
 function flowTick(dt) { // 정지 화면: 그림이 2초 보이면 찾은 것으로 친다
   const y = scrollY, H = innerHeight; E.y = y; E.P = clamp(y / E.docH); let cur = null;
   for (const s of STN) { const r = s.el.getBoundingClientRect(); const vis = Math.min(H, r.bottom) - Math.max(0, r.top), ok = vis > Math.min(r.height, H) * .5; if (ok) cur = cur || s;

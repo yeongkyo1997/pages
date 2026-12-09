@@ -14,7 +14,7 @@ function boot() {
   tierInit(); root.classList.add('js');
   CV.far = $('#cf').getContext('2d'); CV.mid = $('#cm').getContext('2d'); CV.near = $('#cn').getContext('2d'); CV.dial = $('#cd').getContext('2d');
   E.flow = mqRM.matches || mqLand.matches; setup(); if (E.flow) flowInit(); inputs();
-  for (const b of $$('[data-act]')) b.addEventListener(b.tagName === 'INPUT' ? 'input' : 'click', ev => { const f = ACT[b.dataset.act]; if (f) f(b, BY[b.closest('section').id], ev); E.dirty = true; });
+  for (const b of $$('[data-act]')) b.addEventListener(b.tagName === 'INPUT' ? 'input' : 'click', ev => { const sc = BY[b.closest('section').id], f = ACT[b.dataset.act]; if (f) f(b, sc, ev); E.dirty = true; if (E.flow && sc) { sc.drawn = false; flowSee(sc); } });
   for (const b of $$('[data-close]')) b.addEventListener('click', closePanels);
   const start = () => { measure(); if (E.flow) flowLayout(); if (!E.ready) { E.t0 = performance.now(); E.last = E.t0; E.ready = true; } runtimeCounts(); counts(); E.dirty = true; };
   setInterval(() => { dyn('elapsed', Math.floor((performance.now() - E.t0) / 60000)); }, 5000);

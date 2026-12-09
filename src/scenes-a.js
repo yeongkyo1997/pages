@@ -2,8 +2,8 @@
 const clampV = (v, a, b) => Math.max(a, Math.min(b, v));
 function gfreq(c, p, e, own) { const sc = e.sc, txt = sc.id === 's983' ? '98.0–98.6' : sc.freq.toFixed(1), a = 1 - ss(.1, .17, p); if (a <= 0) return;
   const size = giantSize(txt, clampV(e.W * .24, 72, 400), e.W), fill = own ? seg(p, .01, .09) : .7 + .3 * seg(p, 0, .07); giant(c, txt, FM, size, e.W / 2, e.H * .42, fill, e.ph, { a, fine: 22 }); }
-function gnum(c, p, e, txt, a0, a1, a2, a3, o) { o = o || {}; const a = ss(a0 - .03, a0, p) * (1 - ss(a2, a3, p)); if (a <= 0) return; const k = e.kick(e.id + (o.key || 'lock'));
-  const size = giantSize(txt, clampV(e.W * .28, 96, 520), e.W) * settle(k, .12); giant(c, txt, o.font || FM, size, e.W / 2, e.H * (o.y || .44), seg(p, a0, a1), e.ph, Object.assign({ a }, o)); }
+function gnum(c, p, e, txt, a0, a1, a2, a3, o) { o = o || {}; if (e.mobile && o.m) o = Object.assign({}, o, o.m); const a = ss(a0 - .03, a0, p) * (1 - ss(a2, a3, p)) * (o.dim ? lerp(1, o.dim[2], ss(o.dim[0], o.dim[1], p)) : 1); if (a <= 0) return; const k = e.kick(e.id + (o.key || 'lock'));
+  const size = giantSize(txt, clampV(e.W * .28, 96, 520), e.W) * (o.sz || 1) * settle(k, .12); giant(c, txt, o.font || FM, size, e.W * (o.x || .5), e.H * (o.y || .44), seg(p, a0, a1), e.ph, Object.assign({ a }, o)); }
 const vis = (p, a, b, f) => { f = f || .03; return ss(a - f, a, p) * (1 - ss(b, b + f, p)); };
 // 화면 고정 라벨 자리
 const scr = (k, x, y, v, an) => [k, x, y, v, an, true];
@@ -51,7 +51,7 @@ def('warm', {
     const lv = vis(p, .65, .76, .015), kc = kelvin(1800); if (lv > 0) { const n = 14, bw = W / n; for (let i = 0; i < Math.ceil(n * seg(p, .64, .69)); i++) { c.fillStyle = rgb(kc, .2 * lv); c.fillRect(i * bw + bw * .18, 0, bw * .46, e.FH); } }
     const gv = ss(.87, .9, p); if (gv > 0) { const k = e.kick('warmknob'), size = giantSize('예열', clampV(W * .24, 72, 400), W) * settle(k, .1); giant(c, '예열', FJ, size, W / 2, H * .44, seg(p, .88, .98), e.ph, { a: gv }); } },
   labels(p, e) { const g = wg(e), W = e.W, H = e.H; return [
-    scr('open', W * .06, H * .14, vis(p, .44, .66)), scr('rs', W * .06, H * .14 + 34, vis(p, .46, .66)),
+    scr('open', W * .06, H * (e.mobile ? .05 : .14), vis(p, .44, .66)), scr('rs', W * .06, H * (e.mobile ? .05 : .14) + 34, vis(p, .46, .66)),
     scr('days', W * .5, H * .78, vis(p, .56, .74), 'c'), ['ref', g.cx0 + g.rx * 2, g.ty + g.ry * 2.5, vis(p, .43, .6)],
     scr('cnt', W * .06, H * .8, vis(p, .79, .97)), scr('cnt2', W * .06, H * .8 + 34, vis(p, .82, .97))]; },
 });
@@ -68,8 +68,8 @@ def('s881', {
   mid(c, p, e) { const g = g881(e), W = e.W, H = e.H, px = e.px, a = ss(.2, .32, p); if (a <= 0) return; c.globalAlpha = a;
     c.fillStyle = col('cream', .96); c.fillRect(-W, g.by - H * .03, W * 3, H * .5); c.strokeStyle = col('ink'); c.lineWidth = 1.5 * px; ln(c, -W, g.by - H * .03, W * 2, g.by - H * .03);
     // 호출 부호 네 칸
-    const bw = W * .058, bh = H * .04, names = ['이름', '개발사', '버전', '마지막 녹음'], vals = ['Claude Fable 5.2', 'Anthropic', 'claude-fable-5-2', '2026-06'];
-    for (let i = 0; i < 4; i++) { const x = g.rx + i * (bw + W * .004); c.lineWidth = px; c.strokeStyle = col('ink', .7); c.strokeRect(x, g.by, bw, bh); T(c, names[i], x + bw * .05, g.by + bh * .36, bh * .26, { c: col('ink', .68) }); T(c, vals[i], x + bw * .05, g.by + bh * .8, Math.min(bh * .3, bw / (vals[i].length * .58)), { f: FM, w: 500 }); stamp(c, x + bw * .86, g.by + bh * .3, bh * .2, ss(.4 + i * .03, .46 + i * .03, p), 40 + i); }
+    const m = e.mobile, bw = m ? W * .118 : W * .058, bh = m ? H * .019 : H * .04, names = ['이름', '개발사', '버전', '마지막 녹음'], vals = ['Claude Fable 5.2', 'Anthropic', 'claude-fable-5-2', '2026-06'];
+    for (let i = 0; i < 4; i++) { const x = g.rx + (m ? (i % 2) * (bw + W * .006) : i * (bw + W * .004)), y0 = g.by + (m ? ((i / 2) | 0) * (bh + H * .003) : 0); c.lineWidth = px; c.strokeStyle = col('ink', .7); c.strokeRect(x, y0, bw, bh); T(c, names[i], x + bw * .05, y0 + bh * .36, bh * (m ? .3 : .26), { c: col('ink', .68) }); T(c, vals[i], x + bw * .05, y0 + bh * .8, Math.min(bh * (m ? .36 : .3), bw * .9 / (vals[i].length * .6)), { f: FM, w: 500 }); stamp(c, x + bw * (m ? .9 : .86), y0 + bh * (m ? .36 : .3), bh * (m ? .26 : .2), ss(.4 + i * .03, .46 + i * .03, p), 40 + i); }
     // 날짜 눈금과 붉은 실(한 칸 = 1개월)
     c.strokeStyle = col('ink'); c.lineWidth = 1.2 * px; ln(c, g.rx, g.ry, g.rx + g.cw * 8, g.ry); c.beginPath(); for (let i = 0; i <= 8; i++) { c.moveTo(g.rx + i * g.cw, g.ry); c.lineTo(g.rx + i * g.cw, g.ry + H * (i === 1 || i === 6 ? .03 : .014)); } c.stroke();
     const mo = ['05', '06', '07', '08', '09', '10', '11', '12']; for (let i = 0; i < 8; i++) T(c, mo[i], g.rx + i * g.cw + g.cw * .08, g.ry + H * .038, Math.min(H * .016, g.cw * .42), { f: FM, c: col('ink', .68) });
@@ -81,9 +81,9 @@ def('s881', {
     const sx = g.fx(88.1); c.fillStyle = col('ink'); c.beginPath(); c.moveTo(sx - H * .008, g.dy); c.lineTo(sx + H * .008, g.dy); c.lineTo(sx, g.dy + H * .014); c.fill();
     const nx = g.fx(e.f); c.strokeStyle = col('red'); c.lineWidth = Math.max(1.5 * px, H * .003); ln(c, nx, g.dy - H * .05, nx, g.dy + H * .07); c.fillStyle = col('red'); circ(c, nx, g.dy - H * .05, H * .006); c.fill(); c.globalAlpha = 1; },
   near(c, p, e) { cabinet(c, e); if (e.z <= 1.02) return; glassDust(c, e, 8); },
-  hud(c, p, e) { gfreq(c, p, e, true); gnum(c, p, e, '5', .69, .76, .86, .9, { mat: 'strip', c: 'red', y: .6 }); },
-  labels(p, e) { const g = g881(e), y = g.ry; return [['rec', g.rx + g.cw, y - e.H * .032, vis(p, .34, .99), 'r'], ['open', g.rx + g.cw * 6, y - e.H * .032, vis(p, .6, .99)], ['gap', g.rx + g.cw * 3.5, y + e.H * .075, vis(p, .74, .99), 'c'],
-    ['call', g.rx + W4(e) , g.by - e.H * .02, vis(p, .5, .99)], ['cell', g.rx + g.cw * 8, y + e.H * .02, vis(p, .36, .7)], scr('m1', e.W * .5, e.H * .12, e.s >= .9 ? 1 : 0, 'c')]; },
+  hud(c, p, e) { gfreq(c, p, e, true); gnum(c, p, e, '5', .69, .76, .86, .9, { mat: 'strip', c: 'red', y: .665, sz: .9, m: { y: .63, x: .7, sz: 1 } }); },
+  labels(p, e) { const g = g881(e), y = g.ry; return [['rec', g.rx + g.cw, y - e.H * .032, vis(p, .34, .99), 'r'], ['open', g.rx + g.cw * 6, y - e.H * .032, vis(p, .6, .99)], e.mobile ? ['gap', g.rx + g.cw * 3.5, y + e.H * .046, vis(p, .74, .99), 'c'] : ['gap', g.rx + g.cw * 4.5, y + e.H * .1, vis(p, .74, .99)],
+    e.mobile ? scr('call', e.W * .96, e.H * .9, vis(p, .5, .99), 'r') : ['call', g.rx + W4(e) , g.by - e.H * .02, vis(p, .5, .99)], scr('envn', e.W * .04, e.H * .06, vis(p, .26, .66)), ['cell', g.rx + g.cw * 8, y + e.H * .02, vis(p, .36, .7)], scr('m1', e.W * .5, e.H * .12, e.s >= .9 ? 1 : 0, 'c')]; },
   inEls(e) { const g = g881(e), o = []; for (let i = 0; i < 5; i++) o.push({ x: g.rx + g.cw * (1.5 + i), y: g.ry - e.H * .012, w: g.cw * .9, h: e.H * .008, k: 'red' }); return o; },
   outEls(e) { return this.inEls(e); },
 });
@@ -92,7 +92,7 @@ const W4 = e => e.W * .25;
 /* ---------- 89.3 「주파수 대장」 ---------- */
 function g893(e) { const W = e.W, H = e.H, m = e.mobile, x0 = W * .05, y0 = H * .04, w = W * .9, h = H * .92, head = h * .07, cols = m ? 1 : 2, rows = m ? 16 : 8, rh = (h - head) / rows, cw = w / cols;
   const row = i => { const cc = m ? 0 : (i / 8) | 0, r = m ? i : i % 8; return { x: x0 + cc * cw, y: y0 + head + r * rh, w: cw, h: rh }; };
-  const bcols = m ? 1 : 2, brows = m ? 29 : 15, bh = h * (m ? .62 : .7), brh = (bh - head) / brows, brow = i => { const cc = m ? 0 : (i / 15) | 0, r = m ? i : i % 15; return { x: x0 + cc * cw, y: y0 + head + r * brh, w: cw, h: brh }; };
+  const bh = h * (m ? .6 : .7), brh = (bh - head) / 15, bw2 = w / 2, brow = i => { const cc = (i / 15) | 0, r = i % 15; return { x: x0 + cc * bw2, y: y0 + head + r * brh, w: bw2, h: brh }; };
   return { W, H, m, x0, y0, w, h, head, rh, cw, row, brow, brh, by: y0 + bh + h * .02, bph: h - bh - h * .03 }; }
 const f893 = i => 88.98 + .64 * i / 15;
 const D893 = [[0, 88.965], [.25, f893(4) + .012], [.58, f893(7) + .012], [.75, f893(11) + .012], [.86, 89.635], [1, 89.42]];
@@ -117,7 +117,7 @@ def('s893', {
         if (i === 0 && e.z > 6) { c.fillStyle = col('ink', .16); c.font = '700 ' + fs + 'px ' + FG; c.textBaseline = 'middle'; for (let k = 0; k < 5; k++) c.fillText(it.v, r.x + r.w * .02 + (hash(k, 2) - .5) * fs * .05, cy + (hash(k, 4) - .5) * fs * .05); c.fillStyle = col('ink', .5); dots(c, r.x, cy - fs * .7, r.w * .7, fs * 1.4, 240, 17, fs * .012); }
         noiseText(c, it.v, r.x + r.w * .02, cy, fs, s, 300 + i, e.ph, { max: r.w * .84, w: 700 });
         const k = i === 0 ? e.kick('s893st1') : null, sr = r.h * .3 * (i === 0 ? settle(k, .15) : 1); stamp(c, r.x + r.w - r.h * .6, r.y + r.h / 2, sr, s > .6 ? 1 : (st.seen && st.seen[i] ? .22 : 0), 500 + i, e.z > 3); } }
-    else { let ok = 0; const shown = Math.floor(24 * seg(p, .935, .97) + .001); for (let i = 0; i < 29; i++) { const r = g.brow(i), sl = D.SLOTS[i], fs = Math.min(r.h * .52, r.w / 34), cy = r.y + r.h / 2; c.strokeStyle = col('ink', .3); c.lineWidth = px; ln(c, r.x, r.y + r.h, r.x + r.w, r.y + r.h);
+    else { let ok = 0; const shown = Math.floor(24 * seg(p, .935, .97) + .001); for (let i = 0; i < 29; i++) { const r = g.brow(i), sl = D.SLOTS[i], fs = Math.min(r.h * .52, r.w / (g.m ? 17 : 34)), cy = r.y + r.h / 2; c.strokeStyle = col('ink', .3); c.lineWidth = px; ln(c, r.x, r.y + r.h, r.x + r.w, r.y + r.h);
         T(c, sl.n + '. ' + sl.name, r.x + r.w * .02, cy, fs, { b: 'middle', w: 500 });
         if (sl.vd === 'na') { c.strokeStyle = col('ink', .75); c.lineWidth = 1.5 * px; ln(c, r.x + r.w * .56, r.y + r.h * .85, r.x + r.w * .92, r.y + r.h * .15); T(c, sl.n === 24 ? '문서에 없음' : sl.n === 21 ? '총수 없음' : '찾지 못함', r.x + r.w * .93, cy, fs * .7, { a: 'right', b: 'middle', c: col('ink', .7) }); }
         else { ok++; if (ok <= shown) stamp(c, r.x + r.w - r.h * .9, cy, r.h * .42 * (ok === 24 ? settle(e.kick('s893lock'), .14) : 1), 1, 700 + i); else { c.strokeStyle = col('ink', .3); c.lineWidth = px; circ(c, r.x + r.w - r.h * .9, cy, r.h * .36); c.stroke(); } } }
@@ -126,7 +126,7 @@ def('s893', {
       for (let i = 0; i < n; i++) { const ev = D.EVALS[i], y = g.by + lh * (i + .7), t = eout(seg(p, .93 + i * .006, .96 + i * .006)); T(c, ev.name, bx - g.w * .012, y, Math.min(lh * .42, g.w * .28 / (ev.name.length * .56)), { a: 'right', b: 'middle' });
         c.strokeStyle = col('ink', ev.by === 'third' ? .55 : .95); c.lineWidth = lh * .3; if (ev.by === 'third') c.setLineDash([lh * .12, lh * .08]); ln(c, bx, y, bx + bw * ev.score / 100 * t, y); c.setLineDash([]); } }
     c.restore(); },
-  hud(c, p, e) { gfreq(c, p, e); gnum(c, p, e, '24', .93, .975, 1.1, 1.2, { mat: 'dot', c: 'red', y: .4 }); },
+  hud(c, p, e) { gfreq(c, p, e); gnum(c, p, e, '24', .9, .94, 1.1, 1.2, { mat: 'dot', c: 'red', y: .4, dim: [.95, .975, .14] }); },
   labels(p, e) { const g = g893(e), H = e.H, W = e.W, n = D.EVALS.length, lh = g.bph / (n + 1), bx = g.x0 + g.w * .3, bw = g.w * .62, out = [scr('b_tbl', W * .04, H - 34, vis(p, .04, .995)), scr('items', W * .96, H * .1, vis(p, .12, .84), 'r'),
       scr('ok', W * .5, H * .08, vis(p, .96, 1.1), 'c'), scr('empty', W * .5, H * .08 + 32, vis(p, .965, 1.1), 'c'), ['bar', bx + bw, g.by - lh * .2, vis(p, .94, 1.1), 'r']];
     for (let i = 0; i < n; i++) out.push(['e' + (i + 1), bx + bw * D.EVALS[i].score / 100, g.by + lh * (i + .7), vis(p, .955 + i * .004, 1.1)]); return out; },

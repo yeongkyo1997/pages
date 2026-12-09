@@ -91,7 +91,7 @@ function mask(text, font, size, cell) {
   for (let cy = 0; cy < h; cy += cell) for (let cx = 0; cx < w; cx += cell) { const px = Math.min(w - 1, (cx + cell / 2) | 0), py = Math.min(h - 1, (cy + cell / 2) | 0); if (d[(py * cv.width + px) * 4 + 3] > 100) cells.push(cx - w / 2, cy - h / 2); }
   m = { cells, w, h, cell }; if (MASKS.size > 60) MASKS.clear(); MASKS.set(key, m); return m;
 }
-function giantSize(text, base, W) { return Math.max(40, Math.min(base, W * .92 / (text.length * .62))); }
+function giantSize(text, base, W) { let u = 0; for (const ch of text) u += ch.charCodeAt(0) > 0x2e7f ? 1.02 : .62; return Math.max(40, Math.min(base, W * .92 / u)); }
 // fill: 0 잡음뿐 → 1 다 채움. mat: rect|dot|ring|strip|hatch
 function giant(c, text, font, size, cx, cy, fill, ph, o) {
   o = o || {}; const a = o.a == null ? 1 : o.a; if (a <= 0.01) return; size = Math.round(size);
@@ -126,7 +126,7 @@ function cabinet(c, e, zmax) {
   c.fillStyle = col('cream'); c.beginPath(); c.rect(-W * 4, -H * 4, W * 9, H * 9); c.rect(-m * 2.2, -m * 2, W + m * 4.4, H + m * 6.2); c.fill('evenodd');
   c.fillStyle = col('wal', .28); c.fillRect(-W * 4, H + m * 4.2, W * 9, H * 4); c.strokeStyle = col('ink', .5); c.lineWidth = 2 * e.px; ln(c, -W * 4, H + m * 4.2, W * 5, H + m * 4.2);
   c.fillStyle = col('wal'); c.beginPath(); rr(c, -m * 2.2, -m * 2, W + m * 4.4, H + m * 6.2, m * .9); c.rect(0, 0, W, H); c.fill('evenodd');
-  c.strokeStyle = col('ink', .28); c.lineWidth = 1.2 * e.px; grain(c, -m * 2, -m * 1.8, W + m * 4, H + m * 5.8, 90, 41, W * .3, 0, .05);
+  c.save(); rr(c, -m * 2.2, -m * 2, W + m * 4.4, H + m * 6.2, m * .9); c.rect(0, 0, W, H); c.clip('evenodd'); c.strokeStyle = col('ink', .28); c.lineWidth = 1.2 * e.px; grain(c, -m * 2, -m * 1.8, W + m * 4, H + m * 5.8, 90, 41, W * .3, 0, .05); c.restore();
   c.strokeStyle = col('cream'); c.lineWidth = m * .16; rr(c, -m * .16, -m * .16, W + m * .32, H + m * .32, m * .2); c.stroke();
   c.fillStyle = col('cream'); rr(c, -m * .1, H + m * .55, W + m * .2, m * 1.5, m * .2); c.fill();
   c.strokeStyle = col('ink', .55); c.lineWidth = 1.5 * e.px; c.beginPath(); for (let i = 0; i <= 40; i++) { const x = W * .04 + i / 40 * W * .74; c.moveTo(x, H + m * .8); c.lineTo(x, H + m * (i % 5 ? 1.15 : 1.4)); } c.stroke();

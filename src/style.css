@@ -56,7 +56,7 @@ details{border-bottom:1px solid rgba(43,33,24,.35);padding:6px 0} summary{cursor
 #knob{position:absolute;right:max(18px,env(safe-area-inset-right));top:calc(var(--bandh)/2);width:84px;height:84px;margin-top:-42px;border-radius:50%;background:var(--ink);touch-action:pan-y;cursor:ew-resize}
 #knob::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:30%;margin-left:-2px;background:var(--cream);transform-origin:50% calc(84px/2 - 6px);transform:rotate(var(--r,0deg))}
 #knob[aria-disabled=true]{opacity:.35;cursor:default} #knob.on{outline:3px solid var(--red);outline-offset:2px}
-@media (max-width:720px){#bandname{width:42px;left:max(6px,env(safe-area-inset-left));top:6px;height:calc(var(--bandh) - 12px);font-size:12px} #bandname small{display:none}
+@media (max-width:720px){#bandname{width:44px;left:max(4px,env(safe-area-inset-left));top:6px;height:calc(var(--bandh) - 12px);font-size:12px} #bandname small{display:none}
  #knob{width:44px;height:44px;margin-top:-22px;right:max(8px,env(safe-area-inset-right))} #knob::after{top:4px;width:3px;margin-left:-1.5px;transform-origin:50% 18px} .stn span{font-size:10px}}
 #panel{position:fixed;left:max(8px,env(safe-area-inset-left));bottom:calc(var(--bandh) + env(safe-area-inset-bottom) + 8px);width:min(440px,calc(100vw - 16px));max-height:calc(96svh - var(--bandh));overflow:auto;background:var(--cream);border:2px solid var(--ink);z-index:6;padding:12px 14px}
 #panel ol{list-style:none;margin:0;padding:0;columns:2;column-gap:12px} #panel li{break-inside:avoid}
@@ -75,7 +75,7 @@ details{border-bottom:1px solid rgba(43,33,24,.35);padding:6px 0} summary{cursor
 .card .ring{position:absolute;left:6px;top:10px;width:16px;height:16px;border:2px solid var(--ink);border-radius:50%} .card.hk .ring{background:var(--ink)} .card.hit{background:var(--glass)}
 .card .cid{font:600 1em var(--fm)} .card.g1{border-left:5px solid var(--ink)} .card.g2{border-left:3px solid var(--ink)} .card.g3{border-left:1px solid var(--ink)}
 .cols{display:grid;grid-template-columns:1fr;gap:0 24px} @media (min-width:1000px){.cols{grid-template-columns:1fr 1fr 1.15fr}} @media (max-width:999px){.ldg h3.cont{display:none}}
-.rec{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;margin:8px 0;padding:0} .rec div{border-bottom:1px solid rgba(43,33,24,.3);padding:3px 0} .rec dt{font-size:12px;color:var(--pen)} .rec dd{margin:0;font:600 15px var(--fm)}
+.rec{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;margin:8px 0;padding:0} .rec div{border-bottom:1px solid rgba(43,33,24,.3);padding:3px 0} .rec dt{font-size:12px;color:var(--pen)} .rec dd{margin:0;font:600 15px var(--fm)} .fz{font:inherit} .fz.nz{color:var(--pen);font-weight:400} html.flow .fz{display:none} html.flow .rec dd .sr{position:static!important;width:auto!important;height:auto!important;margin:0;clip:auto;clip-path:none;overflow:visible}
 
 /* 핀 무대 모드 */
 html.js:not(.flow) body{background:var(--ink)}
@@ -89,6 +89,8 @@ html.js:not(.flow) #ledger .st-h,html.js:not(.flow) #ledger .tbl{position:static
 html.js:not(.flow) .cq{display:inline}
 html.js:not(.flow) .lb{position:absolute;left:0;top:0;margin:0;opacity:0;visibility:hidden;pointer-events:none}
 html.js:not(.flow) .lb.t-btn,html.js:not(.flow) .lb.row12,html.js:not(.flow) input.lb{pointer-events:auto}
+html.js:not(.flow) .lb .kr{pointer-events:auto}
+.lb .kr{position:relative} .lb .kr::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
 html.js:not(.flow) .cue{position:absolute;margin:0;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--bandh) + env(safe-area-inset-bottom) + 14px);max-width:min(28em,46vw);max-height:12svh;overflow:hidden;pointer-events:auto}
 @media (max-width:720px){
  html.js:not(.flow) .sc{height:calc(var(--m)*1svh)} html.js:not(.flow) #ledger{min-height:calc(var(--m)*1svh);padding:20px 12px}
@@ -103,5 +105,10 @@ html.flow .card .ring{background:var(--ink)}
 html.flow .sc{padding:22px 12px} html.flow .pin{pointer-events:auto}
 html.flow .lb.onfig{position:absolute;left:0;top:0;margin:0}
 .figwrap{position:relative;margin:6px 0 10px}
+.lb[hidden]{display:none!important}
 html.flow #knob{display:none}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+pre.log{white-space:pre-wrap;font:400 12.5px/1.5 var(--fm);margin:8px 0;color:var(--pen)}
+/* 낮은 가로 화면: 눈금판 띠를 가늘게 */
+@media (orientation:landscape) and (max-height:499px){:root{--bandh:clamp(44px,12svh,60px)} #bandname{top:0;height:var(--bandh);width:64px;font-size:12px;left:max(4px,env(safe-area-inset-left))} #bandname small{display:none} .stn span{font-size:10px;margin-bottom:2px}}
