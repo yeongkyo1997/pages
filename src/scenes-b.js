@@ -52,7 +52,7 @@ def('s917', {
 function g929(e) { const W = e.W, H = e.H, m = e.mobile, y0 = H * .07, rh = H * .86 / 16, xs = m ? W * .4 : W * .34, aw = W * .96 - xs, cw = W * .01736, xc = xs + aw * .62; return { W, H, m, y0, rh, xs, aw, cw, xc, ry: i => y0 + i * rh + rh * .5 }; }
 const DIFF929 = [3, 7, 8, 9, 14];
 def('s929', {
-  bg: 'cream', rest: 92.78, dial: () => 92.78, th: [[.5, 4, 'clip'], [.76, 4, 'lock']],
+  fga: .2, bg: 'cream', rest: 92.78, dial: () => 92.78, th: [[.5, 4, 'clip'], [.76, 4, 'lock']],
   cam(p, e) { const g = g929(e), y3 = g.ry(3) / e.H, y14 = g.ry(14) / e.H, xm = (g.xc - 2.4 * g.cw) / e.W, x14 = (g.xc + g.cw * .9) / e.W; return camAt([[0, 1, .5, .5], [.18, 1, .5, .5], [.26, Z.R2, xm, y3], [.4, Z.R2, xm, y3], [.48, Z.R4, x14, y14], [.56, Z.R4, x14, y14], [.68, 1, .5, .5], [.9, 1, .5, .5], [1, .62, .5, .5]], p, e.W, e.H); },
   update(sc, p) { const st = sc.st, side = E.f < 92.9 ? 0 : 1, k = p < .44 ? 3 : p < .62 ? 14 : DIFF929[Math.min(4, Math.floor(seg(p, .62, .98) * 5))]; if (st.side !== side || st.k !== k) { st.side = side; st.k = k; const it = D.ITEMS[k]; dyn('winside', (side ? '붉은 실 쪽 · 수신 확인: ' + it.card : '인쇄 눈금 쪽 · 청취 기억: ' + it.mem)); } },
   mid(c, p, e) { const g = g929(e), W = e.W, H = e.H, px = e.px, dr = seg(p, 0, .2), big = e.z > 6;

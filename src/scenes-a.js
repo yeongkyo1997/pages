@@ -7,6 +7,9 @@ function gnum(c, p, e, txt, a0, a1, a2, a3, o) { o = o || {}; if (e.mobile && o.
 const vis = (p, a, b, f) => { f = f || .03; return ss(a - f, a, p) * (1 - ss(b, b + f, p)); };
 // 화면 고정 라벨 자리
 const scr = (k, x, y, v, an) => [k, x, y, v, an, true];
+// 원경의 잡음 격자: 제 장치만 그리는 장에도 유리 창의 잡음은 옅게 깔려 있다. 원고는 큐 시트가 맡으므로 여기 칸은 끝까지 잡음이다(정지 화면 모드에서는 끈다)
+function farGrid(c, p, e) { const zf = 1 - ss(2.4, 4, e.z); if (e.flow || zf <= 0) return; const st = e.st, W = e.W, H = e.H; if (st.fgw !== W || st.ftier !== e.tier) { const d = gridDims(false); st.fg = mkGrid(d[0], d[1], 31 + e.sc.i * 17); st.fgw = W; st.ftier = e.tier; }
+  gridDraw(c, st.fg, 0, 0, W, H, 0, e.ph, { a: (e.sc.def.fga || .34) * zf }); } // 접사 배율에서는 물러난다
 
 /* ---------- 전원 「예열」 ---------- */
 function wg(e) { const W = e.W, H = e.H, u = Math.min(W, H), m = W * .11, ry = .7 * u / 17 / 2; const th = .111 * H, ty = H + m * 1.3, pitch = ry * 1.1;
@@ -37,7 +40,9 @@ def('warm', {
     const nz = ss(.84, .9, p); if (nz > 0) { const st = e.st; if (!st.g || st.gw !== W) { const d = gridDims(false); st.g = mkGrid(d[0], d[1], 5); st.gw = W; } gridDraw(c, st.g, 0, 0, W, H, 0, e.ph, { a: nz }); } },
   near(c, p, e) { const g = wg(e), W = e.W, H = e.H, lit = ss(.08, .18, p), front = clamp(1 - ss(.2, .27, p) + ss(.78, .86, p));
     if (e.z < 4 && front > .01) { c.globalAlpha = front; const m = g.m;
-      if (lit < 1) { c.strokeStyle = col('cream', .9 * seg(p, 0, .06) + .05); c.lineWidth = 2.2 * e.px; c.setLineDash([4000 * e.px]); c.lineDashOffset = 4000 * e.px * (1 - seg(p, 0, .075)); rr(c, -m * 2.2, -m * 2, W + m * 4.4, H + m * 6.2, m * .9); c.stroke(); c.strokeRect(0, 0, W, H); rr(c, -m * .1, H + m * .55, W + m * .2, m * 1.5, m * .2); c.stroke(); circ(c, W * .92, H + m * 1.3, m * .6); c.stroke(); c.setLineDash([]); }
+      if (lit < 1) { const outline = () => { rr(c, -m * 2.2, -m * 2, W + m * 4.4, H + m * 6.2, m * .9); c.stroke(); c.strokeRect(0, 0, W, H); rr(c, -m * .1, H + m * .55, W + m * .2, m * 1.5, m * .2); c.stroke(); circ(c, W * .92, H + m * 1.3, m * .6); c.stroke(); };
+        c.strokeStyle = col('cream', .3); c.lineWidth = 1.4 * e.px; outline(); // 첫 화면: 어둠 속에 옅게 서 있는 윤곽, 그 위를 크림색 선 한 줄이 따라 그린다
+        c.strokeStyle = col('cream', .9 * seg(p, 0, .06) + .05); c.lineWidth = 2.2 * e.px; c.setLineDash([4000 * e.px]); c.lineDashOffset = 4000 * e.px * (1 - seg(p, 0, .075)); outline(); c.setLineDash([]); }
       if (lit > 0) { c.save(); c.beginPath(); c.arc(W / 2, H / 2 + m, lit * (W + H) * 1.6, 0, TAU); c.clip(); cabinet(c, e, 4);
         c.fillStyle = col('ink'); for (let i = 0; i < 9; i++) { rr(c, W * .3 + i * W * .05 - W * .016, H + m * 1.22, W * .032, m * .16, m * .08); c.fill(); } c.restore(); }
       c.globalAlpha = 1; }
@@ -122,7 +127,7 @@ def('s893', {
         if (sl.vd === 'na') { c.strokeStyle = col('ink', .75); c.lineWidth = 1.5 * px; ln(c, r.x + r.w * .56, r.y + r.h * .85, r.x + r.w * .92, r.y + r.h * .15); T(c, sl.n === 24 ? '문서에 없음' : sl.n === 21 ? '총수 없음' : '찾지 못함', r.x + r.w * .93, cy, fs * .7, { a: 'right', b: 'middle', c: col('ink', .7) }); }
         else { ok++; if (ok <= shown) stamp(c, r.x + r.w - r.h * .9, cy, r.h * .42 * (ok === 24 ? settle(e.kick('s893lock'), .14) : 1), 1, 700 + i); else { c.strokeStyle = col('ink', .3); c.lineWidth = px; circ(c, r.x + r.w - r.h * .9, cy, r.h * .36); c.stroke(); } } }
       // 12·13번 칸: 0과 만점 사이의 잉크 줄
-      const bx = g.x0 + g.w * .3, bw = g.w * .62, n = D.EVALS.length, lh = g.bph / (n + 1); c.strokeStyle = col('ink', .6); c.lineWidth = px; ln(c, bx, g.by, bx, g.by + g.bph); ln(c, bx + bw, g.by, bx + bw, g.by + g.bph); T(c, '0', bx, g.by + g.bph + lh * .1, lh * .4, { f: FM, a: 'center', b: 'top', c: col('ink', .68) }); T(c, '100', bx + bw, g.by + g.bph + lh * .1, lh * .4, { f: FM, a: 'center', b: 'top', c: col('ink', .68) });
+      const bx = g.x0 + g.w * .3, bw = g.w * .62, n = D.EVALS.length, lh = g.bph / (n + 1); c.strokeStyle = col('ink', .6); c.lineWidth = px; ln(c, bx, g.by, bx, g.by + g.bph); ln(c, bx + bw, g.by, bx + bw, g.by + g.bph); T(c, '0', bx, g.by + g.bph + lh * .1, lh * .4, { f: FM, a: 'center', b: 'top', c: col('ink', .68) }); T(c, '100', bx + bw, g.by + g.bph + lh * .1, lh * .4, { f: FM, a: 'center', b: 'top', c: col('ink', .68) }); T(c, '개발사 발표 5건 · 아래 1건 제3자', g.x0 + g.w * .02, g.by + lh * .14, Math.min(lh * .34, g.w * .4 / 15), { c: col('ink', .75) });
       for (let i = 0; i < n; i++) { const ev = D.EVALS[i], y = g.by + lh * (i + .7), t = eout(seg(p, .93 + i * .006, .96 + i * .006)); T(c, ev.name, bx - g.w * .012, y, Math.min(lh * .42, g.w * .28 / (ev.name.length * .56)), { a: 'right', b: 'middle' });
         c.strokeStyle = col('ink', ev.by === 'third' ? .55 : .95); c.lineWidth = lh * .3; if (ev.by === 'third') c.setLineDash([lh * .12, lh * .08]); ln(c, bx, y, bx + bw * ev.score / 100 * t, y); c.setLineDash([]); } }
     c.restore(); },

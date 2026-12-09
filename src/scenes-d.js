@@ -114,6 +114,8 @@ def('closing', {
   cam(p, e) { const g = gcl(e), n = E.found.size, a = g.ang(n * (1 - ss(.55, .95, p))), tx = g.cx + Math.cos(a) * g.R * .9, ty = g.cy + Math.sin(a) * g.R * .9; return camAt([[0, 1, .5, .5], [.34, 1, .5, .5], [.48, 5, tx / e.W, ty / e.H], [.56, 5, tx / e.W, ty / e.H], [.78, 1, .5, .5], [1, .4, .5, .6]], p, e.W, e.H); },
   mid(c, p, e) { const g = gcl(e), W = e.W, H = e.H, px = e.px, n = E.found.size, kk = e.kick('closinglock'), v = n * (1 - ss(.55, .95, p)) * (p >= .12 && p < .5 ? settle(kk, .1) : 1), a = g.ang(v);
     c.strokeStyle = col('ink', .07); c.lineWidth = px; grain(c, -W * .5, -H * .5, W * 2, H * 2, 120, 18, W * .012, .2, 1.6);
+    c.fillStyle = col('glass'); c.beginPath(); c.arc(g.cx, g.cy, g.R, PI, TAU); c.closePath(); c.fill(); c.fillStyle = col('ink', .1); c.save(); c.beginPath(); c.arc(g.cx, g.cy, g.R, PI, TAU); c.closePath(); c.clip(); dots(c, g.cx - g.R, g.cy - g.R, g.R * 2, g.R, 500, 61, Math.max(1.2 * px, g.R * .005)); c.restore();
+    c.strokeStyle = col('ink', .5); c.lineWidth = px; c.beginPath(); c.arc(g.cx, g.cy, g.R * .7, PI, TAU); c.stroke(); c.beginPath(); for (let k = 0; k <= 160; k++) { const aa = g.ang(k / 10); c.moveTo(g.cx + Math.cos(aa) * g.R * .7, g.cy + Math.sin(aa) * g.R * .7); c.lineTo(g.cx + Math.cos(aa) * g.R * (k % 10 ? .715 : .74), g.cy + Math.sin(aa) * g.R * (k % 10 ? .715 : .74)); } c.stroke(); ln(c, g.cx - g.R, g.cy, g.cx + g.R, g.cy);
     c.strokeStyle = col('ink'); c.lineWidth = 2 * px; c.beginPath(); c.arc(g.cx, g.cy, g.R, PI, TAU); c.stroke(); c.lineWidth = 1.4 * px; c.beginPath(); for (let k = 0; k <= 16; k++) { const aa = g.ang(k); c.moveTo(g.cx + Math.cos(aa) * g.R * .92, g.cy + Math.sin(aa) * g.R * .92); c.lineTo(g.cx + Math.cos(aa) * g.R, g.cy + Math.sin(aa) * g.R); } c.stroke();
     for (let k = 0; k <= 16; k += e.mobile ? 4 : 2) { const aa = g.ang(k); T(c, String(k), g.cx + Math.cos(aa) * g.R * .84, g.cy + Math.sin(aa) * g.R * .84, g.R * .06, { f: FM, a: 'center', b: 'middle', c: col('ink', .68) }); }
     T(c, '오늘 찾은 방송국', g.cx, g.cy - g.R - H * .035, g.R * .08, { a: 'center', f: FJ });
@@ -124,14 +126,23 @@ def('closing', {
 
 /* ---------- 마감 「정파(停波)」 ---------- */
 function gso(e, p) { const W = e.W, H = e.H, Lw = lerp(W * 3, W, ss(.78, .86, p)), X = f => (f - 87.5) / 20.5 * Lw, cy = H * .5, r = Math.min(H * .07, W * .05) * lerp(1, .5, ss(.78, .86, p)); return { W, H, Lw, X, cy, r }; }
-function strokes(e, p) { const g = gso(e, p), out = []; let L = 0; for (const id of E.order) { const s = BY[id], x = g.X(s.freq), cl = TAU * g.r * 1.04, nl = s.name.length * g.r * .9; out.push({ id, x, name: s.name, freq: s.freq, c0: L, c1: L + cl, n0: L + cl, n1: L + cl + nl }); L += cl + nl; } return { list: out, L, g }; }
+function strokes(e, p) { const g = gso(e, p), out = []; let L = 0, T = 0, px0 = g.X(87.5); for (const id of E.order) { const s = BY[id], x = g.X(s.freq), cl = TAU * g.r * 1.04, nl = s.name.length * g.r * .9, tr = Math.abs(x - px0); out.push({ id, x, name: s.name, freq: s.freq, tr, c0: L, c1: L + cl, n0: L + cl, n1: L + cl + nl }); L += cl + nl; T += tr; px0 = x; }
+  const endX = g.X(E.order.length ? BY[E.order[E.order.length - 1]].freq : 107.18), tail = E.order.length ? 0 : Math.abs(endX - px0); return { list: out, L, T: T + tail, g, tail, endX }; }
 def('signoff', {
   cond: ['m1', 'left'], bg: 'cream', th: [[.775, 4, 'lock']],
   dial() { return E.order.length ? BY[E.order[E.order.length - 1]].freq : 107.18; },
-  tip(e, p) { const S = strokes(e, p), g = S.g, q = seg(p, .18, .66) * S.L; let tx = g.X(88.1), ty = g.cy; for (const s of S.list) { if (q >= s.c0) { if (q <= s.c1) { const a = -PI / 2 + (q - s.c0) / (s.c1 - s.c0) * TAU; tx = s.x + Math.cos(a) * g.r; ty = g.cy + Math.sin(a) * g.r * .92; } else { const t = clamp((q - s.n0) / Math.max(1, s.n1 - s.n0)); tx = s.x - g.r * .6 + t * s.name.length * g.r * .5; ty = g.cy + g.r * 1.9; } } } return { x: tx, y: ty, S, q }; },
-  cam(p, e) { const t = this.tip(e, p), W = e.W, H = e.H, g = t.S.g; if (!E.order.length) return camAt([[0, 1, .5, .5], [1, 1, .5, .5]], p, W, H); const x = t.x / W, y = t.y / H;
+  // 연필 끝의 길: 자리에서 자리로는 종이에서 뗀 채 건너가고(자국 없음), 획은 찾은 순서대로 이어 그린다. 못 찾았으면 빈 눈금 위를 붉은 바늘 앞까지 훑는다
+  tip(e, p) { const S = strokes(e, p), g = S.g, u = seg(p, .18, .66), tau = S.L > 0 ? .28 : 1; let t0 = 0, q = 0, px = g.X(87.5), py = g.cy;
+    const hop = (x1, y1, d) => { const k = clamp((u - t0) / Math.max(1e-6, d)), kk = eio(k); return { x: lerp(px, x1, kk), y: lerp(py, y1, kk) - g.r * .5 * Math.sin(k * PI), S, q, hover: 1 }; };
+    for (const s of S.list) { const dT = tau * s.tr / S.T, dC = (1 - tau) * (s.c1 - s.c0) / S.L, dN = (1 - tau) * (s.n1 - s.n0) / S.L, y0 = g.cy - g.r * .92;
+      if (u < t0 + dT) return hop(s.x, y0, dT); t0 += dT;
+      if (u < t0 + dC) { const k = (u - t0) / dC, a = -PI / 2 + k * TAU; return { x: s.x + Math.cos(a) * g.r, y: g.cy + Math.sin(a) * g.r * .92, S, q: s.c0 + k * (s.c1 - s.c0), hover: 0 }; } t0 += dC;
+      if (u < t0 + dN) { const k = (u - t0) / dN; return { x: s.x - g.r * .6 + k * s.name.length * g.r * .5, y: g.cy + g.r * 1.9, S, q: s.n0 + k * (s.n1 - s.n0), hover: 0 }; } t0 += dN; q = s.n1; px = s.x - g.r * .6 + s.name.length * g.r * .5; py = g.cy + g.r * 1.9; }
+    if (S.tail > 0) { if (u < 1) return hop(S.endX, g.cy, tau * S.tail / S.T); px = S.endX; py = g.cy; }
+    return { x: px, y: py, S, q, hover: S.L > 0 ? 0 : 1 }; },
+  cam(p, e) { const t = this.tip(e, p), W = e.W, H = e.H, x = t.x / W, y = t.y / H;
     return camAt([[0, 1, .5, .5], [.16, 1, .5, .5], [.2, 2.2, x, .5], [.3, 2.2, x, .5], [.34, Z.R4, x, y], [.38, Z.R4, x, y], [.42, 2.2, x, .5], [.66, 2.2, x, .5], [.78, 1, x, .5], [.86, 1, .5, .5], [.9, 1, .5, .5], [1, Z.R0, .5, .78]], p, W, H); },
-  update(sc, p) { setEnv(sc, p, 1); const S = strokes(env, p), q = seg(p, .18, .66) * S.L; let done = 0; for (const s of S.list) if (q >= s.c1) done++; const st = sc.st; if (st.done != null && done > st.done && !E.flow) { E.shake = { t: 0, px: 4 }; E.animUntil = E.t + .7; } st.done = done;
+  update(sc, p) { setEnv(sc, p, 1); const t = this.tip(env, p), S = t.S, q = t.q; let done = 0; for (const s of S.list) if (q >= s.c1) done++; const st = sc.st; if (st.done != null && done > st.done && !E.flow) { E.shake = { t: 0, px: 4 }; E.animUntil = E.t + .7; } st.done = done;
     const L0 = strokes(env, 0).L; if (st.L !== L0) { st.L = L0; dyn('penlen', Math.round(L0).toLocaleString('en-US')); dyn('penw', (L0 / E.W).toFixed(1)); } },
   mid(c, p, e) { const W = e.W, H = e.H, px = e.px, t = this.tip(e, p), S = t.S, g = S.g, big = e.z > 6, rise = eout(seg(p, .08, .18));
     // 시험 신호: 소리 없이 사인파 파형으로만
@@ -139,6 +150,10 @@ def('signoff', {
     if (rise <= 0) return; c.save(); c.translate(0, (1 - rise) * H * 1.1);
     c.fillStyle = col('glass'); c.fillRect(-W, H * .08, g.Lw + W * 2, H * .84); c.strokeStyle = col('ink'); c.lineWidth = 2 * px; ln(c, -W, H * .08, g.Lw + W, H * .08); ln(c, -W, H * .92, g.Lw + W, H * .92);
     c.strokeStyle = col('ink', .08); c.lineWidth = px; grain(c, t.x - W, H * .08, W * 2, H * .84, big ? 2600 : 200, 44, W * .01, .2, 2);
+    // 판의 인쇄: 밴드 이름과 경계, 아래 가장자리의 잔눈금, 종이 티
+    c.fillStyle = col('ink', .12); dots(c, -W * .2, H * .1, g.Lw + W * .4, H * .8, 1500, 77, Math.max(1.2 * px, H * .0035));
+    for (const b of D.BANDS) { const x = g.X(b.lo); c.strokeStyle = col('ink', .3); c.lineWidth = px; ln(c, x, H * .1, x, H * .9); T(c, b.name, x + g.r * .5, H * .22, Math.max(12, g.r * .9), { f: FJ, c: col('ink', .2) }); }
+    c.strokeStyle = col('ink', .45); c.lineWidth = px; c.beginPath(); for (let f = 875; f <= 1080; f += (g.Lw > W * 1.5 ? 1 : 5)) { const x = g.X(f / 10); c.moveTo(x, H * .715); c.lineTo(x, H * (f % 10 === 0 ? .69 : .703)); } c.stroke(); ln(c, g.X(87.5), H * .715, g.X(108), H * .715);
     // 세 밴드를 이은 긴 눈금판
     const by = g.cy - g.r * 1.9; c.strokeStyle = col('ink', .8); c.lineWidth = 1.2 * px; ln(c, g.X(87.5), by, g.X(108), by); c.beginPath(); const stp = g.Lw > W * 1.5 ? 1 : 5; for (let f = 875; f <= 1080; f += stp) { const x = g.X(f / 10); c.moveTo(x, by); c.lineTo(x, by - H * (f % 10 === 0 ? .03 : f % 5 === 0 ? .02 : .01)); } c.stroke();
     for (let f = 88; f <= 108; f += g.Lw > W * 1.5 ? 1 : 4) T(c, String(f), g.X(f), by - H * .045, Math.max(9, H * .018), { f: FM, a: 'center', c: col('ink', .68) });
@@ -150,7 +165,7 @@ def('signoff', {
     if (E.order.length) { const nx = g.X(BY[E.order[E.order.length - 1]].freq); c.strokeStyle = col('red'); c.lineWidth = 2.5 * px; ln(c, nx, H * .1, nx, H * .9); }
     if (big) { c.fillStyle = col('ink', .5); dots(c, t.x - W * .03, t.y - H * .03, W * .06, H * .06, 260, 91, W * .0004); }
     c.restore(); },
-  near(c, p, e) { const W = e.W, H = e.H; cabinet(c, e); if (!E.order.length || p < .18 || p > .78) return; const t = this.tip(e, p), cam = e.cam, x = t.x + .6 * (cam.x - W / 2), y = t.y + .6 * (cam.y - H / 2), L = Math.min(W, H) * .5 / Math.max(1, e.z * .12), w = L * .09, big = e.z > 6;
+  near(c, p, e) { const W = e.W, H = e.H; if (p <= .18 || p >= .86) cabinet(c, e); if (p < .18 || p > .78) return; const t = this.tip(e, p), cam = e.cam, x = t.x + .6 * (cam.x - W / 2), y = t.y + .6 * (cam.y - H / 2), L = Math.min(W, H) * .5 / Math.max(1, e.z * .12), w = L * .09, big = e.z > 6;
     c.save(); c.translate(x, y); c.rotate(-.62); c.fillStyle = col('ink'); c.beginPath(); c.moveTo(0, 0); c.lineTo(w * .18, -w * .6); c.lineTo(-w * .18, -w * .6); c.fill(); // 흑연심
     c.fillStyle = col('cream'); c.beginPath(); c.moveTo(w * .18, -w * .6); c.lineTo(w * .5, -w * 2); c.lineTo(-w * .5, -w * 2); c.lineTo(-w * .18, -w * .6); c.fill(); c.strokeStyle = col('ink'); c.lineWidth = Math.max(1, w * .03); c.stroke();
     if (big) { c.strokeStyle = col('wal', .5); c.lineWidth = w * .012; for (let k = -4; k <= 4; k++) ln(c, k * w * .035, -w * .62, k * w * .1, -w * 1.98); c.strokeStyle = col('cream', .25); for (let k = 0; k < 12; k++) ln(c, (hash(k, 1) - .5) * w * .3, -w * hash(k, 2) * .55, (hash(k, 3) - .5) * w * .3, -w * hash(k, 4) * .55); }
@@ -169,3 +184,6 @@ def('ledger', { bg: 'cream',
     const ph = Math.floor(E.ph * .5); for (const f of sc.fz) { const v = f.src.textContent, on = E.flow || p >= f.th; if (on) { if (f.on !== true || f.v !== v) { f.el.textContent = v; f.el.classList.remove('nz'); f.on = true; f.v = v; } } else if (f.on !== false || f.k !== ph) { let s = ''; for (let i = 0; i < Math.max(1, v.length); i++) s += nza(i + Math.round(f.th * 100), E.ph); f.el.textContent = s; f.el.classList.add('nz'); f.on = false; f.k = ph; } }
     const n = E.flow ? sc.cards.length : Math.floor(sc.cards.length * clamp(p * 1.04) + .001); if (sc.hk === n) return; sc.hk = n; sc.cards.forEach((el, i) => el.classList.toggle('hk', i < n)); },
 });
+
+/* ---------- 원경의 원고 격자: 제 원경을 그리지 않는 장에 공통으로 ---------- */
+for (const id of ['s893', 's905', 's929', 's941', 's965', 's1041', 's1053', 's1073', 'closing', 'signoff']) if (DEF[id] && !DEF[id].far) DEF[id].far = farGrid;

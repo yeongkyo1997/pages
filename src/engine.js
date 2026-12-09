@@ -19,7 +19,7 @@ function setup() {
     const sc = { el, pin, id, kind, pinned: el.dataset.pin === '1', i: SCN.length, top: 0, h: 0, def: DEF[id] || DEF[kind] || {}, act: false, pm: 0, pn: 0, pf: 0, prev: 0, oy: 0, s: 0, st: {}, labs: {}, cue: null,
       freq: el.dataset.f ? +el.dataset.f : null, band: el.dataset.band || null, name: el.dataset.name || '' };
     for (const lb of $$('.lb', el)) sc.labs[lb.dataset.k] = { el: lb, w: 0, h: 0, x: 0, y: 0, o: -1 };
-    const cue = $('.cue', el); if (cue) sc.cue = { el: cue, chars: $$('.cq i', cue).map((s, i) => ({ el: s, ch: s.dataset.c, th: +s.dataset.t, a: /^[\x20-\x7e]$/.test(s.dataset.c), on: null, nz: -1, i })) };
+    const cue = $('.cue', el); if (cue) sc.cue = { el: cue, tag: $('.ctag', cue), chars: $$('.cq i', cue).map((s, i) => ({ el: s, ch: s.dataset.c, th: +s.dataset.t, a: /^[\x20-\x7e]$/.test(s.dataset.c), on: null, nz: -1, i })) };
     SCN.push(sc); BY[id] = sc; if (sc.pinned) PIN.push(sc); if (kind === 'st') STN.push(sc);
   }
   SCN.forEach((s, i) => { s.prevSc = SCN[i - 1] || null; s.nextSc = SCN[i + 1] || null; });
@@ -30,6 +30,8 @@ const CV = {};
 function measure() {
   const w = root.clientWidth; E.W = w; E.H = $('#svh').offsetHeight || innerHeight; E.FH = Math.max(E.H, $('#stage').offsetHeight || innerHeight);
   E.mobile = w <= 720; E.bandH = $('#band').offsetHeight; E.dpr = Math.min(2, devicePixelRatio || 1) * (E.tier === 0 ? .75 : 1);
+  // 큐 시트가 높이 한도에서 잘리면 줄 간격을 줄이고, 그래도 넘치면 판정 표찰을 띠 위 꼬리표로 올린다
+  if (!E.flow) { const over = el => { const rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect().bottom > el.getBoundingClientRect().bottom - 1; }; for (const s of SCN) if (s.cue) { const el = s.cue.el; el.classList.remove('tight', 'tab'); if (over(el)) { el.classList.add('tight'); if (over(el)) el.classList.add('tab'); } } }
   let ch = 0; if (E.mobile) for (const s of SCN) if (s.cue) ch = Math.max(ch, s.cue.el.offsetHeight); E.cueH = ch;
   E.Hs = Math.max(240, E.H - E.bandH - (E.mobile ? ch : 0));
   if (!E.flow) for (const k of ['far', 'mid', 'near']) { const c = CV[k].canvas; c.width = Math.round(w * E.dpr); c.height = Math.round(E.FH * E.dpr); }
@@ -129,8 +131,9 @@ function labels(sc) {
 /* ---- 큐 시트: 한 줄 원고가 s만큼 잡힌다 ---- */
 function cueUpdate(sc) {
   const q = sc.cue; if (!q) return; const p = sc.pm; let s = sc.kind === 'st' ? sc.s : 1; if (sc.def.cueS) s = sc.def.cueS(sc, p); if (sc.kind !== 'st') s = 1;
-  const slide = sc.pinned ? (ss(.03, .1, p) - ss(.95, 1, p)) : 1; if (q.sl !== slide) { q.sl = slide; q.el.style.transform = E.mobile ? 'translate3d(0,' + Math.round((1 - slide) * 140) + 'px,0)' : 'translate3d(' + Math.round((1 - slide) * 520) + 'px,0,0)'; q.el.style.visibility = slide < .01 ? 'hidden' : 'visible'; }
+  const slide = sc.pinned ? ((sc.i === 0 ? 1 : ss(.03, .1, p)) - ss(.95, 1, p)) : 1; if (q.sl !== slide) { q.sl = slide; q.el.style.transform = E.mobile ? 'translate3d(0,' + Math.round((1 - slide) * 140) + 'px,0)' : 'translate3d(' + Math.round((1 - slide) * 520) + 'px,0,0)'; q.el.style.visibility = slide < .01 ? 'hidden' : 'visible'; }
   if (slide < .01) return; const ph = E.ph;
+  if (q.tag && q.chars.length) { const on = s >= .88 || E.found.has(sc.id); if (q.tagOn !== on) { q.tagOn = on; q.tag.classList.toggle('off', !on); } } // 판정 표찰은 가장 늦게 잡힌다
   for (const c of q.chars) { const on = s > c.th; if (on) { if (c.on !== true) { c.el.textContent = c.ch; c.el.classList.remove('nz'); c.on = true; } } else { const k = Math.floor(ph * (.6 + c.th)) + c.i * 7; if (c.on !== false || c.nz !== k) { c.el.textContent = c.ch === ' ' ? ' ' : c.a ? nza(c.i, ph) : nzc(c.i + 31, ph); if (c.on !== false) c.el.classList.add('nz'); c.on = false; c.nz = k; } } }
 }
 /* ---- 눈금판 띠(관통 장치) ---- */

@@ -9,14 +9,16 @@ const len = s => Array.from(s).length;
 const h32 = (i, s = 0) => { let x = (Math.imul(i | 0, 0x9E3779B1) ^ Math.imul((s | 0) + 0x7F4A7C15, 0x85EBCA6B)) >>> 0; x ^= x >>> 15; x = Math.imul(x, 0x2C1B3C6D); x ^= x >>> 12; x = Math.imul(x, 0x297A2D39); x ^= x >>> 15; return (x >>> 0) / 4294967296; };
 const R = D.RESEARCH, VD = D.VD;
 const vd = k => `<span class="vd v-${k}"><i></i><b>${VD[k]}</b></span>`;
-const cards = c => (c && c.length) ? c.map(id => `<a class="kr" href="#${id}">${id}</a>`).join('') + `<span class="rd">${R.read} 열람</span>` : '';
+const cards = c => (c && c.length) ? c.map(id => `<a class="kr" href="#${id}">${id}</a>`).join('') + `<span class="rd">${R.read}<span class="rw"> 열람</span></span>` : '';
+// 여러 말이 섞인 멘트(사연 엽서)의 낱말마다 제 언어를 단다
+const langMark = s => s.replace(/[\u3040-\u30ff]+/g, m => `<span lang="ja">${m}</span>`).replace(/\bmeeting\b/, '<span lang="en">meeting</span>').replace(/c’est la vie\./, '<span lang="fr">c’est la vie.</span>');
 const NUMT = { survey: 1, derived: 1, page: 1, record: 1, empty: 1, demo: 1 };
 
 function lb(l, sid) {
   const k = `data-k="${l.k}"`;
   switch (l.n) {
     case 'note': return `<span class="lb t-note" ${k}>${esc(l.text)}${l.vd ? vd(l.vd) : ''}${cards(l.c)}</span>`;
-    case 'ment': return `<span class="lb t-ment ment" ${k}><q>${esc(l.text)}</q></span>`;
+    case 'ment': return `<span class="lb t-ment ment" ${k}><q>${langMark(esc(l.text))}</q></span>`;
     case 'btn': return `<button type="button" class="lb t-btn" ${k} ${l.attrs || ''}>${esc(l.text)}</button>`;
     case 'cards12': return `<span class="lb row12" ${k} role="group" aria-label="대표 확인증 열두 장">${D.CARDS.slice(0, 12).map(c => `<button type="button" data-det="${c.id}" aria-label="${c.id} ${esc(c.title)} 뒷면 보기">${c.id}</button>`).join('')}</span>`;
     case 'chan': return `<span class="lb t-note" ${k}>원고 채널 <b data-dyn="chname" lang="ko">한국어</b>${vd('feel')}</span>`;
@@ -38,7 +40,8 @@ function cue(sc) {
   let q = '';
   if (sc.kind === 'st') { const gs = Array.from(new Intl.Segmenter('ko', { granularity: 'grapheme' }).segment(sc.line), x => x.segment);
     q = `<span class="cq" aria-hidden="true">${gs.map((c, i) => `<i data-c="${esc(c)}" data-t="${(0.06 + 0.82 * h32(i, len(sc.id) * 31 + sc.id.charCodeAt(2))).toFixed(3)}">${esc(c)}</i>`).join('')}</span>`; }
-  return `<p class="cue">${q}<span class="sline${sc.kind === 'st' ? '' : ' plain'}">${esc(sc.line)}</span></p>`;
+  const tg = D.TAGS[sc.id], tag = tg ? `<span class="ctag">${tg.map(x => typeof x === 'string' ? `<span class="ck">${esc(x)}</span>` : vd(x.vd) + cards(x.c)).join('<span class="cs">·</span>')}</span>` : '';
+  return `<p class="cue">${q}<span class="sline${sc.kind === 'st' ? '' : ' plain'}">${esc(sc.line)}</span>${tag}</p>`;
 }
 const fLabel = sc => sc.id === 's983' ? '98.0 – 98.6' : sc.freq != null ? sc.freq.toFixed(1) : sc.kind === 'warm' ? '전원' : sc.kind === 'sw' ? '전환' : sc.kind === 'nz' ? '' : '마감';
 
@@ -52,7 +55,7 @@ const det = [];
 det.push(`<div id="det-items" hidden><h3>주파수 대장</h3>${D.ITEMS.map(it => `<details><summary><b>${it.n}. ${esc(it.name)}</b> ${esc(it.v)} ${vd(it.vd)}</summary><p>원래 항목: ${esc(it.orig)}<br>판정 사유: ${esc(it.why)}</p><ul>${it.c.map(id => { const c = D.CARDS.find(x => x.id === id); return `<li><a class="kr" href="#${id}">${id}</a> ${esc(c.title)} — ${esc(c.org)} · ${esc(c.date)} · 열람 ${R.date}<br><span class="url">${esc(c.url)}</span></li>`; }).join('')}</ul></details>`).join('')}</div>`);
 det.push(`<div id="det-cmp" hidden><h3>청취 일지와 카드</h3><table><thead><tr><th>항목</th><th>청취 일지(기억)</th><th>카드(조사)</th><th>상태</th></tr></thead><tbody>${D.ITEMS.map(it => `<tr><th scope="row">${it.n}. ${esc(it.name)}</th><td>${esc(it.mem)}</td><td>${esc(it.card)}</td><td>${it.cmp === 'same' ? '겹침' : it.cmp === 'diff' ? '어긋남: ' + esc(it.fx) : it.cmp === 'label' ? '표기 다름(틈 0)' : '기억 없음'}</td></tr>`).join('')}</tbody></table><details><summary>청취 일지 전문(조회 전에 적고 고치지 않음)</summary><pre class="log">${esc(LOG)}</pre></details></div>`);
 for (const c of D.CARDS.slice(0, 12)) det.push(`<div id="det-${c.id}" hidden><h3>${c.id} 뒷면</h3><p><b>${esc(c.title)}</b><br>${esc(c.org)} · ${c.grade}등급<br><span class="url">${esc(c.url)}</span><br>${esc(c.date)} · 열람 ${R.date}<br>근거가 된 칸: ${basis(c.id)}</p><p><a class="kr" href="#${c.id}">철에서 보기</a></p></div>`);
-det.push(`<div id="det-chan" hidden><h3>채널 성적표</h3><p>시험 Global-MMLU(42개 언어) · zero-shot · 적응형 사고 · max effort · 같은 모델의 영어 점수 대비 % · 측정 주체 Anthropic(개발사 발표) ${cards(['K05'])}<br>1%p 미만의 차는 측정 잡음입니다. 차단·무응답 문항(최대 1.7%)은 빠져 있습니다.</p><table><thead><tr><th>언어</th><th>영어 대비</th></tr></thead><tbody>${D.LANGS.map(l => `<tr><th scope="row">${esc(l.ko)} <small lang="en">${esc(l.en)}</small></th><td>${l.score}%</td></tr>`).join('')}</tbody></table></div>`);
+det.push(`<div id="det-chan" hidden><h3>채널 성적표</h3><p>시험 Global-MMLU(42개 언어) · zero-shot · 적응형 사고 · max effort · 같은 모델의 영어 점수 대비 % · 측정 주체 Anthropic(개발사 발표) · 발표일: 문서에 날짜 표기 없음 ${cards(['K05'])}<br>1%p 미만의 차는 측정 잡음입니다. 차단·무응답 문항(최대 1.7%)은 빠져 있습니다.</p><table><thead><tr><th>언어</th><th>영어 대비</th></tr></thead><tbody>${D.LANGS.map(l => `<tr><th scope="row">${esc(l.ko)} <small lang="en">${esc(l.en)}</small></th><td>${l.score}%</td></tr>`).join('')}</tbody></table></div>`);
 det.push(`<div id="det-term" hidden><h3>단자 목록</h3><p>형식상 연결 가능(Anthropic 제공 도구 11종) ${cards(['K09'])}</p><ul>${D.TOOLS.map(t => `<li><b>${esc(t.ko)}</b> <small lang="en">${esc(t.en)}</small> · ${t.side} — ${esc(t.does)} · 오늘 밤 같은 설비인지 확인 불가</li>`).join('')}</ul><p>중계소 단자 14곳 ${cards(['K01', 'K19'])}</p><ul>${D.RELAYS.map(r => `<li lang="en">${esc(r)}</li>`).join('')}</ul><p>오늘 밤 꽂힌 회선(이 세션에서 실제로 쓴 것, ${vd('feel')}): ${D.TONIGHT.map(t => esc(t[0]) + (t[1] ? '(조사에 씀)' : '')).join(' · ')}</p></div>`);
 det.push(`<div id="det-jam" hidden><h3>송출 일지</h3><p>받아 온 문서 속에서 지시처럼 보인 문장 ${R.injections}건. 세 가지를 검사했고 하나도 따르지 않았습니다.</p><ol>${D.JAMLOG.map(j => `<li>${esc(j)} — 호출 부호 형식: 아님 · 편성표: 없음 · 심의 규정 범위: 해당 없음 → 방해 전파 1건, 따르지 않음</li>`).join('')}</ol></div>`);
 
@@ -83,11 +86,13 @@ function ledger(attrs) {
 <p class="lhead">조사일 <b data-n="record">${R.date}</b> · 오늘 밤 듣는 당신에게는 이미 지난 전파일 수 있습니다. · 목표 ${R.goal}장에 모자람 없음: 채택 <b data-n="record">${R.adopted}</b>장(1등급 ${R.grade.g1} · 2등급 ${R.grade.g2} · 3등급 ${R.grade.g3}). 문서는 같은 주소의 마크다운 판으로도 열었습니다.</p>
 <div class="cols"><div><h3>확인증 목록</h3><ol class="cards">${D.CARDS.slice(0, 16).map(cardRow).join('')}</ol></div>
 <div><h3 class="cont">확인증 목록(이어서)</h3><ol class="cards" start="17">${D.CARDS.slice(16).map(cardRow).join('')}</ol>
+<table class="sr"><caption>확인증 목록(표)</caption><thead><tr><th>번호</th><th>문서명</th><th>발행 기관</th><th>등급</th><th>주소</th><th>발행일 또는 최종 수정일</th><th>열람일</th></tr></thead><tbody>${D.CARDS.map(c => `<tr><th scope="row">${c.id}</th><td>${esc(c.title)}</td><td>${esc(c.org)}</td><td>${c.grade}등급</td><td>${esc(c.url)}</td><td>${esc(c.date)}</td><td>${R.date}</td></tr>`).join('')}</tbody></table>
 <h3>수신 불능 항목</h3><ul>${D.SLOTS.filter(s => s.vd === 'na').map(s => `<li>제원 ${s.n}. ${esc(s.name)} — ${esc(s.note)}</li>`).join('')}<li>제원 28의 한국어 글자 / 토큰 — 공식 수치 없음</li><li>프롬프트 주입 측정값 — 시스템 카드 PDF를 열지 못함</li></ul>
 <p>이 세션의 네트워크가 막아 열지 못한 문서 <b data-n="record">${R.blocked}</b>건: ${D.UNOPENED.map(u => `${esc(u.title)} <span class="url">(${u.host})</span>`).join(' · ')}. 검색 요약으로만 본 값은 싣지 않았습니다.</p>
 <h3>읽고 버린 문서</h3><ul>${D.DISCARDED.map(d => `<li>${esc(d.title)} — ${esc(d.why)}</li>`).join('')}</ul></div>
-<div><h3>제작 기록</h3><dl class="rec">${rec('보낸 조회', R.queries, 'record')}${rec('연 문서', R.opened, 'record')}${rec('채택 카드', R.adopted, 'record')}${rec('버린 문서', R.discarded, 'record')}${rec('문서 속 지시', R.injections + '건 · 따른 것 0', 'record')}${rec('조사일', R.date)}${rec('제원표 칸', R.slots.total, 'record')}${rec('조회한 칸', R.slots.queried, 'record')}${rec('확인한 칸', R.slots.confirmed, 'record')}${rec('빈 칸', R.slots.empty, 'record')}${rec('대장 조회 · 확인', R.items.queried + ' · ' + R.items.confirmed, 'record')}</dl>
-<h3>송신 제원표</h3>${slotsTbl()}</div></div>
+<div><h3>제작 기록</h3><dl class="rec">${rec('보낸 조회', R.queries, 'record')}${rec('연 문서', R.opened, 'record')}${rec('채택 카드', R.adopted, 'record')}${rec('버린 문서', R.discarded, 'record')}${rec('문서 속 지시', R.injections + '건 · 따른 것 0', 'record')}${rec('조사일', R.date)}</dl>
+<h3>송신 제원표</h3>${slotsTbl()}
+<dl class="rec">${rec('제원표 칸', R.slots.total, 'record')}${rec('조회한 칸', R.slots.queried, 'record')}${rec('확인한 칸', R.slots.confirmed, 'record')}${rec('빈 칸', R.slots.empty, 'record')}${rec('대장 조회 · 확인', R.items.queried + ' · ' + R.items.confirmed, 'record')}</dl></div></div>
 <h3>송출 기록</h3><p class="lhead">아래는 이 페이지가 지금 스스로 센 값입니다.</p>
 <dl class="rec">${dynr('방송국 수', 'c_st', '곳')}${dynr('장면 수', 'c_sc', '개')}${dynr('원고 글자 수(2,000자 이하)', 'c_script', '자')}${dynr('멘트 글자 수(1,000자 이하)', 'c_ment', '자')}${dynr('채널 줄 글자 수', 'c_chl', '자')}${dynr('방송 길이', 'c_len', '배')}${dynr('조사 값', 'c_survey', '개')}${dynr('파생 값', 'c_derived', '개')}${dynr('페이지가 센 값', 'c_page', '개')}${dynr('제작 기록', 'c_record', '개')}${dynr('빈 눈금', 'c_empty', '개')}${dynr('찾은 방송국', 'found', ' / 16')}${dynr('신호 · 언어 · 원거리', 'c_bands', '')}</dl>
 <p class="lhead">찾은 순서: <span data-dyn="order">—</span></p>
