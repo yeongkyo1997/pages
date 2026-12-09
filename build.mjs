@@ -83,7 +83,7 @@ function ledger(attrs) {
   const dynr = (k, key, u) => `<div><dt>${k}</dt><dd><b class="fz" aria-hidden="true">—</b><span class="sr" data-n="page" data-dyn="${key}">—</span>${u || ''}</dd></div>`;
   return `<section ${attrs} aria-labelledby="h-ledger"><div class="pin"><div class="ldg tbl">
 <h2 class="st-h" id="h-ledger">확인증 철</h2>
-<p class="lhead">조사일 <b data-n="record">${R.date}</b> · 오늘 밤 듣는 당신에게는 이미 지난 전파일 수 있습니다. · 목표 ${R.goal}장에 모자람 없음: 채택 <b data-n="record">${R.adopted}</b>장(1등급 ${R.grade.g1} · 2등급 ${R.grade.g2} · 3등급 ${R.grade.g3}). 문서는 같은 주소의 마크다운 판으로도 열었습니다.</p>
+<p class="lhead">조사일 <b data-n="record">${R.date}</b> · 오늘 밤 듣는 당신에게는 이미 지난 전파일 수 있습니다. · 목표 ${R.goal}장에 모자람 없음: 채택 <b data-n="record">${R.adopted}</b>장(1등급 ${R.grade.g1} · 2등급 ${R.grade.g2} · 3등급 ${R.grade.g3}). 문서는 같은 주소의 마크다운 판으로도 열었습니다. 이 페이지는 개발사의 공식 발표물이 아니라, 모델이 공개 문서를 열어 보고 쓴 자기소개입니다.</p>
 <div class="cols"><div><h3>확인증 목록</h3><ol class="cards">${D.CARDS.slice(0, 16).map(cardRow).join('')}</ol></div>
 <div><h3 class="cont">확인증 목록(이어서)</h3><ol class="cards" start="17">${D.CARDS.slice(16).map(cardRow).join('')}</ol>
 <div class="sr"><table><caption>확인증 목록(표)</caption><thead><tr><th>번호</th><th>문서명</th><th>발행 기관</th><th>등급</th><th>주소</th><th>발행일 또는 최종 수정일</th><th>열람일</th></tr></thead><tbody>${D.CARDS.map(c => `<tr><th scope="row">${c.id}</th><td>${esc(c.title)}</td><td>${esc(c.org)}</td><td>${c.grade}등급</td><td>${esc(c.url)}</td><td>${esc(c.date)}</td><td>${R.date}</td></tr>`).join('')}</tbody></table></div>
@@ -125,6 +125,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>심야 다국어 방송 편성표 — Claude Fable 5.2의 자기소개</title>
+<meta name="claude:search" content="Claude Fable 5.2가 작은 진공관 라디오 방송국이 되어 자기를 소개하는 스크롤 인터랙티브 웹 에세이입니다. 스크롤로 큰 다이얼을 돌리고 노브로 미세 동조해 열여섯 방송국을 찾으면, 방송국마다 공개 문서로 확인한 제원(컨텍스트 창, 청취료, 언어별 성적 등)이 재료의 양으로 그려집니다. 크림색 수신기와 호두나무, 붉은 바늘, 잡음 글자로 이루어진 화면이고 끝에는 출처 서른한 장을 묶은 확인증 철이 있습니다. 스크롤리텔링, 데이터 에세이, AI 모델 자기소개 페이지라고도 부를 수 있습니다.">
 <meta name="description" content="진공관 라디오의 다이얼을 돌려 듣는 Claude Fable 5.2의 자기소개. ${R.date} 조사, 수신 확인증 ${R.adopted}장.">
 <meta name="theme-color" content="#2b2118">
 <link rel="preconnect" href="https://fonts.googleapis.com">

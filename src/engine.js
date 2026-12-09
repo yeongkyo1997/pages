@@ -29,7 +29,7 @@ function setup() {
 const CV = {};
 function measure() {
   const w = root.clientWidth; E.W = w; E.H = $('#svh').offsetHeight || innerHeight; E.FH = Math.max(E.H, $('#stage').offsetHeight || innerHeight);
-  E.mobile = w <= 720; E.bandH = $('#band').offsetHeight; E.dpr = Math.min(2, devicePixelRatio || 1) * (E.tier === 0 ? .75 : 1);
+  E.mobile = w <= 720; E.bandH = $('#band').offsetHeight; E.safeT = parseFloat(getComputedStyle($('#svh')).paddingTop) || 0; /* 화면 위쪽 안전 영역(앱의 윗줄 아래로 그려질 때) */ E.dpr = Math.min(2, devicePixelRatio || 1) * (E.tier === 0 ? .75 : 1);
   // 큐 시트가 높이 한도에서 잘리면 줄 간격을 줄이고, 그래도 넘치면 판정 표찰을 띠 위 꼬리표로 올린다
   if (!E.flow) { const over = el => { const rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect().bottom > el.getBoundingClientRect().bottom - 1; }; for (const s of SCN) if (s.cue) { const el = s.cue.el; el.classList.remove('tight', 'tab'); if (over(el)) { el.classList.add('tight'); if (over(el)) el.classList.add('tab'); } } }
   let ch = 0; if (E.mobile) for (const s of SCN) if (s.cue) ch = Math.max(ch, s.cue.el.offsetHeight); E.cueH = ch;
@@ -113,19 +113,19 @@ function draw() {
 /* ---- 무대 위 수치 라벨 ---- */
 function labels(sc) {
   const d = sc.def; if (!d.labels) return; const pinOK = sc.pinned ? true : true; setEnv(sc, sc.pm, 1); const cam = camOf(sc, sc.pm); env.z = cam.z; env.cam = cam;
-  const list = d.labels(sc.pm, env) || [], W = E.W, Hs = E.Hs, seen = {}, vis = [];
+  const list = d.labels(sc.pm, env) || [], W = E.W, Hs = E.Hs, seen = {}, vis = [], top0 = 6 + (E.safeT || 0);
   const offY = sc.pinned ? 0 : -(sc.top - E.y);
   for (const it of list) { const L = sc.labs[it[0]]; if (!L) continue; seen[it[0]] = 1; if (L.el._dirty) { L.el._dirty = 0; L.w = L.el.offsetWidth; L.h = L.el.offsetHeight; } const o = clamp(it[3] == null ? 1 : it[3]); if (o <= .01) { if (L.o !== 0) { L.el.style.opacity = 0; L.el.style.visibility = 'hidden'; L.o = 0; } continue; }
     let x = it[5] ? it[1] : (it[1] - cam.x) * cam.z + W / 2, yy = it[5] ? it[2] : (it[2] - cam.y) * cam.z + Hs / 2; const an = it[4] || 'l';
     if (!it[5] && (x < -30 || x > W + 30 || yy < -30 || yy > Hs + 30)) { if (L.o !== 0) { L.el.style.opacity = 0; L.el.style.visibility = 'hidden'; L.o = 0; } continue; }
     x = an === 'c' ? x - L.w / 2 : an === 'r' ? x - L.w - 8 : x + 8; yy -= L.h / 2;
-    L.tx = clamp(x, 6, Math.max(6, W - L.w - 6)); L.ty = clamp(yy, 6, Math.max(6, Hs - L.h - 6)); L.to = o; vis.push(L); }
+    L.tx = clamp(x, 6, Math.max(6, W - L.w - 6)); L.ty = clamp(yy, top0, Math.max(top0, Hs - L.h - 6)); L.to = o; vis.push(L); }
   for (const k in sc.labs) if (!seen[k]) { const L = sc.labs[k]; if (L.o !== 0) { L.el.style.opacity = 0; L.el.style.visibility = 'hidden'; L.o = 0; } }
   // 겹침 풀기: 먼저 아래로 밀고, 바닥과 큐 시트에 걸린 것은 아래에서부터 위로 올린다
   const cueR = !E.mobile && sc.cue && sc.cue.w && sc.pinned && (sc.cue.sl == null || sc.cue.sl > .3) ? { x: W - 16 - sc.cue.w - 6, y: Hs - 14 - sc.cue.h - 6 } : null;
   const hit = (A, B) => B.tx < A.tx + A.w + 4 && B.tx + B.w + 4 > A.tx && B.ty < A.ty + A.h + 3 && B.ty + B.h + 3 > A.ty;
   vis.sort((a, b) => a.ty - b.ty); for (let i = 0; i < vis.length; i++) for (let j = 0; j < i; j++) { const A = vis[j], B = vis[i]; if (hit(A, B)) B.ty = A.ty + A.h + 4; }
-  vis.sort((a, b) => a.ty - b.ty); for (let i = vis.length - 1; i >= 0; i--) { const B = vis[i]; let lim = Hs - 4 - B.h; if (cueR && B.tx + B.w > cueR.x) lim = Math.min(lim, cueR.y - B.h - 2); if (B.ty > lim) B.ty = lim; for (let n = 0, mv = true; mv && n < 8; n++) { mv = false; for (let j = i + 1; j < vis.length; j++) { const A = vis[j]; if (hit(A, B)) { B.ty = A.ty - B.h - 4; mv = true; } } } if (B.ty < 6) B.ty = 6; }
+  vis.sort((a, b) => a.ty - b.ty); for (let i = vis.length - 1; i >= 0; i--) { const B = vis[i]; let lim = Hs - 4 - B.h; if (cueR && B.tx + B.w > cueR.x) lim = Math.min(lim, cueR.y - B.h - 2); if (B.ty > lim) B.ty = lim; for (let n = 0, mv = true; mv && n < 8; n++) { mv = false; for (let j = i + 1; j < vis.length; j++) { const A = vis[j]; if (hit(A, B)) { B.ty = A.ty - B.h - 4; mv = true; } } } if (B.ty < top0) B.ty = top0; }
   for (const L of vis) { const x = Math.round(L.tx), yy = Math.round(L.ty + offY); if (L.x !== x || L.y !== yy) { L.el.style.transform = 'translate3d(' + x + 'px,' + yy + 'px,0)'; L.x = x; L.y = yy; } const o = Math.round(L.to * 20) / 20; if (L.o !== o) { L.el.style.opacity = o; L.el.style.visibility = 'visible'; L.o = o; } }
 }
 /* ---- 큐 시트: 한 줄 원고가 s만큼 잡힌다 ---- */
