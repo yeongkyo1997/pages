@@ -125,8 +125,8 @@ def('closing', {
 });
 
 /* ---------- 마감 「정파(停波)」 ---------- */
-function gso(e, p) { const W = e.W, H = e.H, Lw = lerp(W * 3, W, ss(.78, .86, p)), X = f => (f - 87.5) / 20.5 * Lw, cy = H * .5, r = Math.min(H * .07, W * .05) * lerp(1, .5, ss(.78, .86, p)); return { W, H, Lw, X, cy, r }; }
-function strokes(e, p) { const g = gso(e, p), out = []; let L = 0, T = 0, px0 = g.X(87.5); for (const id of E.order) { const s = BY[id], x = g.X(s.freq), cl = TAU * g.r * 1.04, nl = s.name.length * g.r * .9, tr = Math.abs(x - px0); out.push({ id, x, name: s.name, freq: s.freq, tr, c0: L, c1: L + cl, n0: L + cl, n1: L + cl + nl }); L += cl + nl; T += tr; px0 = x; }
+function gso(e, p) { const W = e.W, H = e.H, m = e.mobile, k = ss(.78, .86, p), Lw = lerp(W * (m ? 5 : 3), W, k), X = f => (f - 87.5) / 20.5 * Lw, cy = H * .5, r0 = Math.min(H * .07, W * .05), r = lerp(m ? Math.min(H * .07, W * .085) : r0, r0 * .5, k); return { W, H, Lw, X, cy, r }; } // 좁은 화면은 판을 더 길게 펴서 동그라미가 서로 닿지 않게 한다
+function strokes(e, p) { const g = gso(e, p), out = []; let L = 0, T = 0, px0 = g.X(87.5); for (const id of E.order) { const s = BY[id], x = g.X(s.freq), cl = TAU * g.r * 1.04, nl = s.name.length * g.r * .9, tr = Math.abs(x - px0), nw = s.name.length * g.r * .5, row = STN.indexOf(s) % 2; out.push({ id, x, name: s.name, freq: s.freq, tr, nw, nx0: x - nw / 2, ny: g.cy + g.r * (2.1 + row * .8), c0: L, c1: L + cl, n0: L + cl, n1: L + cl + nl }); L += cl + nl; T += tr; px0 = x; }
   const endX = g.X(E.order.length ? BY[E.order[E.order.length - 1]].freq : 107.18), tail = E.order.length ? 0 : Math.abs(endX - px0); return { list: out, L, T: T + tail, g, tail, endX }; }
 def('signoff', {
   cond: ['m1', 'left'], bg: 'cream', th: [[.775, 4, 'lock']],
@@ -137,11 +137,11 @@ def('signoff', {
     for (const s of S.list) { const dT = tau * s.tr / S.T, dC = (1 - tau) * (s.c1 - s.c0) / S.L, dN = (1 - tau) * (s.n1 - s.n0) / S.L, y0 = g.cy - g.r * .92;
       if (u < t0 + dT) return hop(s.x, y0, dT); t0 += dT;
       if (u < t0 + dC) { const k = (u - t0) / dC, a = -PI / 2 + k * TAU; return { x: s.x + Math.cos(a) * g.r, y: g.cy + Math.sin(a) * g.r * .92, S, q: s.c0 + k * (s.c1 - s.c0), hover: 0 }; } t0 += dC;
-      if (u < t0 + dN) { const k = (u - t0) / dN; return { x: s.x - g.r * .6 + k * s.name.length * g.r * .5, y: g.cy + g.r * 1.9, S, q: s.n0 + k * (s.n1 - s.n0), hover: 0 }; } t0 += dN; q = s.n1; px = s.x - g.r * .6 + s.name.length * g.r * .5; py = g.cy + g.r * 1.9; }
+      if (u < t0 + dN) { const k = (u - t0) / dN; return { x: s.nx0 + k * s.nw, y: s.ny - g.r * .15, S, q: s.n0 + k * (s.n1 - s.n0), hover: 0 }; } t0 += dN; q = s.n1; px = s.nx0 + s.nw; py = s.ny - g.r * .15; }
     if (S.tail > 0) { if (u < 1) return hop(S.endX, g.cy, tau * S.tail / S.T); px = S.endX; py = g.cy; }
     return { x: px, y: py, S, q, hover: S.L > 0 ? 0 : 1 }; },
   cam(p, e) { const t = this.tip(e, p), W = e.W, H = e.H, x = t.x / W, y = t.y / H;
-    return camAt([[0, 1, .5, .5], [.16, 1, .5, .5], [.2, 2.2, x, .5], [.3, 2.2, x, .5], [.34, Z.R4, x, y], [.38, Z.R4, x, y], [.42, 2.2, x, .5], [.66, 2.2, x, .5], [.78, 1, x, .5], [.86, 1, .5, .5], [.9, 1, .5, .5], [1, Z.R0, .5, .78]], p, W, H); },
+    return camAt([[0, 1, .5, .5], [.16, 1, .5, .5], [.2, 2.1, x, .54], [.3, 2.1, x, .54], [.34, Z.R4, x, y], [.38, Z.R4, x, y], [.42, 2.1, x, .54], [.66, 2.1, x, .54], [.78, 1, x, .5], [.86, 1, .5, .5], [.9, 1, .5, .5], [1, Z.R0, .5, .78]], p, W, H); },
   update(sc, p) { setEnv(sc, p, 1); const t = this.tip(env, p), S = t.S, q = t.q; let done = 0; for (const s of S.list) if (q >= s.c1) done++; const st = sc.st; if (st.done != null && done > st.done && !E.flow) { E.shake = { t: 0, px: 4 }; E.animUntil = E.t + .7; } st.done = done;
     const L0 = strokes(env, 0).L; if (st.L !== L0) { st.L = L0; dyn('penlen', Math.round(L0).toLocaleString('en-US')); dyn('penw', (L0 / E.W).toFixed(1)); } },
   mid(c, p, e) { const W = e.W, H = e.H, px = e.px, t = this.tip(e, p), S = t.S, g = S.g, big = e.z > 6, rise = eout(seg(p, .08, .18));
@@ -150,6 +150,7 @@ def('signoff', {
     if (rise <= 0) return; c.save(); c.translate(0, (1 - rise) * H * 1.1);
     c.fillStyle = col('glass'); c.fillRect(-W, H * .08, g.Lw + W * 2, H * .84); c.strokeStyle = col('ink'); c.lineWidth = 2 * px; ln(c, -W, H * .08, g.Lw + W, H * .08); ln(c, -W, H * .92, g.Lw + W, H * .92);
     c.strokeStyle = col('ink', .08); c.lineWidth = px; grain(c, t.x - W, H * .08, W * 2, H * .84, big ? 2600 : 200, 44, W * .01, .2, 2);
+    const gl = ss(.86, .95, p); if (gl > 0) { const kc = kelvin(tubeT()); c.fillStyle = rgb(kc, .13 * gl); for (let i = 0; i < 3; i++) { const x = W * (.25 + i * .25); circ(c, x, H * .66, H * .26); c.fill(); circ(c, x, H * .66, H * .15); c.fill(); } }
     // 판의 인쇄: 밴드 이름과 경계, 아래 가장자리의 잔눈금, 종이 티
     c.fillStyle = col('ink', .12); dots(c, -W * .2, H * .1, g.Lw + W * .4, H * .8, 1500, 77, Math.max(1.2 * px, H * .0035));
     for (const b of D.BANDS) { const x = g.X(b.lo); c.strokeStyle = col('ink', .3); c.lineWidth = px; ln(c, x, H * .1, x, H * .9); T(c, b.name, x + g.r * .5, H * .22, Math.max(12, g.r * .9), { f: FJ, c: col('ink', .2) }); }
@@ -160,7 +161,7 @@ def('signoff', {
     for (const s of STN) { const x = g.X(s.freq); c.fillStyle = col('ink'); c.beginPath(); c.moveTo(x - H * .008, by); c.lineTo(x + H * .008, by); c.lineTo(x, by + H * .014); c.fill(); }
     // 찾은 자리마다 연필 동그라미(찾은 순서대로)와 이름
     for (const s of S.list) { if (t.q <= s.c0) break; pencil(c, circlePts(s.x, g.cy, g.r, s.freq * 10 | 0), clamp((t.q - s.c0) / (s.c1 - s.c0)), Math.max(1.6 * px, g.r * .05), .62);
-      const nt = clamp((t.q - s.n0) / Math.max(1, s.n1 - s.n0)); if (nt > 0) { const fs = g.r * .5, tw = s.name.length * fs; c.save(); c.beginPath(); c.rect(s.x - g.r * .8, g.cy + g.r * 1.3, tw * nt + fs * .2, fs * 1.6); c.clip(); T(c, s.name, s.x - g.r * .7, g.cy + g.r * 2.1, fs, { f: FJ, c: col('ink', .66) }); c.restore(); } }
+      const nt = clamp((t.q - s.n0) / Math.max(1, s.n1 - s.n0)); if (nt > 0) { const fs = g.r * .5; c.save(); c.beginPath(); c.rect(s.nx0 - fs * .2, s.ny - fs * 1.1, (s.nw + fs * .4) * nt, fs * 1.6); c.clip(); T(c, s.name, s.x, s.ny, fs, { f: FJ, a: 'center', c: col('ink', .66) }); c.restore(); } }
     // 붉은 바늘: 마지막으로 찾은 자리
     if (E.order.length) { const nx = g.X(BY[E.order[E.order.length - 1]].freq); c.strokeStyle = col('red'); c.lineWidth = 2.5 * px; ln(c, nx, H * .1, nx, H * .9); }
     if (big) { c.fillStyle = col('ink', .5); dots(c, t.x - W * .03, t.y - H * .03, W * .06, H * .06, 260, 91, W * .0004); }

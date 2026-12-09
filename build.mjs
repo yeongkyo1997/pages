@@ -86,7 +86,7 @@ function ledger(attrs) {
 <p class="lhead">조사일 <b data-n="record">${R.date}</b> · 오늘 밤 듣는 당신에게는 이미 지난 전파일 수 있습니다. · 목표 ${R.goal}장에 모자람 없음: 채택 <b data-n="record">${R.adopted}</b>장(1등급 ${R.grade.g1} · 2등급 ${R.grade.g2} · 3등급 ${R.grade.g3}). 문서는 같은 주소의 마크다운 판으로도 열었습니다.</p>
 <div class="cols"><div><h3>확인증 목록</h3><ol class="cards">${D.CARDS.slice(0, 16).map(cardRow).join('')}</ol></div>
 <div><h3 class="cont">확인증 목록(이어서)</h3><ol class="cards" start="17">${D.CARDS.slice(16).map(cardRow).join('')}</ol>
-<table class="sr"><caption>확인증 목록(표)</caption><thead><tr><th>번호</th><th>문서명</th><th>발행 기관</th><th>등급</th><th>주소</th><th>발행일 또는 최종 수정일</th><th>열람일</th></tr></thead><tbody>${D.CARDS.map(c => `<tr><th scope="row">${c.id}</th><td>${esc(c.title)}</td><td>${esc(c.org)}</td><td>${c.grade}등급</td><td>${esc(c.url)}</td><td>${esc(c.date)}</td><td>${R.date}</td></tr>`).join('')}</tbody></table>
+<div class="sr"><table><caption>확인증 목록(표)</caption><thead><tr><th>번호</th><th>문서명</th><th>발행 기관</th><th>등급</th><th>주소</th><th>발행일 또는 최종 수정일</th><th>열람일</th></tr></thead><tbody>${D.CARDS.map(c => `<tr><th scope="row">${c.id}</th><td>${esc(c.title)}</td><td>${esc(c.org)}</td><td>${c.grade}등급</td><td>${esc(c.url)}</td><td>${esc(c.date)}</td><td>${R.date}</td></tr>`).join('')}</tbody></table></div>
 <h3>수신 불능 항목</h3><ul>${D.SLOTS.filter(s => s.vd === 'na').map(s => `<li>제원 ${s.n}. ${esc(s.name)} — ${esc(s.note)}</li>`).join('')}<li>제원 28의 한국어 글자 / 토큰 — 공식 수치 없음</li><li>프롬프트 주입 측정값 — 시스템 카드 PDF를 열지 못함</li></ul>
 <p>이 세션의 네트워크가 막아 열지 못한 문서 <b data-n="record">${R.blocked}</b>건: ${D.UNOPENED.map(u => `${esc(u.title)} <span class="url">(${u.host})</span>`).join(' · ')}. 검색 요약으로만 본 값은 싣지 않았습니다.</p>
 <h3>읽고 버린 문서</h3><ul>${D.DISCARDED.map(d => `<li>${esc(d.title)} — ${esc(d.why)}</li>`).join('')}</ul></div>
@@ -116,6 +116,8 @@ const JSDATA = { RESEARCH: R, CARDS: D.CARDS, ITEMS: D.ITEMS, SLOTS: D.SLOTS, LA
   LINES: Object.fromEntries(D.SCENES.filter(s => s.line).map(s => [s.id, s.line])) };
 const stations = D.SCENES.filter(s => s.kind === 'st');
 const js = ['lib.js', 'engine.js', 'scenes-a.js', 'scenes-b.js', 'scenes-c.js', 'scenes-d.js', 'trans.js', 'boot.js'].map(src).join('\n');
+// 합친 스크립트가 문법 오류 없이 읽히는지 먼저 본다(한 줄 주석이 뒤 코드를 삼키는 사고를 막는다)
+try { new Function('D', js); } catch (er) { console.error('스크립트 문법 오류: ' + er.message); process.exit(3); }
 const fonts = 'https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Jua&family=Noto+Sans:wght@400;500&family=Noto+Sans+Devanagari:wght@400&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+Thai:wght@400&display=swap';
 const html = `<!DOCTYPE html>
 <html lang="ko">

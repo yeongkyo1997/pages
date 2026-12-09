@@ -18,6 +18,8 @@ h2,h3{font-family:var(--fj);font-weight:400;line-height:1.25;margin:0 0 .4em}
 main{padding-bottom:calc(var(--bandh) + env(safe-area-inset-bottom))}
 
 /* 기본(스크립트 없음·정지 화면): 흐름 배치 */
+html:not(.js) #band,html:not(.js) #panel,html:not(.js) .lb.t-btn,html:not(.js) input.lb,html:not(.js) .lb.row12,html:not(.js) .lb:has([data-dyn="trans"]){display:none}
+html:not(.js) main{padding-bottom:0}
 .sc{position:relative;padding:28px 16px;border-top:2px solid var(--ink)}
 .sc[data-kind="nz"]{display:none}
 .pin{position:relative;max-width:960px;margin:0 auto}
@@ -99,7 +101,7 @@ html.js:not(.flow) .cue.tight{line-height:1.3;padding:3px 10px} html.js:not(.flo
 @media (max-width:720px){
  html.js:not(.flow) .sc{height:calc(var(--m)*1svh)} html.js:not(.flow) #ledger{min-height:calc(var(--m)*1svh);padding:20px 12px}
  html.js:not(.flow) .cue{left:0;right:0;bottom:calc(var(--bandh) + env(safe-area-inset-bottom));max-width:none;max-height:20svh;border-width:2px 0 0;font-size:16px;line-height:1.38}
- .vd b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} .vd::after{font-weight:600} .vd.v-ok::after{content:"확인"} .vd.v-mem::after{content:"기억"} .vd.v-feel::after{content:"소감"} .vd.v-na::after{content:"불능"} .lb{padding:2px 5px;max-width:78vw} .rd .rw{display:none}
+ .vd b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} .vd::after{font-weight:600} .legend .vd b{position:static;width:auto;height:auto;overflow:visible;clip:auto} .legend .vd::after{content:none!important} .vd.v-ok::after{content:"확인"} .vd.v-mem::after{content:"기억"} .vd.v-feel::after{content:"소감"} .vd.v-na::after{content:"불능"} .lb{padding:2px 5px;max-width:78vw} .rd .rw{display:none}
  #panel ol{columns:1}
 }
 html.js:not(.flow) .sc[data-pin="0"]:not(#ledger) .cue{position:sticky;top:calc(100svh - var(--bandh) - 12svh - 16px);margin-left:auto;margin-right:max(16px,env(safe-area-inset-right));right:auto;bottom:auto;width:fit-content}

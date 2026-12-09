@@ -107,9 +107,9 @@ def('s941', {
       const fs = Math.min(hh * .11, ww * .075), q = seg(p, .42 + j * .05, .52 + j * .05) * 7; let xx = -ww * .42, yy = -hh * .1; c.textBaseline = 'middle'; c.textAlign = 'left';
       words.forEach((wd, k) => { c.font = '500 ' + fs + 'px "Noto Sans JP",' + FG; const wpx = c.measureText(wd[0]).width; if (xx + wpx > ww * .42) { xx = -ww * .42; yy += fs * 1.5; } const on = q > wd[1]; c.fillStyle = col('ink', on ? .95 : .3); if (on) c.fillText(wd[0], xx, yy); else { const gs = Array.from(wd[0]); let x2 = xx; for (let m2 = 0; m2 < gs.length; m2++) { const cwid = c.measureText(gs[m2]).width; c.fillText(cwid < fs * .8 ? nza(k * 9 + m2, e.ph) : nzc(k * 9 + m2, e.ph), x2, yy); x2 += cwid; } } xx += wpx + fs * .35; });
       c.restore(); }); },
-  hud(c, p, e) { gfreq(c, p, e); gnum(c, p, e, '2 → 1', .24, .29, .36, .4, { mat: 'rect', y: .5 }); },
+  hud(c, p, e) { gfreq(c, p, e); gnum(c, p, e, '2 → 1', .24, .29, .36, .4, { mat: 'rect', y: .37, sz: .8, c: 'cream', nc: 'cream' }); /* 나무 상자 위에서는 판자 색으로 */ },
   labels(p, e) { const g = g941(e), W = e.W, H = e.H; return [['in', g.ix(0) - g.sw * .5, g.iy - g.sh * 1.6, vis(p, .27, .99) * (1 - vis(p, .4, .62))], ['out', g.ox(0) - g.sw * .5, g.oy - g.sh * 1.6, vis(p, .3, .99) * (1 - vis(p, .4, .62))],
-    ['voice', g.ix(2), g.iy + g.sh * 2.6, vis(p, .3, .4) + vis(p, .64, .99), 'c'], ['ton', g.ix(0), g.iy - g.sh * 3.4, vis(p, .7, .9)], ['pxl', g.gx + g.gs, g.gy + g.gs * .2, vis(p, .34, .99)], ['ref', g.gx + g.gs, g.gy + g.gs * .62, vis(p, .32, .6)],
+    ['voice', g.ix(2), g.iy + g.sh * 2.6, vis(p, .3, .4) + vis(p, .64, .99), 'c'], ['shut', g.ox(1.5), g.oy + g.sh * 2.6, vis(p, .3, .4) + vis(p, .64, .99), 'c'], ['ton', g.ix(0), g.iy - g.sh * 3.4, vis(p, .7, .9)], ['pxl', g.gx + g.gs, g.gy + g.gs * .2, vis(p, .34, .99)], ['ref', g.gx + g.gs, g.gy + g.gs * .62, vis(p, .32, .6)],
     ['cnt', g.kx + g.kw, g.gy - H * .03, vis(p, .44, .99), 'r'], ['mb', g.kx, g.gy + g.gs * .72, vis(p, .5, .99)], ['pdf', g.kx + g.kw * .5, g.gy + g.gs * .72, vis(p, .54, .99)], ['app', g.kx, g.gy + g.gs * .98, vis(p, .58, .99)]]; },
   inEls(e) { const g = g941(e); return IN941.map((s, i) => ({ x: g.ix(i), y: g.iy, w: g.sw, h: g.sh, k: 'ink' })).concat(OUT941.map((s, i) => ({ x: g.ox(i), y: g.oy, w: g.sw, h: g.sh, k: 'ink' }))); },
   outEls(e) { return this.inEls(e); },
