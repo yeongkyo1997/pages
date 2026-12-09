@@ -10,7 +10,7 @@ const def = (id, o) => { DEF[id] = o; };
 const LAY = [{ n: 'far', k: .5 }, { n: 'mid', k: 1 }, { n: 'near', k: 1.6 }];
 const env = { E, kick: k => { const t0 = E.kicks[k]; return t0 == null ? null : E.t - t0; } };
 const live = msg => { const el = $('#live'); if (el) { el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 30); } };
-const dyn = (k, v) => { v = String(v); for (const el of $$('[data-dyn="' + k + '"]')) if (el.textContent !== v) { const n0 = el.textContent.length; el.textContent = v; if (n0 !== v.length) { const lb = el.closest('.lb'); if (lb) lb._dirty = 1; } } };
+const dyn = (k, v) => { if (E.cut) return; /* 다섯 컷의 작은 그림을 그리는 동안에는 페이지가 센 값을 건드리지 않는다 */ v = String(v); for (const el of $$('[data-dyn="' + k + '"]')) if (el.textContent !== v) { const n0 = el.textContent.length; el.textContent = v; if (n0 !== v.length) { const lb = el.closest('.lb'); if (lb) lb._dirty = 1; } } };
 const bandOf = f => f < 91.1 ? 0 : f < 99.1 ? 1 : f < 105 ? 2 : 3;
 
 function setup() {
@@ -220,7 +220,7 @@ function flowSee(sc) { if (sc.drawn || !sc.fig) return; sc.drawn = true; const t
   vis.sort((a, b) => a.ty - b.ty); for (let i = 0; i < vis.length; i++) for (let j = 0; j < i; j++) { const A = vis[j], B = vis[i]; if (hit(A, B)) B.ty = A.ty + A.h + 4; }
   vis.sort((a, b) => a.ty - b.ty); for (let i = vis.length - 1; i >= 0; i--) { const B = vis[i], lim = h - 4 - B.h; if (B.ty > lim) B.ty = lim; for (let n = 0, mv = true; mv && n < 8; n++) { mv = false; for (let j = i + 1; j < vis.length; j++) { const A = vis[j]; if (hit(A, B)) { B.ty = A.ty - B.h - 4; mv = true; } } } if (B.ty < 4) B.ty = 4; }
   for (const L of vis) L.el.style.transform = 'translate3d(' + Math.round(L.tx) + 'px,' + Math.round(L.ty) + 'px,0)';
-  if (sc.cuts) for (const cv of sc.cuts) { const cw = cv.clientWidth || 120, ch = Math.round(cw * (tall ? 1.5 : E.W <= 720 ? 1.05 : .58)); renderTo(cv, sc, +cv.dataset.p, cw, ch); cv.style.height = ch + 'px'; } }
+  if (sc.cuts) { E.cut = true; for (const cv of sc.cuts) { const cw = cv.clientWidth || 120, ch = Math.round(cw * (tall ? 1.5 : E.W <= 720 ? 1.05 : .58)); renderTo(cv, sc, +cv.dataset.p, cw, ch); cv.style.height = ch + 'px'; } E.cut = false; } }
 function flowTick(dt) { // 정지 화면: 그림이 2초 보이면 찾은 것으로 친다
   const y = scrollY, H = innerHeight; E.y = y; E.P = clamp(y / E.docH); let cur = null;
   for (const s of STN) { const r = s.el.getBoundingClientRect(); const vis = Math.min(H, r.bottom) - Math.max(0, r.top), ok = vis > Math.min(r.height, H) * .5; if (ok) cur = cur || s;
