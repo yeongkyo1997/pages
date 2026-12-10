@@ -365,15 +365,19 @@ function drawHead(sec, doFar, doMid) {
   }
 }
 // 핀 무대의 DOM: 슬릿의 날, 배율 표시, 라벨
-function domPin(sec, sc, S) {
-  var p = sec.pn, o0 = sec.open0 || 0, o = 1, b, t;
+function slit(sec, S) { // 슬릿의 두 날: 구간 처음에 열리고 끝에 닫힘. 첫 밤의 날은 표지의 창 틈(앞 칸 머리)이 벌어진 만큼에서 이어 받음
+  var p = sec.pn, o0 = sec.open0 || 0, o = 1, b, t, h = o0 && sec.i > 0 ? SEC[sec.i - 1] : null, on = p >= 0.06 && (!sec.closeE || p < 0.94);
+  if (h && h.kind === 'head' && h.on) o0 *= sseg(h.pn, 0.56, 1);
   if (sec.openS) o = Math.min(o, o0 + (1 - o0) * sseg(p, 0, 0.06));
   if (sec.closeE) o = Math.min(o, 1 - sseg(p, 0.94, 1));
   if (!sec.openS && !sec.closeE) o = 1;
-  b = sec.openS ? (ev(S, '_slit', p >= 0.06 && (!sec.closeE || p < 0.94), 5) - (p >= 0.06 && (!sec.closeE || p < 0.94) ? 1 : 0)) * 14 : 0;
+  b = sec.openS ? (ev(S, '_slit', on, 5) - (on ? 1 : 0)) * 14 : 0;
   t = (o * 101).toFixed(2) + '%';
   if (sec.bt !== t + b.toFixed(1)) { sec.bt = t + b.toFixed(1); sec.bl.style.transform = 'translate3d(calc(-' + t + ' - ' + b.toFixed(1) + 'px),0,0)'; sec.br.style.transform = 'translate3d(calc(' + t + ' + ' + b.toFixed(1) + 'px),0,0)'; }
-  var mg = magName(zoomOf(sc, sec.pm)); if (sc.mag) mg = sc.mag(sec.pm, S) || mg;
+  return o;
+}
+function domPin(sec, sc, S) {
+  var o = slit(sec, S), mg = magName(zoomOf(sc, sec.pm)); if (sc.mag) mg = sc.mag(sec.pm, S) || mg;
   if (mg !== sec.mg) { sec.mg = mg; sec.mgEl.textContent = mg; }
   if (E.ink !== sec.inkOn) { sec.inkOn = E.ink; sec.st.classList.toggle('on-paper', E.ink); }
   var open = o > 0.5; if (open !== sec.ui) { sec.ui = open; sec.st.classList.toggle('open', open); }
@@ -383,7 +387,7 @@ function draw(sec, doFar, doMid) {
   var sc, S;
   E.ink = sec.kind === 'pin' && !doMid ? !!sec.inkOn : false;
   if (sec.kind === 'pin') {
-    sc = SC[sec.sc]; S = st(sec.sc); S.fresh = sec.enter; E.sec = sec;
+    sc = SC[sec.sc]; S = st(sec.sc); S.fresh = sec.enter; E.sec = sec; sec.sp = -1;
     drawScene(sec, sc, S, sec.pf, sec.pm, sec.pn, doFar, doMid);
     E.vb = sec.vb; if (sc.lab) sc.lab(sec.pm, S, zoomOf(sc, sec.pm));
     domPin(sec, sc, S); flushLabels(S, sec);
@@ -392,8 +396,18 @@ function draw(sec, doFar, doMid) {
   } else if (sec.kind === 'head') { drawHead(sec, doFar, doMid); setAlt('칸 머리. 창 틈으로 일주 운동하는 별밭이 보임.'); }
   if (typeof miniDay === 'function') miniDay(E.ink);
 }
+// 지금 장면이 아닌 핀 무대: 화면 가장자리에 걸친 날·이름표·바탕이 그 구간 끝(p = 0 또는 1)의 차림이 되게 함.
+// 따라잡기를 기다리지 않고 바로 맞추므로, 밤을 떠난 방향과 빠르기에 상관없이 같은 자리면 같은 화면
+var DCX = null;
+function settle(sec) {
+  var sc = SC[sec.sc], S = st(sec.sc), p = sec.pt, sv = { ink: E.ink, vb: E.vb, sec: E.sec, f: cF, n: cN }, cv;
+  if (!DCX) { cv = document.createElement('canvas'); cv.width = cv.height = 2; DCX = cv.getContext('2d'); }
+  sec.pn = sec.pm = sec.pf = p; sec.sp = p;
+  S.fresh = true; E.sec = sec; E.ink = false; cF = cN = DCX; // 그림은 버리는 캔버스에: 장면이 정하는 바탕(종이/먹)과 스프링의 끝 상태만 얻음
+  try { drawScene(sec, sc, S, p, p, p, true, true); domPin(sec, sc, S); } finally { cF = sv.f; cN = sv.n; S.fresh = false; E.ink = sv.ink; E.vb = sv.vb; E.sec = sv.sec; }
+}
 function domFlow() { // 칸 머리의 손글씨와 뒷면의 연필, 돔 단면 (transform만)
-  var i, s, t, o;
+  var i, s, t, o, nx;
   for (i = 0; i < SEC.length; i++) {
     s = SEC[i]; if (!s.on) continue;
     if (s.kind === 'head') {
@@ -401,6 +415,7 @@ function domFlow() { // 칸 머리의 손글씨와 뒷면의 연필, 돔 단면 
       if (s.open0) { // 표지의 창 틈이 벌어짐. 좁은 화면에서는 아래 틈의 두 쪽만 움직임 (글 칸은 화면 폭이라 밀면 넘침)
         o = (s.open0 * sseg(s.pn, 0.56, 1) * 101).toFixed(2); t = o + (E.mobile ? 'm' : 'w');
         if (t !== s.o2) { s.o2 = t; s.pl.forEach(function (e) { e.style.transform = E.mobile && e.classList.contains('hp') ? 'none' : 'translate3d(-' + o + '%,0,0)'; }); s.pr.forEach(function (e) { e.style.transform = E.mobile && e.classList.contains('hp') ? 'none' : 'translate3d(' + o + '%,0,0)'; }); }
+        nx = SEC[i + 1]; if (nx && nx.kind === 'pin' && nx.on && nx.bl) slit(nx, st(nx.sc)); // 바로 아래 첫 밤의 슬릿 날도 같은 틈으로
       }
     } else if (s.kind === 'back' && typeof backFlow === 'function') backFlow(s);
   }
@@ -488,6 +503,7 @@ function frame(ts) {
   var force = vn > 0 || E.vn0 > 0 || now < E.anim || E.dirty || cur !== E.cur; E.vn0 = vn; // 속도 효과가 0으로 돌아온 프레임도 한 번 더 그림
   E.busy = force || fm || mm;
   if (cur !== E.cur) { if (E.cur && E.cur.kind === 'pin') leave(E.cur); if (cur) cur.enter = true; E.cur = cur; E.nc = (E.nc || 0) + 1; }
+  for (i = 0; i < SEC.length; i++) { s = SEC[i]; if (s.on && s.kind === 'pin' && s !== cur && s.sp !== s.pt) settle(s); } // 화면에 걸친 이웃 무대는 구간 끝의 차림으로
   if (cur && E.busy) draw(cur, force || fm, force || mm);
   if (E.busy || dm) domFlow();
   if (E.altP && now - E.altT > 0.3) { var a = E.alt; E.alt = null; setAlt(a); }
