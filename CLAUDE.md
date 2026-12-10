@@ -24,6 +24,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 모델 폴더명은 실행 중인 모델 ID 그대로(예: `claude-fable-5-2`, `claude-opus-5-5`). 세션 정보로 확인한다.
 - 같은 프롬프트를 다른 모델이 만들면 같은 주제 폴더 아래에 모델 폴더를 추가한다. 다른 모델의 폴더는 건드리지 않는다.
 - 페이지끼리 파일을 공유하지 않는다(각 폴더가 독립적으로 빌드되어야 함).
+- **다른 폴더의 파일을 참고하지 않는다.** 작업 중인 `<주제>/<모델>/` 폴더 밖의 페이지(같은 주제의 다른 모델 폴더, 다른 주제 폴더)는 열거나 읽거나 검색하거나 코드·문구·구조·조사 값을 가져오지 않는다. 같은 프롬프트를 모델별로 비교하는 저장소이므로 결과물은 프롬프트와 각 모델의 독립 작업에서만 나와야 한다. 예외는 저장소 루트의 `CLAUDE.md`와 목차 `index.html`뿐이다.
 - 새 페이지를 추가하거나 옮기면 루트 `index.html`의 목차 링크도 갱신한다(링크 `href`는 경로를 퍼센트 인코딩).
 
 ## 빌드
@@ -31,19 +32,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 각 페이지 폴더의 `build.mjs`는 `import.meta.url` 기준 상대 경로를 쓰므로 어느 디렉터리에서 실행해도 된다.
 
 ```
-node "21. 진공관 라디오 — 「심야 다국어 방송 편성표」/claude-fable-5-2/build.mjs"
+node "<주제>/<모델 ID>/build.mjs"
 ```
 
 소스(`src/`, `research/`)를 고친 뒤에는 반드시 다시 빌드해 산출물 `index.html`도 함께 커밋한다. 산출물을 직접 손으로 고치지 않는다.
-
-## 21번(진공관 라디오) / `claude-fable-5-2` 구조
-
-모델이 진공관 라디오 방송국이 되어 공개 문서로 확인한 자기 제원을 소개하는 스크롤 인터랙티브 페이지.
-
-- `src/data.mjs`: 조사 값(확인증 카드 `CARDS`, 대장 `ITEMS`, 제원 `SLOTS`, 장면 목록 `SCENES` 등). 모든 값은 조사일 기준 정적 값이며 카드 번호(K01…)로 출처에 연결된다.
-- `src/labels.mjs`: 장면별 라벨(`LABELS`)과 대체 텍스트(`ALT`). 라벨 종류(`n`)는 `build.mjs`의 `lb()`가 HTML로 바꾼다.
-- `build.mjs`: 장면 섹션·표·자세히 보기 패널 HTML 생성 → **예산 점검**(원고/멘트/라벨 글자 수 한도 초과 시 `exitCode 2`) → 브라우저 스크립트를 순서대로 이어 붙여 `new Function`으로 문법 검사(실패 시 `exit 3`) → 데이터를 `const D=...`로 인라인해 단일 HTML 출력.
-- 브라우저 스크립트는 하나의 IIFE 안에 다음 순서로 연결된다: `lib.js` → `engine.js`(스크롤·레이어·다이얼·동조, 전역 상태 `E`, 장면 등록 `def()`) → `scenes-a~d.js`(장면별 캔버스 그리기) → `trans.js` → `boot.js`(초기화, 런타임 카운트). 모듈 시스템이 없으므로 파일 간 공유는 같은 스코프의 최상위 선언으로 이뤄지며, 연결 순서가 중요하다.
-- `research/listening-log.md`: 조회 전에 기록한 기억값. 원칙상 수정하지 않으며 빌드 시 페이지에 그대로 실린다.
-- 판정 표찰 4종(`ok` 확인 / `mem` 기억 / `feel` 자기 평가 / `na` 확인 불가)이 모든 값에 붙는다. 새 값을 추가할 때도 판정과 카드 번호를 함께 단다.
-- 디버깅용 핸들: 브라우저에서 `window.__radio`(`E`, `BY`, `jump` 등).
