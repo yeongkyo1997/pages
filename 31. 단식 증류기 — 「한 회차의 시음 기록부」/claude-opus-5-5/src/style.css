@@ -284,3 +284,17 @@ html.rm .s9v, html.rm .s9n { opacity: 1; }
 .hot.g9 span { font: 700 18px/1 var(--mono); color: var(--paper); }
 .pl.s9i .lab.i { background: rgba(20, 16, 13, .82); }
 @media (min-width: 721px) { .pl.wide.s9e { max-width: 360px; } }
+
+/* S-10 피인트 */
+.hot.g10 { border-color: rgba(211, 154, 60, .85); background: rgba(20, 16, 13, .5); }
+.hot.g10 span { font: 700 12px/1 var(--mono); color: var(--paper); }
+.s10gl { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.s10gl .lab { padding: 2px 6px 3px; }
+.s10gl .lab b { font-size: 14px; }
+.pl.s10lg .lab.r { background: rgba(20, 16, 13, .84); }
+.pl.s10i .lab.i { background: rgba(20, 16, 13, .84); }
+.s10vers { background: var(--paper); color: var(--ink); padding: 8px 12px; font-size: 15px; line-height: 1.5; max-width: 38em; }
+.s10vers p { margin: 0 0 4px; font: 700 13px/1.4 var(--mono); }
+.s10vers ol { margin: 0; padding-left: 1.4em; }
+.note mark { background: none; color: inherit; text-decoration: underline 2px; text-decoration-color: var(--cu-p); text-underline-offset: 3px; }
+.note .s10w { font-size: 13px; opacity: .85; }

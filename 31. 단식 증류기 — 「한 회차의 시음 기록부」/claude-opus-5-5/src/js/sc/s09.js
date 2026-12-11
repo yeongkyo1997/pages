@@ -299,14 +299,14 @@
     init(sc) {
       const st = sc.st; st.w = 1; st.swT = null;
       // 시음 카드: 향·맛·여운(낱말 하나씩, 「자가 품평」)과 '원문에 없던 향' 칸. 목록은 카드 안에 숨겨 두고 그 줄 수를 센다
-      const li = (r) => `<li><b>${esc(r[0])}</b> — ${esc(r[1])}</li>`;
+      const li = (r) => `<li><b data-t="body">${esc(r[0])}</b> — <span data-t="body">${esc(r[1])}</span></li>`;
       const list = `<p class="s9how" data-t="body">${esc(NOSING.how)}</p><h5>원문에 없던 말</h5><ol>${NOSING.added.map(li).join('')}</ol><h5>세진 말</h5><ol>${NOSING.strong.map(li).join('')}</ol>`;
       const rows = ['향', '맛', '여운'].map((k, i) => `<p class="s9r" data-r="${i}"><span class="s9k">${k}</span><span class="s9v" data-t="body">${esc(NOSE_CARD[i])}</span></p>`).join('');
       st.card = addLab(sc, `<div class="s9card"><p class="s9h">시음 카드 <small>S-07의 본류</small></p>${rows}<p class="s9r s9x" data-r="3"><span class="s9k" data-t="deco">${esc(D.copy.DECO2['S-09'])}</span><button type="button" class="s9b">펼치기</button></p><p class="s9n"></p><p class="s9m">${selfmark('「자가 품평」')} 향·맛·여운</p><div class="s9list" hidden>${list}</div></div>`,
         { a: [0.034, -0.034], cls: 'wide s9c', vis: (p2, s) => camFor(s, p2).s < 9 });
       const L = $('.s9list', st.card.el), ols = L.querySelectorAll('ol'), nA = ols[0].children.length, nS = ols[1].children.length;
       $('.s9n', st.card.el).innerHTML = `${clab(`없던 말 ${nA} · 세진 말 ${nS}`, '카드의 못')}<span class="s9nails" aria-hidden="true">${'<i></i>'.repeat(nA + nS)}</span>`;
-      $('.s9b', st.card.el).addEventListener('click', (ev) => { E.hands++; note(sc, `<h4>${esc(D.copy.DECO2['S-09'])}</h4>${L.innerHTML}`, ev.currentTarget); });
+      $('.s9b', st.card.el).addEventListener('click', (ev) => { E.hands++; note(sc, `<h4>${esc(D.copy.DECO2['S-09'])}</h4>${L.innerHTML.replace(/data-t="body"/g, 'data-t="body-dup"')}`, ev.currentTarget); });
       // 두 호의 끝: 시험 이름·조건·측정 주체·발표일
       const endOn = (p2) => (p2 > 0.74 && p2 < 0.84) || (p2 > 0.95 && E.W >= (sc.hs || E.H));
       st.l25 = addLab(sc, C25 ? vlab(25, `${C25.v.score}%`, { fact: true, sub: `바깥 호 = 점수 ÷ 만점 × 360°(0°에서) · ${C25.v.test} · ${C25.v.cond} · ${C25.v.date} 발표` }) : ulab('호', '25번 못 찾음'), { cls: 'wide s9e', vis: endOn });

@@ -393,6 +393,8 @@
       pipes(g2); receivers(g2, 0, st); safe(g2, 0, st); plate(g2, 0, st);
     },
     // 절단선 자리(곡선판 위 구리 띠): 전환 ㄴ의 띠가 내려앉는 곳
+    // S-10의 1차 판: 기본 절단(손님이 옮긴 선과 무관)의 본류 문단, 원래 순서
+    firstPint() { const st = { c1: D.defaultCut.v1, c2: D.defaultCut.v2, len: IT.map((it) => glen(it.t)) }; plan(st); return st.plan.filter((q) => q.dst === 1).sort((a, b) => a.o - b.o).map((q) => IT[q.o].k === 'n' ? IT[q.o].t + '.' : IT[q.o].t).join(' '); },
     cutAt(k) { const v = (k === 1 ? D.defaultCut.v1 : D.defaultCut.v2) / NI; return { x: CP.x0 + 0.008 + (CP.x1 - CP.x0 - 0.016) * v, y0: CP.y0 - 0.006, y1: CP.y1 + 0.006, w: 0.0024 }; },
     CP, SF
   };
