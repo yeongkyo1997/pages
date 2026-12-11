@@ -191,8 +191,8 @@
       // 운전 칠판(세이프 옆) — S-02의 p=0으로 이어진다
       const bx = 0.37, by = 0.28;
       c.fillStyle = mix('ink', 'soot', 0.4); c.fillRect(bx - 0.0425, by - 0.035, 0.085, 0.07);
-      c.strokeStyle = mix('amber', 'soot', 0.55); lw(g, 4); c.strokeRect(bx - 0.0425, by - 0.035, 0.085, 0.07);
-      rect(g, bx - 0.045, by + 0.037, 0.09, 0.004, mix('amber', 'soot', 0.55));
+      c.strokeStyle = mix('brass', 'soot', 0.55); lw(g, 4); c.strokeRect(bx - 0.0425, by - 0.035, 0.085, 0.07);
+      rect(g, bx - 0.045, by + 0.037, 0.09, 0.004, mix('brass', 'soot', 0.55));
       // 새벽 전: 창빛이 닿기 전의 방은 그을음 속에 잠겨 있다(접사 동안은 열빛이 비춘다)
       const dark = 0.93 * (1 - lt) * (1 - smr(20, 60, g.s));
       if (dark > 0.01) { c.save(); g.screen(); c.fillStyle = rgba('soot', dark); c.fillRect(0, 0, g.W, g.H); c.restore(); g.world(); }

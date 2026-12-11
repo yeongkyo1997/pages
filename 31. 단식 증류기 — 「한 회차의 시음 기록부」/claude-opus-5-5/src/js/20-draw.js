@@ -106,7 +106,7 @@ function glassCyl(g, x, y0, w, h, o = {}) {
   const c = g.c;
   if (o.level != null && o.level > 0) {
     const ly = y0 + h * (1 - o.level), tilt = -g.vel * 0.105;
-    c.fillStyle = o.col || rgba('amber', 0.55);
+    c.fillStyle = o.col || rgba('paper', 0.3);
     c.beginPath(); c.moveTo(x, ly - tilt * w * 0.5); c.lineTo(x + w, ly + tilt * w * 0.5); c.lineTo(x + w, y0 + h); c.lineTo(x, y0 + h); c.fill();
     // 메니스커스
     c.strokeStyle = rgba('paper', 0.5); lw(g, 1); c.beginPath(); c.moveTo(x, ly - tilt * w * 0.5 - w * 0.06); c.quadraticCurveTo(x + w * 0.5, ly + w * 0.02, x + w, ly + tilt * w * 0.5 - w * 0.06); c.stroke();
@@ -155,7 +155,7 @@ function tulip(g, cx, by, h, fill = 0, o = {}) {
     c.save(); c.beginPath(); c.moveTo(cx - w * 0.9, by - h * 0.42); c.bezierCurveTo(cx - w * 0.9, by - h * 0.44, cx + w * 0.9, by - h * 0.44, cx + w * 0.9, by - h * 0.42); c.lineTo(cx + w, by - h); c.lineTo(cx - w, by - h); c.closePath();
     c.beginPath(); tulipPath(c, cx, by, h); c.clip();
     const ly = by - h * 0.42 - h * 0.3 * fill, tilt = -g.vel * 0.105;
-    c.fillStyle = o.col || rgba('amber', 0.6); c.beginPath(); c.moveTo(cx - w, ly - tilt * w); c.lineTo(cx + w, ly + tilt * w); c.lineTo(cx + w, by - h * 0.4); c.lineTo(cx - w, by - h * 0.4); c.fill(); c.restore();
+    c.fillStyle = o.col || rgba('paper', 0.3); c.beginPath(); c.moveTo(cx - w, ly - tilt * w); c.lineTo(cx + w, ly + tilt * w); c.lineTo(cx + w, by - h * 0.4); c.lineTo(cx - w, by - h * 0.4); c.fill(); c.restore();
   }
   c.beginPath(); tulipPath(c, cx, by, h); c.strokeStyle = o.stroke || rgba('paper', 0.6); lw(g, o.px || 1.2); c.stroke();
   c.strokeStyle = rgba('paper', 0.2); lw(g, 2); c.beginPath(); c.moveTo(cx - w * 0.5, by - h * 0.55); c.quadraticCurveTo(cx - w * 0.55, by - h * 0.75, cx - w * 0.3, by - h * 0.92); c.stroke();
@@ -163,7 +163,7 @@ function tulip(g, cx, by, h, fill = 0, o = {}) {
 // 통 마구리(정면)
 function caskHead(g, cx, cy, r, o = {}) {
   const c = g.c;
-  c.fillStyle = o.fill || mix('amber', 'soot', 0.72); c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.fill();
+  c.fillStyle = o.fill || mix('brass', 'soot', 0.72); c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.fill();
   if (g.k * r > 14) {
     c.save(); c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.clip();
     const n = 7; c.strokeStyle = rgba('soot', 0.55); lw(g, 1);

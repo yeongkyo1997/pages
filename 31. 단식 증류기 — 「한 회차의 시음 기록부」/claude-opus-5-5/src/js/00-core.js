@@ -6,6 +6,9 @@ for (const k in PAL) { const h = PAL[k]; RGB[k] = [parseInt(h.slice(1, 3), 16), 
 const rgba = (k, a = 1) => { const c = RGB[k]; return `rgba(${c[0]},${c[1]},${c[2]},${a})`; };
 const mix = (k1, k2, t, a = 1) => { const c1 = RGB[k1], c2 = RGB[k2]; return `rgba(${Math.round(c1[0] + (c2[0] - c1[0]) * t)},${Math.round(c1[1] + (c2[1] - c1[1]) * t)},${Math.round(c1[2] + (c2[2] - c1[2]) * t)},${a})`; };
 const CHALK = rgba('paper', 0.55);
+// 놋쇠: 새 색을 들이지 않고 구리를 라벨지 쪽으로 4분의 1 묽힌 농도(--cu-s와 같은 쪽). 호박은 묶음 IV에서만 쓴다
+RGB.brass = RGB.cu.map((v, i) => Math.round(v + (RGB.paper[i] - v) * 0.25));
+const BRASS = rgba('brass');
 
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;

@@ -59,9 +59,9 @@
       const c = g.c, b = box(g); vp(g);
       const cx = b.x + b.w * 0.5, caskTop = b.y + b.h * 0.42, caskH = b.h * 0.5, cw = Math.min(b.w * 0.8, 240);
       // 통(옆에서 본 단면): 액면 높이는 0.6
-      c.fillStyle = mix('amber', 'soot', 0.75); c.beginPath(); c.ellipse(cx, caskTop + caskH / 2, cw / 2, caskH / 2, 0, 0, TAU); c.fill();
+      c.fillStyle = mix('brass', 'soot', 0.75); c.beginPath(); c.ellipse(cx, caskTop + caskH / 2, cw / 2, caskH / 2, 0, 0, TAU); c.fill();
       c.save(); c.beginPath(); c.ellipse(cx, caskTop + caskH / 2, cw / 2 - 6, caskH / 2 - 6, 0, 0, TAU); c.clip();
-      const lv = caskTop + caskH * 0.38; c.fillStyle = rgba('amber', 0.7); c.fillRect(cx - cw, lv, cw * 2, caskH);
+      const lv = caskTop + caskH * 0.38; c.fillStyle = rgba('brass', 0.7); c.fillRect(cx - cw, lv, cw * 2, caskH);
       c.restore();
       c.strokeStyle = rgba('ink', 0.9); c.lineWidth = 5; for (const f of [0.2, 0.8]) { c.beginPath(); c.moveTo(cx - cw / 2 * Math.sqrt(1 - Math.pow(f * 2 - 1, 2)), caskTop + caskH * f); c.lineTo(cx + cw / 2 * Math.sqrt(1 - Math.pow(f * 2 - 1, 2)), caskTop + caskH * f); c.stroke(); }
       // 계량봉: 0 위, 0.5 잠김, 1 들림
@@ -70,7 +70,7 @@
       const wetTo = caskTop + caskH * 0.38;          // 액면
       const wet = clamp((y0 + L - wetTo) / L); if (wet > sc.st.wet) sc.st.wet = wet;
       c.fillStyle = mix('paper', 'ink', 0.18); c.fillRect(cx - 5, y0, 10, L);
-      c.fillStyle = rgba('amber', 0.55); c.fillRect(cx - 5, y0 + L * (1 - sc.st.wet), 10, L * sc.st.wet);
+      c.fillStyle = rgba('brass', 0.55); c.fillRect(cx - 5, y0 + L * (1 - sc.st.wet), 10, L * sc.st.wet);
       c.strokeStyle = PAL.ink; c.lineWidth = 1;
       const T = 16; for (let i = 0; i <= T; i++) { const yy = y0 + L - L * i / T; c.beginPath(); c.moveTo(cx - 5, yy); c.lineTo(cx + (i % 4 === 0 ? 8 : 3), yy); c.stroke(); }
       c.fillStyle = mix('cu', 'soot', 0.2); c.fillRect(cx - 14, y0 - 8, 28, 8);
@@ -85,7 +85,7 @@
       const ang = smr(0, 1, p) * Math.PI;            // 0 앞면 → π/2 옆면 → π 뒷면
       // 병(호박색 유리, 면의 농도로 입체)
       const gr = c.createLinearGradient(cx - W / 2, 0, cx + W / 2, 0);
-      gr.addColorStop(0, mix('amber', 'soot', 0.7)); gr.addColorStop(0.35, mix('amber', 'soot', 0.25)); gr.addColorStop(1, mix('amber', 'soot', 0.8));
+      gr.addColorStop(0, mix('brass', 'soot', 0.7)); gr.addColorStop(0.35, mix('brass', 'soot', 0.25)); gr.addColorStop(1, mix('brass', 'soot', 0.8));
       c.fillStyle = gr; c.beginPath();
       c.moveTo(cx - W / 2, by); c.lineTo(cx - W / 2, by - H * 0.62); c.quadraticCurveTo(cx - W / 2, by - H * 0.72, cx - W * 0.16, by - H * 0.8);
       c.lineTo(cx - W * 0.14, by - H); c.lineTo(cx + W * 0.14, by - H); c.lineTo(cx + W * 0.16, by - H * 0.8);

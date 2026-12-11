@@ -93,7 +93,7 @@
   // ── 그림: 원경(하늘과 먼 지붕은 원경의 시차, 지붕 단면과 안벽은 탑과 같은 자리) ──
   function sky(g, L) {
     const c = g.c, gr = c.createLinearGradient(0, L.yTop - 0.4, 0, 0.25);
-    gr.addColorStop(0, mix('soot', 'ink', 0.3)); gr.addColorStop(0.6, mix('ink', 'cu', 0.16)); gr.addColorStop(1, mix('cu', 'amber', 0.3));
+    gr.addColorStop(0, mix('soot', 'ink', 0.3)); gr.addColorStop(0.6, mix('ink', 'cu', 0.16)); gr.addColorStop(1, mix('cu', 'brass', 0.3));
     c.fillStyle = gr; c.fillRect(g.x0, g.y0, g.x1 - g.x0, g.y1 - g.y0);
     if (g.s > 2.4) return;
     const a0 = 1 - smr(1.3, 2.4, g.s), r = rng(1111);
@@ -134,7 +134,7 @@
     if (yw < FLOOR) {
       rect(g, x0, yw, x1 - x0, FLOOR - yw, mix('ink', 'soot', 0.45));
       bricks(g, x0, x1, yw, Math.min(g.y1, FLOOR));
-      const gl = c.createRadialGradient(0.01, 0.3, 0.01, 0.01, 0.3, 0.45); gl.addColorStop(0, rgba('amber', 0.22)); gl.addColorStop(1, rgba('amber', 0));
+      const gl = c.createRadialGradient(0.01, 0.3, 0.01, 0.01, 0.3, 0.45); gl.addColorStop(0, rgba('brass', 0.22)); gl.addColorStop(1, rgba('brass', 0));
       c.fillStyle = gl; c.fillRect(x0, yw, x1 - x0, FLOOR - yw);
     }
     c.restore();
@@ -173,11 +173,11 @@
   // ── 그림: 중경(탑, 접시 창, 점검 유리 안쪽의 접시와 버블 캡) ──
   function port(g, x, y, lt) {
     const c = g.c, r = PORTR;
-    if (lt > 0.01) { const gw = c.createRadialGradient(x, y, r * 0.6, x, y, r * 3.4); gw.addColorStop(0, rgba('amber', 0.34 * lt)); gw.addColorStop(1, rgba('amber', 0)); c.fillStyle = gw; c.beginPath(); c.arc(x, y, r * 3.4, 0, TAU); c.fill(); }
-    circ(g, x, y, r + 0.0018, mix('amber', 'cu', 0.55));
+    if (lt > 0.01) { const gw = c.createRadialGradient(x, y, r * 0.6, x, y, r * 3.4); gw.addColorStop(0, rgba('brass', 0.34 * lt)); gw.addColorStop(1, rgba('brass', 0)); c.fillStyle = gw; c.beginPath(); c.arc(x, y, r * 3.4, 0, TAU); c.fill(); }
+    circ(g, x, y, r + 0.0018, mix('brass', 'cu', 0.55));
     c.strokeStyle = rgba('soot', 0.75); lw(g, 1); c.beginPath(); c.arc(x, y, r + 0.0018, 0, TAU); c.stroke();
     const gg = c.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
-    gg.addColorStop(0, mix('soot', 'amber', 0.12 + 0.8 * lt)); gg.addColorStop(1, mix('soot', 'cu', 0.08 + 0.45 * lt));
+    gg.addColorStop(0, mix('soot', 'brass', 0.12 + 0.8 * lt)); gg.addColorStop(1, mix('soot', 'cu', 0.08 + 0.45 * lt));
     c.fillStyle = gg; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
     c.strokeStyle = rgba('paper', 0.35); lw(g, 1.2); c.beginPath(); c.arc(x, y, r * 0.72, Math.PI * 1.1, Math.PI * 1.45); c.stroke();
   }
@@ -218,7 +218,7 @@
     c.fillStyle = cuGrad(g, x - w, x + w, 0.12); c.beginPath(); c.moveTo(x - w, sk); c.lineTo(x - w, top + 0.002); c.quadraticCurveTo(x - w, top - 0.0012, x, top - 0.0012); c.quadraticCurveTo(x + w, top - 0.0012, x + w, top + 0.002); c.lineTo(x + w, sk); c.closePath(); c.fill();
     c.strokeStyle = rgba('soot', 0.6); lw(g, 1); c.stroke();
     // 틈
-    for (let s = 0; s < ns; s++) { const sx = x - w + (s + 0.5) * (2 * w) / ns, sw = 2 * w / ns * 0.46; rect(g, sx - sw / 2, sk - 0.003, sw, 0.003, mix('soot', 'amber', 0.3 * lt)); }
+    for (let s = 0; s < ns; s++) { const sx = x - w + (s + 0.5) * (2 * w) / ns, sw = 2 * w / ns * 0.46; rect(g, sx - sw / 2, sk - 0.003, sw, 0.003, mix('soot', 'brass', 0.3 * lt)); }
     if (!det) return;
     // 틈에서 나온 증기 방울(스크롤로 오른다)
     const r = rng(seed);
@@ -236,19 +236,19 @@
   }
   function froth(g, d, lq, lt, det, ph, seed) {
     const c = g.c;
-    if (!det) { rect(g, WX0, lq - 0.0012, WX1 - WX0, 0.0016, mix('paper', 'amber', 0.5, 0.3 + 0.3 * lt)); return; }
+    if (!det) { rect(g, WX0, lq - 0.0012, WX1 - WX0, 0.0016, mix('paper', 'brass', 0.5, 0.3 + 0.3 * lt)); return; }
     const r = rng(seed);
     for (let i = 0; i < 70; i++) {
       const x = WX0 + r() * (WX1 - WX0), rr = 0.0004 + r() * 0.001, t = ((ph * (0.5 + r()) + r()) % 1 + 1) % 1, a = Math.sin(t * Math.PI) * (0.35 + 0.35 * lt);
       const y = lq - rr * 0.5 - t * 0.0016;
       if (a < 0.03 || !inView(g, x - rr, y - rr, x + rr, y + rr)) continue;
-      c.fillStyle = mix('paper', 'amber', 0.45, 0.5 * a); c.beginPath(); c.arc(x, y, rr, 0, TAU); c.fill();
+      c.fillStyle = mix('paper', 'brass', 0.45, 0.5 * a); c.beginPath(); c.arc(x, y, rr, 0, TAU); c.fill();
       c.strokeStyle = rgba('paper', 0.6 * a); lw(g, 1); c.stroke();
     }
     // 튀는 물방울
     for (let i = 0; i < 24; i++) {
       const x = WX0 + r() * (WX1 - WX0), t = ((ph * (1.2 + r()) + r()) % 1 + 1) % 1, y = lq - 0.0015 - Math.sin(t * Math.PI) * (0.003 + r() * 0.004);
-      circ(g, x, y, 0.00016 + r() * 0.0002, rgba('amber', 0.7 * Math.sin(t * Math.PI)));
+      circ(g, x, y, 0.00016 + r() * 0.0002, rgba('brass', 0.7 * Math.sin(t * Math.PI)));
     }
   }
   function interior(g, p, n) {
@@ -259,12 +259,12 @@
     for (let j = 2; j <= 6; j++) {
       const d = FLOOR - SEC * j, lt = 0.3 + 0.7 * lit(j, n), lq = d - 0.0085;
       if (!inView(g, WX0, d - SEC, WX1, d + 0.003)) continue;
-      const vg = c.createLinearGradient(0, d - SEC, 0, d); vg.addColorStop(0, rgba('amber', 0)); vg.addColorStop(1, rgba('amber', 0.18 * lt)); c.fillStyle = vg; c.fillRect(WX0, d - SEC, WX1 - WX0, SEC);
+      const vg = c.createLinearGradient(0, d - SEC, 0, d); vg.addColorStop(0, rgba('brass', 0)); vg.addColorStop(1, rgba('brass', 0.18 * lt)); c.fillStyle = vg; c.fillRect(WX0, d - SEC, WX1 - WX0, SEC);
       const dcx = j % 2 ? WX1 - 0.012 : WX0 + 0.012; rect(g, dcx - 0.0008, d - SEC + 0.004, 0.0016, SEC - 0.0125, mix('cu', 'soot', 0.4));
-      const lg = c.createLinearGradient(0, lq, 0, d); lg.addColorStop(0, mix('amber', 'paper', 0.12, 0.55 + 0.3 * lt)); lg.addColorStop(0.45, mix('amber', 'cu', 0.45, 0.5 + 0.3 * lt)); lg.addColorStop(1, mix('cu', 'soot', 0.45, 0.6 + 0.3 * lt));
+      const lg = c.createLinearGradient(0, lq, 0, d); lg.addColorStop(0, mix('brass', 'paper', 0.12, 0.55 + 0.3 * lt)); lg.addColorStop(0.45, mix('brass', 'cu', 0.45, 0.5 + 0.3 * lt)); lg.addColorStop(1, mix('cu', 'soot', 0.45, 0.6 + 0.3 * lt));
       c.fillStyle = lg; c.fillRect(WX0, lq, WX1 - WX0, d - lq);
       for (let i = 0; i < 3; i++) cap(g, CAPX[i], d, lq, lt, det, ph + i * 0.37 + j * 0.61, 31 + i * 7 + j * 101);
-      rect(g, WX0, lq, WX1 - WX0, d - 0.0025 - lq, mix('amber', 'cu', 0.3, 0.22 + 0.12 * lt));   // 잠긴 치마 위로 비치는 액체
+      rect(g, WX0, lq, WX1 - WX0, d - 0.0025 - lq, mix('brass', 'cu', 0.3, 0.22 + 0.12 * lt));   // 잠긴 치마 위로 비치는 액체
       froth(g, d, lq, lt, det, ph + j * 0.3, 500 + j);
       rect(g, WX0, d, WX1 - WX0, 0.0016, mix('cu', 'soot', 0.3)); rect(g, WX0, d, WX1 - WX0, 0.0004, rgba('paper', 0.25));
     }
@@ -273,7 +273,7 @@
   function frame(g) {
     if (!inView(g, WX0 - WFR, WY0 - WFR, WX1 + WFR, WY1 + WFR)) return;
     const c = g.c;
-    c.fillStyle = mix('amber', 'cu', 0.5); c.beginPath(); c.rect(WX0 - WFR, WY0 - WFR, WX1 - WX0 + 2 * WFR, WY1 - WY0 + 2 * WFR); c.rect(WX0, WY0, WX1 - WX0, WY1 - WY0); c.fill('evenodd');
+    c.fillStyle = mix('brass', 'cu', 0.5); c.beginPath(); c.rect(WX0 - WFR, WY0 - WFR, WX1 - WX0 + 2 * WFR, WY1 - WY0 + 2 * WFR); c.rect(WX0, WY0, WX1 - WX0, WY1 - WY0); c.fill('evenodd');
     srect(g, WX0 - WFR, WY0 - WFR, WX1 - WX0 + 2 * WFR, WY1 - WY0 + 2 * WFR, rgba('soot', 0.7), 1);
     srect(g, WX0, WY0, WX1 - WX0, WY1 - WY0, rgba('soot', 0.9), 2);
     rect(g, WX0 - WFR, WY0 - WFR, WX1 - WX0 + 2 * WFR, 0.0012, rgba('paper', 0.25));
@@ -302,7 +302,7 @@
     // 대각선 y = x
     c.setLineDash([px(6), px(5)]); line(g, DXw(0), DYw(0), DXw(1), DYw(1), rgba('paper', 0.42 * a), 1.1); c.setLineDash([]);
     // 운전선
-    const m = K.m, b = K.b; line(g, DXw(0), DYw(b), DXw(1), DYw(m + b), rgba('amber', 0.9 * a), 1.5);
+    const m = K.m, b = K.b; line(g, DXw(0), DYw(b), DXw(1), DYw(m + b), rgba('brass', 0.9 * a), 1.5);
     // 평형 곡선(보이는 구간만 촘촘히)
     c.strokeStyle = rgba('paper', 0.94 * a); lw(g, 1.8); c.beginPath();
     for (let i = 0; i <= 180; i++) { const x = lerp(ax0, ax1, i / 180), X = DXw(x), Y = DYw(eq(x)); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }
@@ -315,7 +315,7 @@
     for (let i = 0; i < nf; i++) { const [x, , y1] = s[i]; if (inView(g, DXw(x), DYw(y1), DXw(x), DYw(y1), px(4))) circ(g, DXw(x), DYw(y1), px(2.2), rgba('paper', 0.9 * a)); }
     if (nf < s.length && N > nf) {
       const f = N - nf, [x, y0, y1, x1] = s[nf], fv = Math.min(1, f * 2);
-      c.strokeStyle = rgba('amber', a); lw(g, 1.8); c.beginPath(); c.moveTo(DXw(x), DYw(y0)); c.lineTo(DXw(x), DYw(y0 + (y1 - y0) * fv));
+      c.strokeStyle = rgba('brass', a); lw(g, 1.8); c.beginPath(); c.moveTo(DXw(x), DYw(y0)); c.lineTo(DXw(x), DYw(y0 + (y1 - y0) * fv));
       if (f > 0.5) c.lineTo(DXw(x + (x1 - x) * (f * 2 - 1)), DYw(y1));
       c.stroke();
     }
@@ -323,12 +323,12 @@
     // 이름(새긴 글자)
     const nc = rgba('paper', 0.72), f12 = fs(12);
     wtext(g, '평형 곡선', DXw(0.2), DYw(eq(0.2)) - px(8), f12, F.mono, nc, 'right', 'bottom');
-    wtext(g, '운전선', DXw(0.42), DYw(m * 0.42 + b) + px(8), f12, F.mono, rgba('amber', 0.9), 'left', 'top');
+    wtext(g, '운전선', DXw(0.42), DYw(m * 0.42 + b) + px(8), f12, F.mono, rgba('brass', 0.9), 'left', 'top');
     wtext(g, '대각선', DXw(0.5) + px(8), DYw(0.5) + px(6), f12, F.mono, rgba('paper', 0.5), 'left', 'top');
-    circ(g, DXw(XA), DYw(XA), px(3.2), rgba('amber', 0.95));
+    circ(g, DXw(XA), DYw(XA), px(3.2), rgba('brass', 0.95));
     const rd = K.rd || 0, ro = Math.max(px(10), rd + px(6)) * 0.72;
-    if (rd > 0 && (DXw(XA) - rd - g.x0) * g.k < 96) wtext(g, '공비점 xa', DXw(XA), DYw(XA) + rd + px(5), f12, F.mono, rgba('amber', 0.95), 'center', 'top');
-    else wtext(g, '공비점 xa', DXw(XA) - ro, DYw(XA) - ro, f12, F.mono, rgba('amber', 0.95), 'right', 'bottom');
+    if (rd > 0 && (DXw(XA) - rd - g.x0) * g.k < 96) wtext(g, '공비점 xa', DXw(XA), DYw(XA) + rd + px(5), f12, F.mono, rgba('brass', 0.95), 'center', 'top');
+    else wtext(g, '공비점 xa', DXw(XA) - ro, DYw(XA) - ro, f12, F.mono, rgba('brass', 0.95), 'right', 'bottom');
   }
   function glassAndDiagram(g, p, K, n, rd) {
     if (!inView(g, WX0, WY0, WX1, WY1)) return;
@@ -368,7 +368,7 @@
     bg.addColorStop(0, rgba('paper', 0.1)); bg.addColorStop(0.78, rgba('paper', 0.05)); bg.addColorStop(0.95, rgba('paper', 0.3)); bg.addColorStop(1, rgba('paper', 0.55));
     c.fillStyle = bg; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
     c.strokeStyle = rgba('soot', 0.55); lw(g, 1.5); c.stroke();
-    if (th > 0.01) { c.strokeStyle = rgba('amber', 0.5 * Math.min(1, th)); lw(g, 3); c.beginPath(); c.arc(x, y, r * 1.012, 0, TAU); c.stroke(); }
+    if (th > 0.01) { c.strokeStyle = rgba('brass', 0.5 * Math.min(1, th)); lw(g, 3); c.beginPath(); c.arc(x, y, r * 1.012, 0, TAU); c.stroke(); }
     // 글자 알갱이
     if (C22) {
       GR.forEach(([gx, gy, ch, part], i) => {
@@ -377,7 +377,7 @@
         c.save(); c.globalAlpha = Math.min(1, f * 1.6);
         if (part < 1) { c.beginPath(); c.rect(cx - gr * 1.2, cy - gr * 1.2, gr * 1.2, gr * 2.4); c.clip(); }
         const gg = c.createRadialGradient(cx - gr * 0.3, cy - gr * 0.35, gr * 0.1, cx, cy, gr);
-        gg.addColorStop(0, mix('paper', 'amber', 0.25)); gg.addColorStop(1, mix('amber', 'cu', 0.35));
+        gg.addColorStop(0, mix('paper', 'brass', 0.25)); gg.addColorStop(1, mix('brass', 'cu', 0.35));
         c.fillStyle = gg; c.beginPath(); c.arc(cx, cy, gr, 0, TAU); c.fill();
         c.strokeStyle = rgba('soot', 0.6); lw(g, 1.2); c.stroke();
         wtext(g, ch, cx, cy + gr * 0.06, gr * 1.15, F.serif, rgba('ink', 0.92), 'center', 'middle', '700');

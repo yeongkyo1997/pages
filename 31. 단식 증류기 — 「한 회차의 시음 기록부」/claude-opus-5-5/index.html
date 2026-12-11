@@ -81,7 +81,7 @@ main { position: relative; z-index: 3; }
 .s7cnt { padding: 4px 6px; }
 .s7cnt b { font-size: 15px; white-space: nowrap; }
 .s7cnt small { font-size: 10px; }
-.s7tick b { color: var(--amber); font-weight: 700; }
+.s7tick b { color: var(--cu-s); font-weight: 700; }
 .s7para { width: min(17.5vw, 250px); font-size: 13px; line-height: 1.5; padding: 8px 10px; background: rgba(238, 230, 211, .93); }
 @media (max-width: 720px) {
   .s7para { width: calc(100vw - 16px); max-width: none; }
@@ -257,13 +257,13 @@ html.rm .gx { display: none; }
 .hot.tag[aria-pressed="true"] { background: var(--cu-p); }
 .hot.inrow { position: static; width: auto; height: auto; border-radius: 0; padding: 8px 12px; background: var(--soot); border: 1px solid var(--cu-s); flex: none; transform: none !important; }
 .hot.inrow span { font: 400 13px/1.2 var(--mono); }
-.lab.brass { background: none; border: 0; padding: 0 2px 4px; color: var(--amber); font: 700 clamp(22px, 2.6vw, 38px)/1.12 var(--serif); letter-spacing: .02em; text-shadow: 0 1px 0 #5b3a12, 0 3px 4px rgba(0, 0, 0, .7); border-bottom: 4px solid #7d5520; align-items: flex-start; }
+.lab.brass { background: none; border: 0; padding: 0 2px 4px; color: var(--cu-s); font: 700 clamp(22px, 2.6vw, 38px)/1.12 var(--serif); letter-spacing: .02em; text-shadow: 0 1px 0 var(--ink), 0 3px 4px rgba(20, 16, 13, .8); border-bottom: 4px solid var(--cu-p); align-items: flex-start; }
 .lab.brass .hd { font: 700 13px/1.2 var(--mono); letter-spacing: .3em; color: var(--cu-s); text-shadow: none; }
 .lab.brass .lst { font: inherit; }
 .lab.brass .lst i { display: block; font-style: normal; }
 @media (max-width: 720px) { html:not(.rm) #S-05 .gv { top: 13svh !important; } }
 /* S-08 블라인드 잔 */
-.hot.g8 { border-color: rgba(211, 154, 60, .65); }
+.hot.g8 { border-color: rgba(194, 130, 90, .65); }
 .hot.g8 .g8n { visibility: hidden; }
 html.rm .hot.g8 .g8n { visibility: visible; color: var(--paper); font: 700 14px/1 var(--mono); }
 .s8tal .s8row { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -288,7 +288,7 @@ html.rm .hot.g8 .g8n { visibility: visible; color: var(--paper); font: 700 14px/
 .s9n.on { opacity: 1; }
 .s9n .lab { background: rgba(43, 33, 25, .06); }
 .s9nails { display: inline-flex; gap: 5px; }
-.s9nails i { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e9b787, var(--cu) 55%, #5b2e14); }
+.s9nails i { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--cu-s), var(--cu) 55%, var(--cu-p)); }
 .s9m { font-size: 11px; margin-top: 5px !important; }
 html.rm .s9v, html.rm .s9n { opacity: 1; }
 .note h5 { margin: 6px 0 2px; font: 700 13px/1.3 var(--mono); color: var(--cu-p); }
@@ -299,7 +299,7 @@ html.rm .s9v, html.rm .s9n { opacity: 1; }
 @media (min-width: 721px) { .pl.wide.s9e { max-width: 360px; } }
 
 /* S-10 피인트 */
-.hot.g10 { border-color: rgba(211, 154, 60, .85); background: rgba(20, 16, 13, .5); }
+.hot.g10 { border-color: rgba(194, 130, 90, .85); background: rgba(20, 16, 13, .5); }
 .hot.g10 span { font: 700 12px/1 var(--mono); color: var(--paper); }
 .s10gl { display: flex; flex-direction: column; align-items: center; gap: 3px; }
 .s10gl .lab { padding: 2px 6px 3px; }
@@ -481,6 +481,9 @@ for (const k in PAL) { const h = PAL[k]; RGB[k] = [parseInt(h.slice(1, 3), 16), 
 const rgba = (k, a = 1) => { const c = RGB[k]; return `rgba(${c[0]},${c[1]},${c[2]},${a})`; };
 const mix = (k1, k2, t, a = 1) => { const c1 = RGB[k1], c2 = RGB[k2]; return `rgba(${Math.round(c1[0] + (c2[0] - c1[0]) * t)},${Math.round(c1[1] + (c2[1] - c1[1]) * t)},${Math.round(c1[2] + (c2[2] - c1[2]) * t)},${a})`; };
 const CHALK = rgba('paper', 0.55);
+// 놋쇠: 새 색을 들이지 않고 구리를 라벨지 쪽으로 4분의 1 묽힌 농도(--cu-s와 같은 쪽). 호박은 묶음 IV에서만 쓴다
+RGB.brass = RGB.cu.map((v, i) => Math.round(v + (RGB.paper[i] - v) * 0.25));
+const BRASS = rgba('brass');
 
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -1080,7 +1083,7 @@ function glassCyl(g, x, y0, w, h, o = {}) {
   const c = g.c;
   if (o.level != null && o.level > 0) {
     const ly = y0 + h * (1 - o.level), tilt = -g.vel * 0.105;
-    c.fillStyle = o.col || rgba('amber', 0.55);
+    c.fillStyle = o.col || rgba('paper', 0.3);
     c.beginPath(); c.moveTo(x, ly - tilt * w * 0.5); c.lineTo(x + w, ly + tilt * w * 0.5); c.lineTo(x + w, y0 + h); c.lineTo(x, y0 + h); c.fill();
     // 메니스커스
     c.strokeStyle = rgba('paper', 0.5); lw(g, 1); c.beginPath(); c.moveTo(x, ly - tilt * w * 0.5 - w * 0.06); c.quadraticCurveTo(x + w * 0.5, ly + w * 0.02, x + w, ly + tilt * w * 0.5 - w * 0.06); c.stroke();
@@ -1129,7 +1132,7 @@ function tulip(g, cx, by, h, fill = 0, o = {}) {
     c.save(); c.beginPath(); c.moveTo(cx - w * 0.9, by - h * 0.42); c.bezierCurveTo(cx - w * 0.9, by - h * 0.44, cx + w * 0.9, by - h * 0.44, cx + w * 0.9, by - h * 0.42); c.lineTo(cx + w, by - h); c.lineTo(cx - w, by - h); c.closePath();
     c.beginPath(); tulipPath(c, cx, by, h); c.clip();
     const ly = by - h * 0.42 - h * 0.3 * fill, tilt = -g.vel * 0.105;
-    c.fillStyle = o.col || rgba('amber', 0.6); c.beginPath(); c.moveTo(cx - w, ly - tilt * w); c.lineTo(cx + w, ly + tilt * w); c.lineTo(cx + w, by - h * 0.4); c.lineTo(cx - w, by - h * 0.4); c.fill(); c.restore();
+    c.fillStyle = o.col || rgba('paper', 0.3); c.beginPath(); c.moveTo(cx - w, ly - tilt * w); c.lineTo(cx + w, ly + tilt * w); c.lineTo(cx + w, by - h * 0.4); c.lineTo(cx - w, by - h * 0.4); c.fill(); c.restore();
   }
   c.beginPath(); tulipPath(c, cx, by, h); c.strokeStyle = o.stroke || rgba('paper', 0.6); lw(g, o.px || 1.2); c.stroke();
   c.strokeStyle = rgba('paper', 0.2); lw(g, 2); c.beginPath(); c.moveTo(cx - w * 0.5, by - h * 0.55); c.quadraticCurveTo(cx - w * 0.55, by - h * 0.75, cx - w * 0.3, by - h * 0.92); c.stroke();
@@ -1137,7 +1140,7 @@ function tulip(g, cx, by, h, fill = 0, o = {}) {
 // 통 마구리(정면)
 function caskHead(g, cx, cy, r, o = {}) {
   const c = g.c;
-  c.fillStyle = o.fill || mix('amber', 'soot', 0.72); c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.fill();
+  c.fillStyle = o.fill || mix('brass', 'soot', 0.72); c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.fill();
   if (g.k * r > 14) {
     c.save(); c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.clip();
     const n = 7; c.strokeStyle = rgba('soot', 0.55); lw(g, 1);
@@ -1350,9 +1353,9 @@ function drawGiants(sc, ctx) {
       c.strokeStyle = rgba('paper', 0.3); lw(g, 1);
       for (let i = 1; i < 6; i++) { const v = -RB + 2 * RB * i / 6, l = RG * 0.5 * (1 - (v * v) / (RB * RB)); c.beginPath(); c.moveTo(-RG * 0.75, v); c.lineTo(-RG * 0.75 + l, v); c.stroke(); }
       c.restore();
-      c.strokeStyle = mix('amber', 'soot', 0.3); lw(g, 6); c.beginPath(); c.arc(0, 0, RG, 0, TAU); c.stroke();
+      c.strokeStyle = mix('brass', 'soot', 0.3); lw(g, 6); c.beginPath(); c.arc(0, 0, RG, 0, TAU); c.stroke();
       c.strokeStyle = rgba('paper', 0.5); lw(g, 1.5); c.beginPath(); c.arc(0, 0, RG * 0.94, 0, TAU); c.stroke();
-      for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; circ(g, Math.cos(a) * RG * 1.08, Math.sin(a) * RG * 1.08, pw(g, 3.5), mix('amber', 'soot', 0.35)); }
+      for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; circ(g, Math.cos(a) * RG * 1.08, Math.sin(a) * RG * 1.08, pw(g, 3.5), mix('brass', 'soot', 0.35)); }
       c.restore();
     },
     near(g, p) {
@@ -1559,8 +1562,8 @@ function drawGiants(sc, ctx) {
       // 운전 칠판(세이프 옆) — S-02의 p=0으로 이어진다
       const bx = 0.37, by = 0.28;
       c.fillStyle = mix('ink', 'soot', 0.4); c.fillRect(bx - 0.0425, by - 0.035, 0.085, 0.07);
-      c.strokeStyle = mix('amber', 'soot', 0.55); lw(g, 4); c.strokeRect(bx - 0.0425, by - 0.035, 0.085, 0.07);
-      rect(g, bx - 0.045, by + 0.037, 0.09, 0.004, mix('amber', 'soot', 0.55));
+      c.strokeStyle = mix('brass', 'soot', 0.55); lw(g, 4); c.strokeRect(bx - 0.0425, by - 0.035, 0.085, 0.07);
+      rect(g, bx - 0.045, by + 0.037, 0.09, 0.004, mix('brass', 'soot', 0.55));
       // 새벽 전: 창빛이 닿기 전의 방은 그을음 속에 잠겨 있다(접사 동안은 열빛이 비춘다)
       const dark = 0.93 * (1 - lt) * (1 - smr(20, 60, g.s));
       if (dark > 0.01) { c.save(); g.screen(); c.fillStyle = rgba('soot', dark); c.fillRect(0, 0, g.W, g.H); c.restore(); g.world(); }
@@ -1685,9 +1688,9 @@ function drawGiants(sc, ctx) {
       // 판(먹빛 석판)과 호박빛 테
       c.fillStyle = mix('ink', 'soot', 0.45); c.fillRect(-BW / 2, -BH / 2, BW, BH);
       if (g.s > 30) macro(g, sc);
-      c.strokeStyle = mix('amber', 'soot', 0.55); lw(g, Math.max(3, 0.0016 * g.k)); c.strokeRect(-BW / 2, -BH / 2, BW, BH);
+      c.strokeStyle = mix('brass', 'soot', 0.55); lw(g, Math.max(3, 0.0016 * g.k)); c.strokeRect(-BW / 2, -BH / 2, BW, BH);
       // 받침, 분필, 지우개
-      rect(g, -BW / 2 - 0.002, BH / 2 + 0.0015, BW + 0.004, 0.0035, mix('amber', 'soot', 0.55));
+      rect(g, -BW / 2 - 0.002, BH / 2 + 0.0015, BW + 0.004, 0.0035, mix('brass', 'soot', 0.55));
       rect(g, -0.02, BH / 2 + 0.0008, 0.009, 0.0011, PAL.paper); rect(g, -0.008, BH / 2 + 0.0008, 0.006, 0.0011, rgba('paper', 0.8));
       rect(g, BW * 0.28, BH / 2 - 0.0004, 0.013, 0.0024, PAL.ink); rect(g, BW * 0.28, BH / 2 + 0.0012, 0.013, 0.0008, CHALK);
       // 받침에 쌓인 가루(써진 줄 수만큼)
@@ -1718,14 +1721,14 @@ function drawGiants(sc, ctx) {
       const gx = -BW / 2 + BW * inv(0.78, 0.94, sc.pMax);
       if (gx > -BW / 2) {
         c.save(); c.beginPath(); c.rect(-BW / 2, -BH / 2, gx + BW / 2, BH); c.clip();
-        c.fillStyle = rgba('amber', 0.07); c.fillRect(-BW / 2, -BH / 2, BW, BH);
+        c.fillStyle = rgba('brass', 0.07); c.fillRect(-BW / 2, -BH / 2, BW, BH);
         for (let i = 0; i < 7; i++) { const xx = -BW / 2 + i * BW / 6; c.fillStyle = rgba('paper', 0.05); c.beginPath(); c.moveTo(xx, -BH / 2); c.lineTo(xx + 0.006, -BH / 2); c.lineTo(xx + 0.006 - 0.02, BH / 2); c.lineTo(xx - 0.02, BH / 2); c.fill(); }
         c.restore();
       }
       if (p > 0.76 && p < 0.99) {
         const bx = lerp(-BW / 2 - 0.006, BW / 2 + 0.002, inv(0.78, 0.94, p));
-        rect(g, bx - 0.0015, -BH / 2 - 0.002, 0.004, BH + 0.004, mix('amber', 'soot', 0.4));
-        rect(g, bx + 0.0025, -0.004, 0.022, 0.008, mix('amber', 'ink', 0.3));
+        rect(g, bx - 0.0015, -BH / 2 - 0.002, 0.004, BH + 0.004, mix('brass', 'soot', 0.4));
+        rect(g, bx + 0.0025, -0.004, 0.022, 0.008, mix('brass', 'ink', 0.3));
         c.strokeStyle = rgba('paper', 0.25); lw(g, 1); for (let i = 0; i < 10; i++) { const yy = -BH / 2 + BH * i / 9; c.beginPath(); c.moveTo(bx - 0.0015, yy); c.lineTo(bx + 0.0025, yy); c.stroke(); }
       }
     },
@@ -1861,13 +1864,13 @@ function drawGiants(sc, ctx) {
       for (let i = 1; i < 3; i++) line(g, 0.42 + 0.2 * i / 3, -0.46, 0.42 + 0.2 * i / 3, -0.18, PAL.ink, 3);
       const gr = c.createLinearGradient(0.62, -0.4, -0.3, 0.2); gr.addColorStop(0, rgba('paper', 0.09)); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(-1.2, -0.6, 2.4, 0.7);
       // 회차 기록 칠판
-      c.fillStyle = mix('ink', 'soot', 0.4); c.fillRect(-0.64, -0.45, 0.24, 0.25); c.strokeStyle = mix('amber', 'soot', 0.55); lw(g, 4); c.strokeRect(-0.64, -0.45, 0.24, 0.25);
+      c.fillStyle = mix('ink', 'soot', 0.4); c.fillRect(-0.64, -0.45, 0.24, 0.25); c.strokeStyle = mix('brass', 'soot', 0.55); lw(g, 4); c.strokeRect(-0.64, -0.45, 0.24, 0.25);
       // 선반과 시료 병 스물여덟(계량 장부): 찬 병은 호박빛, 빈 병은 —
-      rect(g, -0.36, -0.06, 0.76, 0.008, mix('amber', 'soot', 0.6));
+      rect(g, -0.36, -0.06, 0.76, 0.008, mix('brass', 'soot', 0.6));
       D.ledger.cells.forEach((cl, j) => {
         const x = -0.34 + j * 0.026, full = cl.state === '찬 병';
         c.fillStyle = rgba('paper', 0.06); c.fillRect(x - 0.007, -0.094, 0.014, 0.034);
-        if (full) { c.fillStyle = rgba('amber', 0.55); c.fillRect(x - 0.006, -0.085, 0.012, 0.025); }
+        if (full) { c.fillStyle = rgba('brass', 0.55); c.fillRect(x - 0.006, -0.085, 0.012, 0.025); }
         c.strokeStyle = rgba('paper', 0.4); lw(g, 1); c.strokeRect(x - 0.007, -0.094, 0.014, 0.034); c.strokeRect(x - 0.0025, -0.104, 0.005, 0.01);
         if (full) { c.fillStyle = PAL.paper; c.fillRect(x - 0.0028, -0.1, 0.0056, 0.003); }
         if (g.k * 0.014 > 30) wtext(g, String(cl.n), x, -0.064, 0.004, F.mono, rgba('ink', 0.9), 'center', 'alphabetic', '700');
@@ -1876,10 +1879,10 @@ function drawGiants(sc, ctx) {
     mid(g, p, sc) {
       const c = g.c, st = sc.st;
       // 작업대
-      rect(g, -0.3, BY, 0.72, 0.02, mix('amber', 'soot', 0.55)); rect(g, -0.3, BY + 0.02, 0.72, 0.004, mix('amber', 'soot', 0.75));
+      rect(g, -0.3, BY, 0.72, 0.02, mix('brass', 'soot', 0.55)); rect(g, -0.3, BY + 0.02, 0.72, 0.004, mix('brass', 'soot', 0.75));
       rect(g, -0.29, BY + 0.024, 0.012, 0.2, mix('ink', 'soot', 0.3)); rect(g, 0.4, BY + 0.024, 0.012, 0.2, mix('ink', 'soot', 0.3));
       // 비중계 상자(누운 비중계: 아직 띄우지 않은 것만)
-      rect(g, -0.29, BY - 0.012, 0.05, 0.012, mix('amber', 'soot', 0.5));
+      rect(g, -0.29, BY - 0.012, 0.05, 0.012, mix('brass', 'soot', 0.5));
       let lying = 0; for (let i = 0; i < NI; i++) if (p < slot(i)[0]) lying++;
       for (let j = 0; j < lying; j++) line(g, -0.287, BY - 0.0105 + j * 0.0006, -0.243, BY - 0.0108 + j * 0.0006, rgba('paper', 0.55), 1.2);
       // 실린더 열여섯
@@ -1888,7 +1891,7 @@ function drawGiants(sc, ctx) {
         const [a, b] = slot(i), u = inv(a, b, p), fill = smr(0, 0.45, u);
         const lv = BY - (BY - LV) * fill;
         // 액체(호박빛) — 속도에 따라 기울고 잔상
-        glassCyl(g, x - CW / 2, CT, CW, BY - CT, { level: fill * (BY - LV) / (BY - CT), col: rgba('amber', 0.45), px: 1.4 });
+        glassCyl(g, x - CW / 2, CT, CW, BY - CT, { level: fill * (BY - LV) / (BY - CT), col: rgba('brass', 0.45), px: 1.4 });
         const it = items[i], pencil = kind(it) === 'n', empty = kind(it) === 'u';
         if (empty) { wtext(g, '—', x, LV, 0.008, F.mono, PAL.paper, 'center'); continue; }
         if (u > 0.3) {
@@ -1904,7 +1907,7 @@ function drawGiants(sc, ctx) {
       const vals = [D.log.cellsQueried, D.log.cellsFilled, D.log.cellsEmpty];
       MC.forEach((x, j) => {
         const t = smr(0.83 + j * 0.02, 0.88 + j * 0.02, p) * (j === 2 ? 1 : 1), H = 0.085, y0 = BY - H;
-        glassCyl(g, x - 0.009, y0, 0.018, H, { level: (vals[j] / 28) * t * 0.94, col: rgba('amber', 0.6), ticks: 28 });
+        glassCyl(g, x - 0.009, y0, 0.018, H, { level: (vals[j] / 28) * t * 0.94, col: rgba('brass', 0.6), ticks: 28 });
         line(g, x - 0.012, BY - H * 0.94, x + 0.012, BY - H * 0.94, rgba('cu', 0.9), 1.5);
         if (!vals[j] && p > 0.9) wtext(g, '0', x, BY - 0.004, 0.005, F.mono, PAL.paper, 'center');
       });
@@ -2016,8 +2019,8 @@ function drawGiants(sc, ctx) {
         const x = P[t * 3] * a, y = FLOOR - rd - P[t * 3 + 1] * a;
         if (x + rd < g.x0 || x - rd > g.x1 || y + rd < g.y0 || y - rd > g.y1) continue;
         const z = P[t * 3 + 2] / zMax;
-        circ(g, x, y, rd, mix('amber', 'soot', 0.42 - 0.3 * (z + 1) / 2));
-        if (rpx > 2.5) { const gr = c.createRadialGradient(x - rd * 0.35, y - rd * 0.4, rd * 0.05, x, y, rd); gr.addColorStop(0, rgba('paper', 0.55)); gr.addColorStop(0.35, rgba('amber', 0.25)); gr.addColorStop(1, rgba('soot', 0.35)); c.fillStyle = gr; c.beginPath(); c.arc(x, y, rd, 0, TAU); c.fill(); }
+        circ(g, x, y, rd, mix('brass', 'soot', 0.42 - 0.3 * (z + 1) / 2));
+        if (rpx > 2.5) { const gr = c.createRadialGradient(x - rd * 0.35, y - rd * 0.4, rd * 0.05, x, y, rd); gr.addColorStop(0, rgba('paper', 0.55)); gr.addColorStop(0.35, rgba('brass', 0.25)); gr.addColorStop(1, rgba('soot', 0.35)); c.fillStyle = gr; c.beginPath(); c.arc(x, y, rd, 0, TAU); c.fill(); }
         if (rpx > 5) circ(g, x - rd * 0.34, y - rd * 0.4, rd * 0.16, rgba('paper', 0.9));
       }
       c.restore(); return;
@@ -2033,7 +2036,7 @@ function drawGiants(sc, ctx) {
     if (bx1 <= bx0 || by1 <= by0) return;
     const o = buf.im.data, zb = buf.z;
     for (let y = by0; y < by1; y++) { const r0 = y * W; zb.fill(-1e9, r0 + bx0, r0 + bx1); o.fill(0, (r0 + bx0) * 4, (r0 + bx1) * 4); }
-    const rr = Math.max(0.75, rpx / S), r2 = rr * rr, ir = Math.ceil(rr), AM = RGB.amber, rz = rd / a;
+    const rr = Math.max(0.75, rpx / S), r2 = rr * rr, ir = Math.ceil(rr), AM = RGB.brass, rz = rd / a;
     for (let t = 0; t < n; t++) {
       if (DD[t] < cull) continue;
       const z = P[t * 3 + 2]; if (z < -2.5) continue;
@@ -2172,7 +2175,7 @@ function drawGiants(sc, ctx) {
       // 발효조 줄(원경): 나무 통과 쇠테
       for (let i = 0; i < 5; i++) {
         const x = -1.35 + i * 0.62 + (i > 1 ? 0.5 : 0); if (Math.abs(x) < 0.5) continue;
-        rect(g, x, -0.42, 0.34, 0.76, mix('amber', 'soot', 0.84));
+        rect(g, x, -0.42, 0.34, 0.76, mix('brass', 'soot', 0.84));
         for (let h = 0; h < 4; h++) rect(g, x - 0.005, -0.36 + h * 0.2, 0.35, 0.012, mix('ink', 'soot', 0.3));
       }
       rect(g, -2, 0.335, 4, 1, mix('ink', 'soot', 0.2));
@@ -2209,7 +2212,7 @@ function drawGiants(sc, ctx) {
       const lin = smr(0.665, 0.705, p);
       line(g, SG.x, SG.yb, -rIn(SG.yb) - WALL, SG.yb, pipe, 4); line(g, SG.x, SG.yt - 0.008, -rIn(SG.yt - 0.008) - WALL, SG.yt - 0.008, pipe, 4);
       rect(g, SG.x - SG.w / 2, SG.yt - 0.014, SG.w, SG.yb - SG.yt + 0.028, rgba('paper', 0.08)); srect(g, SG.x - SG.w / 2, SG.yt - 0.014, SG.w, SG.yb - SG.yt + 0.028, rgba('paper', 0.6), 1.5);
-      rect(g, SG.x - 0.004, SG.yt - 0.008, 0.008, SG.yb - SG.yt + 0.016, mix('paper', 'amber', 0.12));
+      rect(g, SG.x - 0.004, SG.yt - 0.008, 0.008, SG.yb - SG.yt + 0.016, mix('paper', 'brass', 0.12));
       const yOf = (v) => lerp(SG.yb - (SG.yb - SG.yt) * (v <= 1 ? 0 : Math.log10(v) / Math.max(1, EMAX)), SG.yb - (SG.yb - SG.yt) * v / (V6 || 1), lin);
       if (V6) {
         for (let e = 0; e <= EMAX; e++) { const y = yOf(Math.pow(10, e)); line(g, SG.x - 0.004, y, SG.x + 0.002, y, PAL.ink, 1.5); if (1 - lin > 0.05) wpow(g, e, SG.x - SG.w / 2 - 0.003, y + 0.002, 0.0062, F.mono, rgba('paper', 0.9 * (1 - lin)), 'right'); }
@@ -2219,8 +2222,8 @@ function drawGiants(sc, ctx) {
       const N = nAt(p), melt = V6 ? smr(0.61, 0.64, p) : 0;
       const boil = smr(0.79, 0.84, p) + Math.max(0, g.th('receiver') - 1), out = V7 && V6 ? Math.min(V7, V6) * boil : 0;
       const tokIn = V6 ? V6 * (melt + Math.max(0, g.th('charge') - 1) + 0.15 * mv * melt) : 0, yL = levelOf((tokIn - out) * VOL1);
-      if (melt > 0) liquid(g, yL, boil > 0 ? mix('amber', 'ink', 0.2 + 0.35 * boil, 0.92) : mix('amber', 'paper', 0.18, 0.9));
-      line(g, -rIn(CHARGE), CHARGE, rIn(CHARGE), CHARGE, rgba('amber', 0.9), 2);
+      if (melt > 0) liquid(g, yL, boil > 0 ? mix('brass', 'ink', 0.2 + 0.35 * boil, 0.92) : mix('brass', 'paper', 0.18, 0.9));
+      line(g, -rIn(CHARGE), CHARGE, rIn(CHARGE), CHARGE, rgba('brass', 0.9), 2);
       // 지금 든 양(눈금 위의 구리 선)
       if (V6) { const y = yOf(Math.max(1, melt > 0 ? tokIn - out : N)); line(g, SG.x - SG.w / 2, y, SG.x + SG.w / 2, y, PAL.cu, 3); }
       // ⑤ 더미(0.165-0.64): 꼭지에서 방울이 떨어져 쌓인다
@@ -2229,12 +2232,12 @@ function drawGiants(sc, ctx) {
         heap(g, N, 1 - melt);
         if (p > 0.22 && p < 0.6) {      // 꼭지에서 더미 꼭대기까지 떨어지는 방울 줄
           const rd = RD * Math.cbrt(tpdOf(N)), top = FLOOR - hr, len = top - TAP;
-          for (let i = 0; i < 9; i++) { const f = (i / 9 + p * 40) % 1, y = TAP + len * f * f; if (y > g.y0 - rd && y < g.y1 + rd) circ(g, 0, y, rd, mix('amber', 'paper', 0.3, 0.85)); }
+          for (let i = 0; i < 9; i++) { const f = (i / 9 + p * 40) % 1, y = TAP + len * f * f; if (y > g.y0 - rd && y < g.y1 + rd) circ(g, 0, y, rd, mix('brass', 'paper', 0.3, 0.85)); }
         }
         const e = eAt(p); for (const [ev, , kind] of VESSEL) { const d = Math.abs(e - ev); if (d < 0.5 && p > 0.22 && p < 0.6) vessel(g, kind, heapR(Math.pow(10, ev)), 1 - smr(0.3, 0.5, d)); }
       }
       // ⑥ 접사: 첫 방울(0.11-0.165 낙하, 이후 더미의 첫 방울)
-      if (p > 0.1 && p < 0.165) { const f = smr(0.11, 0.165, p), y = lerp(FLOOR - 0.012, FLOOR - RD, f * f); drop(g, 0, y, RD, 0.7 * (1 - f), rgba('amber', 0.55)); }
+      if (p > 0.1 && p < 0.165) { const f = smr(0.11, 0.165, p), y = lerp(FLOOR - 0.012, FLOOR - RD, f * f); drop(g, 0, y, RD, 0.7 * (1 - f), rgba('brass', 0.55)); }
       if (p > 0.16 && p < 0.23) { const f = (p - 0.16) / 0.07; scirc(g, 0, FLOOR, RD * (1.2 + f * 2.5), rgba('paper', 0.4 * (1 - f)), 1.2, Math.PI, TAU); }
       // ⑦ 끓임: 기포, 증기, 거품(H = H0 × (1 + 4 × max(0, V ÷ Vc − 1)), 목 높이를 넘을 때만 라인 암으로)
       if (p > 0.77 && melt >= 1) {
@@ -2253,18 +2256,18 @@ function drawGiants(sc, ctx) {
       // ⑧ 같은 단면의 두 기둥(0.655부터): 높이 비 = 6번 ÷ 7번
       const show = smr(0.655, 0.69, p), f7 = V7 && RATIO ? smr(0.79, 0.84, p) + Math.max(0, g.th('receiver') - 1) : 0;
       rect(g, COL.xa - 0.022, COL.base, COL.xb - COL.xa + 0.044, 0.006, mix('ink', 'paper', 0.25));
-      if (V7 && RATIO) glassCyl(g, COL.xb - COL.w / 2, COL.base - COL.HG, COL.w, COL.HG, { level: COL.H / RATIO * f7 / COL.HG, col: rgba('amber', 0.85), a: 0.65 });
+      if (V7 && RATIO) glassCyl(g, COL.xb - COL.w / 2, COL.base - COL.HG, COL.w, COL.HG, { level: COL.H / RATIO * f7 / COL.HG, col: rgba('brass', 0.85), a: 0.65 });
       else { c.setLineDash([pw(g, 4), pw(g, 4)]); srect(g, COL.xb - COL.w / 2, COL.base - COL.HG, COL.w, COL.HG, CHALK, 1); c.setLineDash([]); }
       if (show > 0 && V6) {
         c.save(); c.globalAlpha = show;
         const lv = COL.H * (1 + 0.15 * mv) - (RATIO ? COL.H / RATIO * f7 : 0);
-        glassCyl(g, COL.xa - COL.w / 2, COL.base - COL.HG, COL.w, COL.HG, { level: lv / COL.HG, col: f7 > 0 ? mix('amber', 'ink', 0.2 + 0.35 * f7, 0.9) : mix('amber', 'paper', 0.18, 0.9), a: 0.65 });
-        line(g, COL.xa - COL.w / 2 - 0.003, COL.base - COL.H, COL.xa + COL.w / 2 + 0.003, COL.base - COL.H, rgba('amber', 0.95), 2);
+        glassCyl(g, COL.xa - COL.w / 2, COL.base - COL.HG, COL.w, COL.HG, { level: lv / COL.HG, col: f7 > 0 ? mix('brass', 'ink', 0.2 + 0.35 * f7, 0.9) : mix('brass', 'paper', 0.18, 0.9), a: 0.65 });
+        line(g, COL.xa - COL.w / 2 - 0.003, COL.base - COL.H, COL.xa + COL.w / 2 + 0.003, COL.base - COL.H, rgba('brass', 0.95), 2);
         for (let i = 0; i <= 10; i++) { const y = COL.base - COL.H * i / 10; line(g, COL.xa - COL.w / 2 - (i % 5 ? 0.002 : 0.004), y, COL.xa - COL.w / 2, y, rgba('paper', 0.75), 1); }
         c.restore();
       }
       // 끓는 동안 냉각관 끝에서 수기로
-      if (V7 && RATIO && p > 0.79 && f7 < 1) stream(g, COL.xb, py, COL.xb, COL.base - COL.H / RATIO * f7, pw(g, 2.5), rgba('amber', 0.8));
+      if (V7 && RATIO && p > 0.79 && f7 < 1) stream(g, COL.xb, py, COL.xb, COL.base - COL.H / RATIO * f7, pw(g, 2.5), rgba('brass', 0.8));
     },
     near(g, p) {
       // 접사 동안 앞 유리의 김
@@ -2302,14 +2305,14 @@ function drawGiants(sc, ctx) {
   const uAt = (p) => { for (let i = 1; i < U.length; i++) if (p <= U[i][0]) return lerp(U[i - 1][1], U[i][1], inv(U[i - 1][0], U[i][0], p)); return 1; };
   const wfAt = (p) => 1 - 0.85 * uAt(p);
   const levelAt = (p) => BY - 0.3 * Math.pow(wfAt(p), 0.8);
-  const liqCol = (wf, a = 0.94) => mix('amber', 'ink', 0.12 + 0.62 * (1 - wf) / 0.85, a);
+  const liqCol = (wf, a = 0.94) => mix('brass', 'ink', 0.12 + 0.62 * (1 - wf) / 0.85, a);
   // 가닥 다섯: 휘발도는 「자가 품평」(설명용, 숫자는 보이지 않는다)
   const ST = [
-    { nm: '되풀이된 말', a: 6, to: '원액 쪽', col: () => PAL.amber, x: -0.15 },
+    { nm: '되풀이된 말', a: 6, to: '원액 쪽', col: () => BRASS, x: -0.15 },
     { nm: '첫 문단의 주장', a: 4, to: '원액 쪽', col: () => PAL.paper, x: -0.12 },
-    { nm: '고유 명사와 숫자', a: 3, to: '원액 쪽', col: () => mix('cu', 'paper', 0.45), x: -0.09 },
-    { nm: '단서와 예외', a: 1.4, to: '찌꺼기 쪽', col: () => mix('paper', 'cu', 0.35), x: -0.06 },
-    { nm: '글쓴이의 어조', a: 1.2, to: '찌꺼기 쪽', col: () => mix('cu', 'amber', 0.35), x: -0.03 }
+    { nm: '고유 명사와 숫자', a: 3, to: '원액 쪽', col: () => mix('cu', 'paper', 0.5), x: -0.09 },
+    { nm: '단서와 예외', a: 1.4, to: '찌꺼기 쪽', col: () => mix('paper', 'cu', 0.2), x: -0.06 },
+    { nm: '글쓴이의 어조', a: 1.2, to: '찌꺼기 쪽', col: () => PAL.cu, x: -0.03 }
   ];
   const MX = ST[0].x;
   const left = (s, wf) => Math.pow(wf, s.a - 1);                 // 솥에 남은 몫
@@ -2347,7 +2350,7 @@ function drawGiants(sc, ctx) {
     if (!inView(g, DG.x - DG.s, DG.y - DG.s, DG.x + DG.s * 2, DG.y + DG.s * 2)) return;
     if (lit > 0) {
       const gr = c.createRadialGradient(pdx(0.5), pdy(0.5), 0, pdx(0.5), pdy(0.5), DG.s * 1.15);
-      gr.addColorStop(0, mix('amber', 'cu', 0.3, 0.34 * lit)); gr.addColorStop(1, mix('amber', 'cu', 0.3, 0));
+      gr.addColorStop(0, mix('brass', 'cu', 0.3, 0.34 * lit)); gr.addColorStop(1, mix('brass', 'cu', 0.3, 0));
       c.fillStyle = gr; c.fillRect(pdx(0) - DG.s * 0.65, pdy(1) - DG.s * 0.65, DG.s * 2.3, DG.s * 2.3);
     }
     const ln = mix('cu', 'paper', 0.52);
@@ -2364,12 +2367,12 @@ function drawGiants(sc, ctx) {
     wtext(g, '0', pdx(0) - fh * 0.3, pdy(0) + fh * 0.95, fh, F.mono, ln, 'right');
     // 운전점(곡선 위를 미끄러짐)과 가로선(x0 → y)
     const x = xOfW(wf), y = yEq(x), y0 = yEq(X0), hl = smr(0.2, 0.32, p);
-    if (hl > 0) { line(g, pdx(X0), pdy(y0), pdx(lerp(X0, y0, hl)), pdy(y0), PAL.amber, 2.2); if (hl > 0.98) circ(g, pdx(y0), pdy(y0), Math.max(DG.s * 0.012, 3 * g.px), PAL.amber); }
+    if (hl > 0) { line(g, pdx(X0), pdy(y0), pdx(lerp(X0, y0, hl)), pdy(y0), BRASS, 2.2); if (hl > 0.98) circ(g, pdx(y0), pdy(y0), Math.max(DG.s * 0.012, 3 * g.px), BRASS); }
     // 레일리 곡선(0.6부터): 가로 x, 세로 남은 액량 W/F
     const ray = smr(0.6, 0.7, p);
     if (ray > 0) {
       const wEnd = lerp(1, wf, ray);
-      c.strokeStyle = rgba('amber', 0.95); lw(g, 2); c.setLineDash([pw(g, 7), pw(g, 4)]); c.beginPath();
+      c.strokeStyle = rgba('brass', 0.95); lw(g, 2); c.setLineDash([pw(g, 7), pw(g, 4)]); c.beginPath();
       for (let w = 1; w >= wEnd - 1e-9; w -= 0.005) { const xx = xOfW(w); w === 1 ? c.moveTo(pdx(xx), pdy(w)) : c.lineTo(pdx(xx), pdy(w)); } c.stroke(); c.setLineDash([]);
     }
     const mk = smr(0.56, 0.62, p);
@@ -2412,7 +2415,7 @@ function drawGiants(sc, ctx) {
     c.fillStyle = gp; c.fillRect(x0, y0, L, h);
     if (OUT) {
       const f = smr(0.6, 0.75, p) + Math.max(0, g.th('band') - 1);
-      const ga = c.createLinearGradient(0, y0, 0, y0 + h); ga.addColorStop(0, mix('amber', 'soot', 0.3)); ga.addColorStop(0.32, PAL.amber); ga.addColorStop(1, mix('amber', 'soot', 0.5));
+      const ga = c.createLinearGradient(0, y0, 0, y0 + h); ga.addColorStop(0, mix('brass', 'soot', 0.3)); ga.addColorStop(0.32, BRASS); ga.addColorStop(1, mix('brass', 'soot', 0.5));
       c.fillStyle = ga; c.fillRect(x0, y0, Math.min(L, OUT * f * BAND.per), h);
     }
     c.strokeStyle = PAL.ink; lw(g, 1.3); c.beginPath();
@@ -2430,13 +2433,13 @@ function drawGiants(sc, ctx) {
     const c = g.c, s0 = ST[0];
     c.save(); c.translate(x, y); c.scale(1 + wob, 1 - wob);
     const gr = c.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.05, 0, 0, r);
-    gr.addColorStop(0, mix('paper', 'amber', 0.2, 0.5)); gr.addColorStop(0.55, mix('amber', 'paper', 0.3, 0.42)); gr.addColorStop(0.9, mix('amber', 'cu', 0.4, 0.78)); gr.addColorStop(1, mix('cu', 'soot', 0.3, 0.92));
+    gr.addColorStop(0, mix('paper', 'brass', 0.2, 0.5)); gr.addColorStop(0.55, mix('brass', 'paper', 0.3, 0.42)); gr.addColorStop(0.9, mix('brass', 'cu', 0.4, 0.78)); gr.addColorStop(1, mix('cu', 'soot', 0.3, 0.92));
     c.fillStyle = gr; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill();
     const n = 96, ph = p * 40;
     const P = (u) => { const a = u * TAU * 2.6 + ph, yy = (-0.74 + 1.48 * u) * r, rr = Math.sqrt(Math.max(0, r * r - yy * yy)) * 0.8; return [Math.sin(a) * rr, yy + Math.cos(a) * rr * 0.16, Math.cos(a)]; };
     for (let j = 0; j < n; j++) {
       const A = P(j / n), B = P((j + 1) / n), front = A[2] + B[2] > 0;
-      c.globalAlpha = front ? 1 : 0.5; c.strokeStyle = front ? s0.col() : mix('amber', 'soot', 0.45); lw(g, front ? 3.4 : 1.6);
+      c.globalAlpha = front ? 1 : 0.5; c.strokeStyle = front ? s0.col() : mix('brass', 'soot', 0.45); lw(g, front ? 3.4 : 1.6);
       c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke();
     }
     c.globalAlpha = 1;
@@ -2500,11 +2503,11 @@ function drawGiants(sc, ctx) {
       // 웜 텁: 나무 통과 쇠테(라인 암이 왼쪽 벽으로 든다)
       const { x0, x1, y0 } = TUB, y1 = BY + 0.066;
       if (inView(g, x0 - 0.01, y0 - 0.02, x1 + 0.01, y1)) {
-        const gr = c.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, mix('amber', 'soot', 0.8)); gr.addColorStop(0.35, mix('amber', 'soot', 0.62)); gr.addColorStop(1, mix('amber', 'soot', 0.86));
+        const gr = c.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, mix('brass', 'soot', 0.8)); gr.addColorStop(0.35, mix('brass', 'soot', 0.62)); gr.addColorStop(1, mix('brass', 'soot', 0.86));
         c.fillStyle = gr; c.fillRect(x0, y0, x1 - x0, y1 - y0);
         c.strokeStyle = rgba('soot', 0.5); lw(g, 1); c.beginPath(); for (let x = x0 + 0.012; x < x1; x += 0.012) { c.moveTo(x, y0); c.lineTo(x, y1); } c.stroke();
         for (const hy of [y0 + 0.03, y0 + 0.17, y0 + 0.31, y1 - 0.045]) rect(g, x0 - 0.003, hy, x1 - x0 + 0.006, 0.012, mix('ink', 'soot', 0.35));
-        rect(g, x0 - 0.005, y0 - 0.01, x1 - x0 + 0.01, 0.012, mix('amber', 'soot', 0.7));
+        rect(g, x0 - 0.005, y0 - 0.01, x1 - x0 + 0.01, 0.012, mix('brass', 'soot', 0.7));
       }
     },
     mid(g, p, sc) {
@@ -2513,7 +2516,7 @@ function drawGiants(sc, ctx) {
       // 벽돌 화덕과 불 문(직화 워시 스틸)
       rect(g, -0.21, BY - 0.012, 0.42, 0.078, mix('cu', 'soot', 0.74));
       c.strokeStyle = rgba('soot', 0.55); lw(g, 1); c.beginPath(); for (let yy = BY; yy < BY + 0.066; yy += 0.016) { c.moveTo(-0.21, yy); c.lineTo(0.21, yy); } c.stroke();
-      { const fx = -0.05, fy = BY + 0.016, gr = c.createRadialGradient(0, fy + 0.02, 0.002, 0, fy + 0.02, 0.07); gr.addColorStop(0, mix('amber', 'paper', 0.2, 0.75 * boil)); gr.addColorStop(1, rgba('amber', 0)); rect(g, fx, fy, 0.1, 0.04, mix('ink', 'soot', 0.3)); c.fillStyle = gr; c.fillRect(fx - 0.03, fy - 0.02, 0.16, 0.08); }
+      { const fx = -0.05, fy = BY + 0.016, gr = c.createRadialGradient(0, fy + 0.02, 0.002, 0, fy + 0.02, 0.07); gr.addColorStop(0, mix('brass', 'paper', 0.2, 0.75 * boil)); gr.addColorStop(1, rgba('brass', 0)); rect(g, fx, fy, 0.1, 0.04, mix('ink', 'soot', 0.3)); c.fillStyle = gr; c.fillRect(fx - 0.03, fy - 0.02, 0.16, 0.08); }
       // 몸통과 목(구리), 선도
       still(g, 0, BY, BW, { neck: NECKH, dark: 0.05 });
       diagram(g, p, wf);
@@ -2521,7 +2524,7 @@ function drawGiants(sc, ctx) {
       c.save(); c.beginPath(); c.rect(-1, -1, 1, 2); c.clip();
       c.beginPath(); inner(c); neckIn(c); c.fillStyle = mix('cu', 'soot', 0.86); c.fill();
       c.save(); c.beginPath(); inner(c); c.clip();
-      { const gr = c.createLinearGradient(0, BIN, 0, BIN - 0.3); gr.addColorStop(0, mix('amber', 'cu', 0.5, 0.16 * boil)); gr.addColorStop(1, rgba('amber', 0)); c.fillStyle = gr; c.fillRect(-0.4, BIN - 0.3, 0.4, 0.3); }
+      { const gr = c.createLinearGradient(0, BIN, 0, BIN - 0.3); gr.addColorStop(0, mix('brass', 'cu', 0.5, 0.16 * boil)); gr.addColorStop(1, rgba('brass', 0)); c.fillStyle = gr; c.fillRect(-0.4, BIN - 0.3, 0.4, 0.3); }
       c.fillStyle = liqCol(wf); c.fillRect(-0.4, yL, 0.4, BY + 0.05 - yL);
       line(g, -0.4, yL, 0, yL, rgba('paper', 0.5), 1.4);
       // 액 속의 실: 가닥이 솥에 남긴 몫(굵기). 남기 쉬운 가닥일수록 바닥 쪽
@@ -2563,7 +2566,7 @@ function drawGiants(sc, ctx) {
       // 접사(0.42-0.56): 기포 하나가 터지며 물기둥이 솟고, 튄 방울에 '되풀이된 말' 가닥이 묻어 떠난다
       if (p < 0.39 || p > 0.6 || g.s < 8) return;
       const c = g.c, yL = levelAt(p), X = MX, s0 = ST[0];
-      const lq = (a) => mix('amber', 'paper', 0.18, a);
+      const lq = (a) => mix('brass', 'paper', 0.18, a);
       // 액 속, 초점 밖의 기포
       const R = rng(7);
       for (let i = 0; i < 8; i++) { const bx = X + (R() - 0.5) * 0.05, by = yL + 0.004 + R() * 0.02, br = 0.002 + R() * 0.004; const gr = c.createRadialGradient(bx, by, 0, bx, by, br); gr.addColorStop(0, rgba('paper', 0)); gr.addColorStop(0.82, rgba('paper', 0.08)); gr.addColorStop(1, rgba('paper', 0)); c.fillStyle = gr; c.beginPath(); c.arc(bx, by, br, 0, TAU); c.fill(); }
@@ -2581,7 +2584,7 @@ function drawGiants(sc, ctx) {
           const as = Math.asin(v), a0 = Math.PI - as, a1 = TAU + as, top = Math.PI * 1.5, gap = burst * (top - a0);
           if (burst <= 0) {
             c.fillStyle = rgba('paper', 0.05 + 0.05 * thin); c.beginPath(); c.arc(X, cy, RB, a0, a1); c.closePath(); c.fill();
-            for (let k = 1; k <= 3; k++) scirc(g, X, cy, RB * (1 - 0.07 * k), k % 2 ? rgba('amber', 0.32 * thin) : rgba('cu', 0.28 * thin), 2.4, a0 + 0.12 * k, a1 - 0.12 * k);
+            for (let k = 1; k <= 3; k++) scirc(g, X, cy, RB * (1 - 0.07 * k), k % 2 ? rgba('brass', 0.32 * thin) : rgba('cu', 0.28 * thin), 2.4, a0 + 0.12 * k, a1 - 0.12 * k);
           }
           c.lineCap = 'round';
           scirc(g, X, cy, RB, rgba('paper', 0.82), 2.2, a0, top - gap); scirc(g, X, cy, RB, rgba('paper', 0.82), 2.2, top + gap, a1);
@@ -2615,7 +2618,7 @@ function drawGiants(sc, ctx) {
       if (!att) {
         const fly = smr(0.49, 0.6, p), yD = yL - HJ + RD * 0.95 - 0.0002 - 0.006 * fly, xD = X + 0.0012 * fly;
         const wob = 0.08 * Math.sin((p - 0.49) * 260) * Math.exp(-(p - 0.49) * 45);
-        if (H > 0.0004 && fly < 0.5) { c.strokeStyle = rgba('amber', 0.8 * (1 - fly * 2)); lw(g, 1.4); c.beginPath(); c.moveTo(xD, yD + RD * 0.98); c.lineTo(X, ytop); c.stroke(); }
+        if (H > 0.0004 && fly < 0.5) { c.strokeStyle = rgba('brass', 0.8 * (1 - fly * 2)); lw(g, 1.4); c.beginPath(); c.moveTo(xD, yD + RD * 0.98); c.lineTo(X, ytop); c.stroke(); }
         blob(g, xD, yD, RD, p, wob);
         nx = xD; ny = yD; nOn = 1 - smr(0.57, 0.6, p);
       } else if (p > 0.47) { nx = X; ny = ytop - rt * 0.95; nOn = smr(0.47, 0.48, p); }
@@ -2624,8 +2627,8 @@ function drawGiants(sc, ctx) {
         const tw = hw * 0.98 * Array.from(s0.nm).length, rgt = nx + rr * 1.25 + 8 * g.px + tw < g.x1 - 6 * g.px, sd = rgt ? 1 : -1;
         const lx = nx + sd * (rr * 1.25 + 8 * g.px), ly = ny + rr * 0.62;
         c.save(); c.globalAlpha = nOn;
-        line(g, nx + sd * rr * 0.8, ny + rr * 0.55, lx - sd * 4 * g.px, ly, rgba('amber', 0.85), 1.2);
-        wtext(g, s0.nm, lx, ly, hw, F.serif, PAL.amber, rgt ? 'left' : 'right', 'middle', '700');
+        line(g, nx + sd * rr * 0.8, ny + rr * 0.55, lx - sd * 4 * g.px, ly, rgba('brass', 0.85), 1.2);
+        wtext(g, s0.nm, lx, ly, hw, F.serif, BRASS, rgt ? 'left' : 'right', 'middle', '700');
         c.restore();
       }
     },
@@ -2645,7 +2648,7 @@ function drawGiants(sc, ctx) {
   const M = { x: 0.13, y: -0.25, w: 0.0095 };                         // 접사 자리(256×256 구리 결 격자)
   const v8 = isFilled(8) ? CELL(8).v.usd : null, c10 = isFilled(10) ? CELL(10).v : null, c26 = isFilled(26) ? CELL(26).v : null;
   const SN = ['되풀이된 말', '첫 문단의 주장', '고유 명사와 숫자', '단서와 예외', '글쓴이의 어조'];
-  const SCOL = [() => PAL.amber, () => PAL.paper, () => mix('cu', 'paper', 0.45), () => mix('paper', 'cu', 0.35), () => mix('cu', 'amber', 0.35)];
+  const SCOL = [() => BRASS, () => PAL.paper, () => mix('cu', 'paper', 0.5), () => mix('paper', 'cu', 0.2), () => PAL.cu];
   const pick = () => E.share.strand >= 0 ? E.share.strand : 4;
   // 관의 모양: 반지름 R(s), 원근 z(s), 굽음
   const Rr = (s) => 1 - 0.1 * s, zz = (s) => 1 + s, bend = (s) => Math.max(0, s - 1.8) ** 2;
@@ -2657,7 +2660,7 @@ function drawGiants(sc, ctx) {
   // 먹빛 실(황) 다섯: 나선으로 목을 오른다. 실이 지나는 줄이 얼룩의 씨앗
   const TH = [0, 1.3, 2.5, 3.8, 5.0];
   const angD = (a, b) => { const d = Math.abs(((a - b) % TAU + TAU) % TAU); return Math.min(d, TAU - d); };
-  const CU = RGB.cu, STL = [152, 150, 144], SUL = [24, 22, 32];
+  const CU = RGB.cu, STL = RGB.soot.map((v, i) => Math.round(v + (RGB.paper[i] - v) * 0.62)), SUL = RGB.ink.map((v, i) => Math.round(v + (RGB.soot[i] - v) * 0.5));
 
   // 빛: 원뿔 그라데이션 48칸(위 왼쪽 큰 반사, 오른쪽 아래 둘째 반사, 반대편 그늘)
   const NL = 48, LIGHT = [];
@@ -2665,7 +2668,7 @@ function drawGiants(sc, ctx) {
   function lightFill(c, cx, cy, aH, aS, warm) {
     if (!c.createConicGradient) return null;
     const cg = c.createConicGradient(0, cx, cy);
-    for (let k = 0; k <= NL; k++) { const v = LIGHT[k]; cg.addColorStop(k / NL, v >= 0 ? (warm ? `rgba(255,226,190,${(v * aH).toFixed(3)})` : `rgba(238,240,238,${(v * aH).toFixed(3)})`) : `rgba(16,11,8,${(-v * aS).toFixed(3)})`); }
+    for (let k = 0; k <= NL; k++) { const v = LIGHT[k]; cg.addColorStop(k / NL, v >= 0 ? rgba('paper', +(v * aH * (warm ? 1 : 0.85)).toFixed(3)) : rgba('soot', +(-v * aS).toFixed(3))); }
     return cg;
   }
 
@@ -2711,12 +2714,12 @@ function drawGiants(sc, ctx) {
       }
       c.fillStyle = col; c.fill();
     };
-    pass(1.45, 'rgba(112,56,72,0.22)'); pass(1, `rgb(${SUL})`); pass(0.55, 'rgba(52,62,104,0.55)', true);
+    pass(1.45, mix('cu', 'ink', 0.6, 0.22)); pass(1, `rgb(${SUL})`); pass(0.55, rgba('paper', 0.16), true);
   }
   // 관 안쪽 벽: 먼 띠부터. 얼룩은 세 띠 늦게 얹어 가까운 벽이 덮되 띠 경계에서 잘리지 않게 한다
   function tunnel(g, p, steel) {
     const c = g.c, G = grid(), { NI, s } = G, base = steel ? STL : CU;
-    const qe = ring(S1); circ(g, qe.x, qe.y, qe.r * 1.05, 'rgb(14,10,8)');
+    const qe = ring(S1); circ(g, qe.x, qe.y, qe.r * 1.05, PAL.soot);
     const col = [], dkA = [];
     for (let i = 0; i <= NI; i++) {
       const L = 0.26 + 0.74 * Math.exp(-s[i] / 2.2), dk = steel ? 0 : 0.78 * Math.pow(theta(s[i], p), 1.4);
@@ -2743,13 +2746,13 @@ function drawGiants(sc, ctx) {
       const a = steel ? 0.7 : clamp(1 - 1.7 * theta(o.s, p)); if (a <= 0.02) continue;
       const [x, y] = at(o.s, o.ph, 0.99), r = RT / zz(o.s) * 0.022 * o.z;
       if (x + r < g.x0 || x - r > g.x1 || y + r < g.y0 || y - r > g.y1) continue;
-      c.globalAlpha = a * 0.8; c.strokeStyle = 'rgba(255,244,222,0.85)'; c.lineWidth = r * 0.1;
+      c.globalAlpha = a * 0.8; c.strokeStyle = rgba('paper', 0.85); c.lineWidth = r * 0.1;
       c.beginPath(); c.moveTo(x - r, y); c.lineTo(x + r, y); c.moveTo(x, y - r * 0.7); c.lineTo(x, y + r * 0.7); c.stroke();
-      circ(g, x, y, r * 0.12, 'rgba(255,250,236,0.9)');
+      circ(g, x, y, r * 0.12, rgba('paper', 0.9));
     }
     c.restore();
     // 구리 두께 눈금(벽 한쪽의 놋쇠 띠)
-    c.fillStyle = mix('amber', 'soot', 0.25);
+    c.fillStyle = mix('brass', 'soot', 0.25);
     c.beginPath(); for (let k = 0; k <= 24; k++) { const [x, y] = at(0.04 + 2.1 * k / 24, 0.3); k ? c.lineTo(x, y) : c.moveTo(x, y); } for (let k = 24; k >= 0; k--) { const [x, y] = at(0.04 + 2.1 * k / 24, 0.42); c.lineTo(x, y); } c.closePath(); c.fill();
     c.strokeStyle = PAL.ink; c.lineWidth = g.px * 1.2; c.beginPath(); for (let k = 0; k <= 21; k++) { const ss = 0.04 + 0.1 * k, [xa, ya] = at(ss, 0.3), [xb, yb] = at(ss, k % 5 ? 0.34 : 0.4); c.moveTo(xa, ya); c.lineTo(xb, yb); } c.stroke();
   }
@@ -2772,7 +2775,7 @@ function drawGiants(sc, ctx) {
       for (let j = 1; j <= 90; j++) { const s = 0.05 + (S1 - 0.35) * j / 90, q = at(s, ph0 + 1.4 * s + 0.7 * p, 0.84); c.lineWidth = RT / zz(s) * 0.0035; c.beginPath(); c.moveTo(prev[0], prev[1]); c.lineTo(q[0], q[1]); c.stroke(); prev = q; }
       c.globalAlpha = 1;
       const sp = smr(0.15, 0.6, p);
-      if (sp > 0) for (let j = 2; j < 40; j += 3) { const s = 0.05 + 2.6 * j / 40, [x, y] = at(s, ph0 + 1.4 * s + 0.2, 0.995); circ(g, x, y, RT / zz(s) * 0.012 * sp, mix(i === 0 ? 'amber' : 'cu', 'paper', 0.25, 0.5)); }
+      if (sp > 0) for (let j = 2; j < 40; j += 3) { const s = 0.05 + 2.6 * j / 40, [x, y] = at(s, ph0 + 1.4 * s + 0.2, 0.995); circ(g, x, y, RT / zz(s) * 0.012 * sp, mix(i === 0 ? 'brass' : 'cu', 'paper', 0.25, 0.5)); }
     }
     c.restore();
   }
@@ -2817,9 +2820,9 @@ function drawGiants(sc, ctx) {
         const t = X.T[i];
         if (!steel && t <= T) {
           const age = T - t, band = 0.5 + 0.5 * Math.cos(t * 150), e = X.EM[i] - 0.5;
-          if (age < 0.008) { r = 196; gg = 112; b = 70; }
-          else { r = SUL[0] + 6 + 44 * e + 7 * band; gg = SUL[1] + 6 + 48 * e + 7 * band; b = SUL[2] + 10 + 76 * e + 14 * band; if (e > 0.22) { r += 16; gg += 20; b += 38; } }
-        } else if (!steel && t <= T + 0.03) { const k = (t - T) / 0.03; r = r * (0.55 + 0.45 * k) + 50 * (1 - k); gg *= 0.5 + 0.5 * k; b = b * (0.6 + 0.4 * k) + 40 * (1 - k); }   // 결정 둘레의 보랏빛 변색
+          if (age < 0.008) { r = RGB.brass[0]; gg = RGB.brass[1]; b = RGB.brass[2]; }
+          else { const q = 6 + 46 * e + 8 * band + (e > 0.22 ? 18 : 0); r = SUL[0] + q; gg = SUL[1] + q * 0.96; b = SUL[2] + q * 0.88; }
+        } else if (!steel && t <= T + 0.03) { const m = 0.5 * (1 - (t - T) / 0.03); r += (RGB.ink[0] - r) * m; gg += (RGB.ink[1] - gg) * m; b += (RGB.ink[2] - b) * m; }   // 결정 둘레의 먹빛 변색
         const e4 = Math.min(x, y, N - 1 - x, N - 1 - y) / 26, k4 = i * 4;
         d[k4] = r; d[k4 + 1] = gg; d[k4 + 2] = b; d[k4 + 3] = 255 * Math.min(1, e4);
       }
@@ -2855,7 +2858,7 @@ function drawGiants(sc, ctx) {
     const on = smr(0.78, 0.86, p); if (on <= 0) return;
     const c = g.c, L = lay(), U = L.U, x0 = L.x0, x1 = x0 + 10 * U, y0 = L.y0, y1 = y0 + SH, fs = Math.max(0.014, 11 * g.px);
     c.save(); c.globalAlpha = on;
-    if (E.share.steel) { const sg = c.createLinearGradient(x0, 0, x1, 0); sg.addColorStop(0, '#6f6d68'); sg.addColorStop(0.45, '#bab8b2'); sg.addColorStop(1, '#5b5955'); c.fillStyle = sg; } else c.fillStyle = cuGrad(g, x0, x1, 0.1);
+    if (E.share.steel) { const sg = c.createLinearGradient(x0, 0, x1, 0); sg.addColorStop(0, mix('soot', 'paper', 0.42)); sg.addColorStop(0.45, mix('soot', 'paper', 0.78)); sg.addColorStop(1, mix('soot', 'paper', 0.34)); c.fillStyle = sg; } else c.fillStyle = cuGrad(g, x0, x1, 0.1);
     c.fillRect(x0, y0, x1 - x0, y1 - y0);
     c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip(); c.strokeStyle = rgba('soot', 0.25); lw(g, 1); c.beginPath(); for (let k = -10; k < 70; k++) { c.moveTo(x0 + k * 0.012, y0); c.lineTo(x0 + k * 0.012 - (y1 - y0), y1); } c.stroke(); c.restore();
     rect(g, x0, y0, 0.007, y1 - y0, mix('ink', 'soot', 0.4));                        // 안쪽 면(증기가 닿는 쪽)에 앉은 얼룩
@@ -2881,7 +2884,7 @@ function drawGiants(sc, ctx) {
     if (c26 && pb > 0) {
       for (const b of PB) {
         const len = c26[b.n] * U * pb, n = c26[b.m], y = y0 + b.d;
-        rect(g, x0, y - b.h / 2, len, b.h, mix('amber', 'paper', b.n === 'w5' ? 0.1 : 0.4, 0.94));
+        rect(g, x0, y - b.h / 2, len, b.h, mix('brass', 'paper', b.n === 'w5' ? 0.1 : 0.4, 0.94));
         c.strokeStyle = PAL.ink; lw(g, 0.8); c.beginPath(); for (let k = 1; k <= n; k++) { const x = x0 + c26[b.n] * U * k / n; if (x > x0 + len) break; c.moveTo(x, y - b.h / 2); c.lineTo(x, y + (k % 5 ? 0 : b.h / 2)); } c.stroke();
       }
       if (pb > 0.95) tag('26번', x0 + c26.w60 * U + 0.008, y0 + (PB[0].d + PB[1].d) / 2);
@@ -3050,8 +3053,8 @@ function drawGiants(sc, ctx) {
     srect(g, TUB.x0, TUB.y0, TUB.x1 - TUB.x0, TUB.y1 - TUB.y0, mix('cu', 'soot', 0.3), 1.2);
     // 끓음: 솥 어깨의 들여다보는 창
     const wx = STL.cx, wy = STL.by - STL.w * 0.42, wr = STL.w * 0.09;
-    circ(g, wx, wy, wr * 1.2, mix('amber', 'cu', 0.6));
-    circ(g, wx, wy, wr, mix('soot', 'amber', 0.25));
+    circ(g, wx, wy, wr * 1.2, mix('brass', 'cu', 0.6));
+    circ(g, wx, wy, wr, mix('soot', 'brass', 0.25));
     c.save(); c.beginPath(); c.arc(wx, wy, wr, 0, TAU); c.clip();
     for (let k = 0; k < 9; k++) { const ph = (p * 30 + k * 0.37) % 1, bx = wx + (((k * 0.61) % 1) - 0.5) * wr * 1.5, by = wy + wr - ph * wr * 2; scirc(g, bx, by, wr * (0.08 + 0.06 * ((k * 0.3) % 1)), rgba('paper', 0.55), 1); }
     c.restore();
@@ -3084,16 +3087,16 @@ function drawGiants(sc, ctx) {
     const c = g.c, { x0, x1, y0, y1 } = SF;
     // 뒷판과 안쪽
     c.fillStyle = mix('soot', 'ink', 0.4); c.fillRect(x0, y0, x1 - x0, y1 - y0);
-    const gl = c.createLinearGradient(x0, y0, x1, y1); gl.addColorStop(0, rgba('paper', 0.06)); gl.addColorStop(0.5, rgba('amber', 0.04)); gl.addColorStop(1, rgba('paper', 0.02)); c.fillStyle = gl; c.fillRect(x0, y0, x1 - x0, y1 - y0);
+    const gl = c.createLinearGradient(x0, y0, x1, y1); gl.addColorStop(0, rgba('paper', 0.06)); gl.addColorStop(0.5, rgba('brass', 0.04)); gl.addColorStop(1, rgba('paper', 0.02)); c.fillStyle = gl; c.fillRect(x0, y0, x1 - x0, y1 - y0);
     // 그릇 셋과 새김 이름
     for (let i = 0; i < 3; i++) {
       const x = BX[i], w = 0.0105, bowl = () => { c.beginPath(); c.moveTo(x - w, BY); c.bezierCurveTo(x - w, BY + 0.011, x - 0.003, BY + 0.0145, x - 0.0022, BY + 0.016); c.lineTo(x + 0.0022, BY + 0.016); c.bezierCurveTo(x + 0.003, BY + 0.0145, x + w, BY + 0.011, x + w, BY); c.closePath(); };
       c.fillStyle = mix('cu', 'soot', 0.3); c.fillRect(x - 0.0022, BY + 0.016, 0.0044, y1 - BY - 0.016);
       bowl(); c.fillStyle = rgba('paper', 0.08); c.fill();
-      c.save(); bowl(); c.clip(); c.fillStyle = i === 2 ? rgba('cu', 0.4) : rgba('amber', 0.38); c.fillRect(x - w, BY + 0.0085, 2 * w, 0.01); c.restore();
+      c.save(); bowl(); c.clip(); c.fillStyle = i === 2 ? rgba('cu', 0.4) : rgba('paper', 0.24); c.fillRect(x - w, BY + 0.0085, 2 * w, 0.01); c.restore();
       bowl(); c.strokeStyle = rgba('paper', 0.6); lw(g, 1.2); c.stroke();
       line(g, x - w * 0.62, BY + 0.003, x - w * 0.7, BY + 0.009, rgba('paper', 0.5), 2);
-      rect(g, x - w - 0.001, BY - 0.0012, 2 * w + 0.002, 0.0024, mix('amber', 'cu', 0.3));
+      rect(g, x - w - 0.001, BY - 0.0012, 2 * w + 0.002, 0.0024, mix('brass', 'cu', 0.3));
       if (i === 1) { line(g, x + 0.002, BY - 0.012, x + 0.002, BY + 0.006, rgba('paper', 0.75), 1.2); c.fillStyle = rgba('paper', 0.35); c.beginPath(); c.ellipse(x + 0.002, BY + 0.0085, 0.0018, 0.0034, 0, 0, TAU); c.fill(); }   // 도수계
       wtext(g, NM[i], x, -0.0085, 0.0034, F.mono, PAL.paper, 'center');
     }
@@ -3103,7 +3106,7 @@ function drawGiants(sc, ctx) {
     if (flow && g.s < 30) {
       line(g, 0, y0, 0, PIV.y, rgba('paper', 0.5), 2.2);
       const sw = 0.0026;
-      const gs = c.createLinearGradient(tp.x - sw, 0, tp.x + sw, 0); gs.addColorStop(0, rgba('paper', 0.25)); gs.addColorStop(0.35, rgba('paper', 0.75)); gs.addColorStop(1, rgba('amber', 0.3));
+      const gs = c.createLinearGradient(tp.x - sw, 0, tp.x + sw, 0); gs.addColorStop(0, rgba('paper', 0.25)); gs.addColorStop(0.35, rgba('paper', 0.75)); gs.addColorStop(1, rgba('paper', 0.3));
       c.fillStyle = gs; c.fillRect(tp.x - sw / 2, tp.y, sw, BY - tp.y + 0.002);
       if (oily) { c.fillStyle = rgba('ink', 0.65); for (let k = 0; k < 6; k++) { const yy = tp.y + ((k / 6 + p * 9) % 1) * (BY - tp.y); c.fillRect(tp.x - sw / 2, yy, sw, 0.0016); } }
       // 줄기에 실린 글자(아래로 흘러내린다)
@@ -3114,27 +3117,27 @@ function drawGiants(sc, ctx) {
     }
     // 회전 주둥이
     c.save(); c.translate(PIV.x, PIV.y); c.rotate(a);
-    const sg = c.createLinearGradient(-0.004, 0, 0.004, 0); sg.addColorStop(0, mix('cu', 'soot', 0.35)); sg.addColorStop(0.45, mix('amber', 'paper', 0.35)); sg.addColorStop(1, mix('cu', 'soot', 0.4));
-    c.fillStyle = sg; c.fillRect(-0.0032, 0, 0.0064, LS); c.fillStyle = mix('amber', 'paper', 0.2); c.fillRect(-0.0036, LS - 0.0012, 0.0072, 0.0012);
+    const sg = c.createLinearGradient(-0.004, 0, 0.004, 0); sg.addColorStop(0, mix('cu', 'soot', 0.35)); sg.addColorStop(0.45, mix('brass', 'paper', 0.35)); sg.addColorStop(1, mix('cu', 'soot', 0.4));
+    c.fillStyle = sg; c.fillRect(-0.0032, 0, 0.0064, LS); c.fillStyle = mix('brass', 'paper', 0.2); c.fillRect(-0.0036, LS - 0.0012, 0.0072, 0.0012);
     c.restore();
-    circ(g, PIV.x, PIV.y, 0.0058, mix('amber', 'cu', 0.4)); circ(g, PIV.x, PIV.y, 0.0028, mix('amber', 'paper', 0.3));
+    circ(g, PIV.x, PIV.y, 0.0058, mix('brass', 'cu', 0.4)); circ(g, PIV.x, PIV.y, 0.0028, mix('brass', 'paper', 0.3));
     // 유리 반사와 놋쇠 테
     c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip();
     c.fillStyle = rgba('paper', 0.07); for (const [a0, w] of [[-0.05, 0.012], [-0.02, 0.005], [0.03, 0.02]]) { c.beginPath(); c.moveTo(a0, y0); c.lineTo(a0 + w, y0); c.lineTo(a0 + w - 0.05, y1); c.lineTo(a0 - 0.05, y1); c.fill(); }
     c.restore();
-    c.strokeStyle = mix('amber', 'cu', 0.35); c.lineWidth = 0.004; c.strokeRect(x0, y0, x1 - x0, y1 - y0);
-    c.strokeStyle = mix('amber', 'paper', 0.3); lw(g, 1); c.strokeRect(x0 + 0.002, y0 + 0.002, x1 - x0 - 0.004, y1 - y0 - 0.004);
-    for (const [bx, by] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1], [0, y0], [0, y1]]) circ(g, bx, by, 0.0016, mix('amber', 'soot', 0.3));
+    c.strokeStyle = mix('brass', 'cu', 0.35); c.lineWidth = 0.004; c.strokeRect(x0, y0, x1 - x0, y1 - y0);
+    c.strokeStyle = mix('brass', 'paper', 0.3); lw(g, 1); c.strokeRect(x0 + 0.002, y0 + 0.002, x1 - x0 - 0.004, y1 - y0 - 0.004);
+    for (const [bx, by] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1], [0, y0], [0, y1]]) circ(g, bx, by, 0.0016, mix('brass', 'soot', 0.3));
     // 검정관의 자물쇠(잠김)
     const lx = x1 - 0.012, ly = y1 + 0.001;
-    c.strokeStyle = mix('amber', 'soot', 0.2); c.lineWidth = 0.0012; c.beginPath(); c.arc(lx, ly, 0.0028, Math.PI, 0); c.stroke();
-    c.fillStyle = mix('amber', 'cu', 0.3); c.fillRect(lx - 0.0036, ly, 0.0072, 0.006);
+    c.strokeStyle = mix('brass', 'soot', 0.2); c.lineWidth = 0.0012; c.beginPath(); c.arc(lx, ly, 0.0028, Math.PI, 0); c.stroke();
+    c.fillStyle = mix('brass', 'cu', 0.3); c.fillRect(lx - 0.0036, ly, 0.0072, 0.006);
     return { a, tp, it, dst };
   }
   // 유출 곡선판: 판 텍스처 세 장(초류·본류·후류 쪽)이 transform만으로 갈라진다
   function plateFace(g, p, st, v) {
     const c = g.c, { x0, x1, y0, y1 } = CP, W = x1 - x0, H = y1 - y0, px = (vv) => x0 + 0.008 + (W - 0.016) * vv, py = (yy) => y1 - 0.008 - (H - 0.02) * yy;
-    c.fillStyle = mix('paper', 'amber', 0.12); c.fillRect(x0, y0, W, H);
+    c.fillStyle = mix('paper', 'brass', 0.12); c.fillRect(x0, y0, W, H);
     c.strokeStyle = rgba('ink', 0.14); lw(g, 1); c.beginPath(); for (let k = 0; k <= 10; k++) { c.moveTo(px(k / 10), py(0)); c.lineTo(px(k / 10), py(1)); c.moveTo(px(0), py(k / 10)); c.lineTo(px(1), py(k / 10)); } c.stroke();
     line(g, px(0), py(0), px(1), py(0), PAL.ink, 1.4); line(g, px(0), py(0), px(0), py(1), PAL.ink, 1.4);
     wtext(g, '0', px(0) - 0.0016, py(0) + 0.0034, 0.0028, F.mono, PAL.ink, 'right');
@@ -3161,7 +3164,7 @@ function drawGiants(sc, ctx) {
     for (const [a, b, dx] of pieces) {
       if (b <= a) continue;
       c.save(); c.translate(dx, 0); c.beginPath(); c.rect(a, y0 - 0.02, b - a, H + 0.04); c.clip();
-      c.fillStyle = mix('amber', 'cu', 0.35); c.fillRect(x0 - 0.004, y0 - 0.004, W + 0.008, H + 0.008);
+      c.fillStyle = mix('brass', 'cu', 0.35); c.fillRect(x0 - 0.004, y0 - 0.004, W + 0.008, H + 0.008);
       geo = plateFace(g, p, st, v);
       c.restore();
       if (dx) { c.save(); c.translate(dx, 0); line(g, dx < 0 ? b : a, y0 - 0.004, dx < 0 ? b : a, y1 + 0.004, mix('cu', 'ink', 0.3), 2); c.restore(); }
@@ -3170,11 +3173,11 @@ function drawGiants(sc, ctx) {
     for (const [x, k] of st.noCuts ? [] : [[cx1, 1], [cx2, 2]]) {
       const hl = st.drag === k ? 1 : 0;
       c.fillStyle = cuGrad(g, x - 0.0014, x + 0.0014, 0); c.fillRect(x - 0.0012, y0 - 0.006, 0.0024, H + 0.012);
-      line(g, x, y0 - 0.006, x, y1 + 0.006, mix('amber', 'paper', 0.4 + 0.4 * hl), 1);
+      line(g, x, y0 - 0.006, x, y1 + 0.006, mix('brass', 'paper', 0.4 + 0.4 * hl), 1);
     }
     // 펜
     const pxv = fx(v), pyv = y1 - 0.008 - (H - 0.02) * yOfV(v);
-    line(g, pxv, y0 - 0.012, pxv, pyv - 0.003, mix('amber', 'soot', 0.2), 1.6);
+    line(g, pxv, y0 - 0.012, pxv, pyv - 0.003, mix('brass', 'soot', 0.2), 1.6);
     c.fillStyle = PAL.ink; c.beginPath(); c.moveTo(pxv, pyv); c.lineTo(pxv - 0.0016, pyv - 0.004); c.lineTo(pxv + 0.0016, pyv - 0.004); c.fill();
     return geo;
   }
@@ -3185,8 +3188,8 @@ function drawGiants(sc, ctx) {
       const xc = RX[i], x0 = xc - RW / 2, ch = sunk(st, i, p), ly = lvl(st, ch);
       // 액
       if (ch > 0) {
-        const lg = c.createLinearGradient(x0, 0, x0 + RW, 0); const base = i === 2 ? 'cu' : 'amber';
-        lg.addColorStop(0, mix(base, 'soot', i === 1 ? 0.25 : 0.4, 0.75)); lg.addColorStop(0.5, mix(base, 'paper', 0.2, 0.7)); lg.addColorStop(1, mix(base, 'soot', 0.45, 0.75));
+        const lg = c.createLinearGradient(x0, 0, x0 + RW, 0); const base = i === 2 ? 'cu' : 'paper', al = i === 2 ? 1 : 0.42;
+        lg.addColorStop(0, mix(base, 'soot', i === 1 ? 0.25 : 0.4, 0.75 * al)); lg.addColorStop(0.5, mix(base, 'paper', 0.2, 0.7 * al)); lg.addColorStop(1, mix(base, 'soot', 0.45, 0.75 * al));
         c.fillStyle = lg; c.fillRect(x0 + 0.002, ly, RW - 0.004, RY1 - ly - 0.002);
         line(g, x0 + 0.002, ly, x0 + RW - 0.002, ly, rgba('paper', 0.7), 1.2);
         if (i === 2) { c.fillStyle = rgba('ink', 0.35); for (let k = 0; k < 4; k++) c.fillRect(x0 + 0.002, ly + 0.003 + k * 0.006, RW - 0.004, 0.0012); }
@@ -3198,19 +3201,19 @@ function drawGiants(sc, ctx) {
       // 유리 원통과 놋쇠 띠
       c.strokeStyle = rgba('paper', 0.55); lw(g, 1.3); c.beginPath(); c.moveTo(x0, RY0); c.lineTo(x0, RY1); c.lineTo(x0 + RW, RY1); c.lineTo(x0 + RW, RY0); c.stroke();
       line(g, x0 + RW * 0.16, RY0 + 0.006, x0 + RW * 0.16, RY1 - 0.006, rgba('paper', 0.18), 3);
-      rect(g, x0 - 0.002, RY0 - 0.006, RW + 0.004, 0.006, mix('amber', 'cu', 0.4));
-      rect(g, x0 - 0.002, RY1, RW + 0.004, 0.006, mix('amber', 'cu', 0.4));
+      rect(g, x0 - 0.002, RY0 - 0.006, RW + 0.004, 0.006, mix('brass', 'cu', 0.4));
+      rect(g, x0 - 0.002, RY1, RW + 0.004, 0.006, mix('brass', 'cu', 0.4));
       wtext(g, NM[i], xc, RY1 + 0.016, 0.006, F.mono, PAL.paper, 'center');
     }
     // 본류 곁 '남은 수치' 놋쇠 띠: 수치 라벨이 가라앉은 높이에 못이 박힌다
     const nx = RX[1] + 0.012;
-    rect(g, nx - 0.0012, RY0 + 0.008, 0.0024, RY1 - RY0 - 0.012, mix('amber', 'cu', 0.45));
+    rect(g, nx - 0.0012, RY0 + 0.008, 0.0024, RY1 - RY0 - 0.012, mix('brass', 'cu', 0.45));
     let acc = 0;
     for (const q of st.plan.filter((q2) => q2.dst === 1).sort((a, b) => a.ps - b.ps)) {
       acc += st.len[q.o];
       if (IT[q.o].k !== 'n' || p < q.ps) continue;
       const y = lvl(st, acc) + 0.0015, k = smr(q.ps, q.ps + 0.015, p), x = nx + 0.006 * (1 - k);
-      circ(g, x, y, 0.0019, mix('amber', 'paper', 0.3)); circ(g, x - 0.0005, y - 0.0005, 0.0007, rgba('paper', 0.8)); scirc(g, x, y, 0.0019, mix('amber', 'soot', 0.45), 1);
+      circ(g, x, y, 0.0019, mix('brass', 'paper', 0.3)); circ(g, x - 0.0005, y - 0.0005, 0.0007, rgba('paper', 0.8)); scirc(g, x, y, 0.0019, mix('brass', 'soot', 0.45), 1);
     }
   }
 
@@ -3226,9 +3229,9 @@ function drawGiants(sc, ctx) {
     c.restore();
     // 입술 끝면: 둥글게 돌린 연마 자국
     c.save(); c.translate(tp.x, tp.y); c.rotate(Math.atan2(ny, nx));
-    c.fillStyle = mix('amber', 'paper', 0.35); c.beginPath(); c.ellipse(0, 0, ro, 0.0009, 0, 0, TAU); c.fill();
+    c.fillStyle = mix('brass', 'paper', 0.35); c.beginPath(); c.ellipse(0, 0, ro, 0.0009, 0, 0, TAU); c.fill();
     c.strokeStyle = rgba('soot', 0.25); lw(g, 0.8); for (let k = 1; k < 7; k++) { c.beginPath(); c.ellipse(0, 0, ro * k / 7, 0.0009 * k / 7, 0, 0, TAU); c.stroke(); }
-    c.fillStyle = mix('soot', 'amber', 0.25); c.beginPath(); c.ellipse(0, 0, ri, 0.00062, 0, 0, TAU); c.fill();
+    c.fillStyle = mix('soot', 'brass', 0.25); c.beginPath(); c.ellipse(0, 0, ri, 0.00062, 0, 0, TAU); c.fill();
     c.restore();
     // 둔덕: 구멍 아래 입술에 매달린 방울. 목을 거쳐 가는 실로 떨어진다
     const lo = { x: tp.x - nx * ri * 0.2 + dx * 0.0006, y: tp.y + 0.0006 }, bc = { x: lo.x - 0.0004, y: lo.y + 0.0021 }, br = 0.0019, th = 0.00042, bot = bc.y + 0.02;
@@ -3243,10 +3246,10 @@ function drawGiants(sc, ctx) {
     c.quadraticCurveTo(bc.x - br * 1.05, bc.y - br * 0.8, tp.x - nx * ri, tp.y - ny * ri);
     c.closePath();
     const lg = c.createRadialGradient(bc.x - br * 0.35, bc.y - br * 0.35, br * 0.1, bc.x, bc.y, br * 1.3);
-    lg.addColorStop(0, rgba('paper', 0.55)); lg.addColorStop(0.45, rgba('amber', 0.32)); lg.addColorStop(1, rgba('cu', 0.5));
+    lg.addColorStop(0, rgba('paper', 0.55)); lg.addColorStop(0.45, rgba('brass', 0.32)); lg.addColorStop(1, rgba('cu', 0.5));
     c.fillStyle = lg; c.fill(); c.strokeStyle = rgba('paper', 0.7); lw(g, 1.6); c.stroke();
     // 방울 속에 거꾸로 비친 입술과 빛점
-    c.strokeStyle = rgba('amber', 0.7); lw(g, 2); c.beginPath(); c.ellipse(bc.x, bc.y + br * 0.35, br * 0.55, br * 0.16, 0, 0, Math.PI); c.stroke();
+    c.strokeStyle = rgba('brass', 0.7); lw(g, 2); c.beginPath(); c.ellipse(bc.x, bc.y + br * 0.35, br * 0.55, br * 0.16, 0, 0, Math.PI); c.stroke();
     circ(g, bc.x - br * 0.45, bc.y - br * 0.4, br * 0.13, rgba('paper', 0.95));
     line(g, bc.x + th * 0.35, bc.y + br * 1.7, bc.x + th * 0.35, bot, rgba('paper', 0.6), 1.4);
     c.restore();
@@ -3525,17 +3528,17 @@ function drawGiants(sc, ctx) {
     rect(g, g.x0, wb - 0.17, g.x1 - g.x0, 0.17, mix('ink', 'cu', 0.18));
     c.strokeStyle = rgba('soot', 0.6); lw(g, 1.4);
     for (let x = Math.floor(g.x0 / 0.09) * 0.09; x < g.x1; x += 0.09) { c.beginPath(); c.moveTo(x, wb - 0.17); c.lineTo(x, wb); c.stroke(); }
-    line(g, g.x0, wb - 0.17, g.x1, wb - 0.17, rgba('amber', 0.25), 2);
+    line(g, g.x0, wb - 0.17, g.x1, wb - 0.17, rgba('brass', 0.25), 2);
     // 바닥
     if (g.y1 > wb) {
       rect(g, g.x0, wb, g.x1 - g.x0, g.y1 - wb, mix('ink', 'soot', 0.6));
-      c.strokeStyle = rgba('amber', 0.07); lw(g, 1);
+      c.strokeStyle = rgba('brass', 0.07); lw(g, 1);
       for (let y = wb + 0.04; y < g.y1; y += 0.05 + (y - wb) * 0.05) { c.beginPath(); c.moveTo(g.x0, y); c.lineTo(g.x1, y); c.stroke(); }
     }
     // 높은 창(왼쪽): 흐린 낮빛
     const wx = L.port ? -0.44 : -0.66, ww = L.port ? 0.2 : 0.24, wy = L.board.y - 0.2, wh = 0.42;
     c.save(); c.beginPath(); c.moveTo(wx, wy + wh); c.lineTo(wx, wy + ww / 2); c.arc(wx + ww / 2, wy + ww / 2, ww / 2, Math.PI, 0); c.lineTo(wx + ww, wy + wh); c.closePath();
-    const wg = c.createLinearGradient(0, wy, 0, wy + wh); wg.addColorStop(0, rgba('paper', 0.34)); wg.addColorStop(1, rgba('amber', 0.16));
+    const wg = c.createLinearGradient(0, wy, 0, wy + wh); wg.addColorStop(0, rgba('paper', 0.34)); wg.addColorStop(1, rgba('brass', 0.16));
     c.fillStyle = wg; c.fill(); c.clip();
     c.strokeStyle = mix('ink', 'soot', 0.3); lw(g, Math.max(2, 0.004 * g.k));
     for (let i = 1; i < 3; i++) { c.beginPath(); c.moveTo(wx + ww * i / 3, wy); c.lineTo(wx + ww * i / 3, wy + wh); c.stroke(); }
@@ -3550,13 +3553,13 @@ function drawGiants(sc, ctx) {
       for (let b = 0; b < 7; b++) {
         const bx = sx + 0.012 + b * (sw - 0.02) / 7, bh = 0.045 + r() * 0.02, bw = 0.018, lv = 0.35 + r() * 0.45;
         c.fillStyle = rgba('paper', 0.08); c.fillRect(bx, sy - bh, bw, bh); c.fillRect(bx + bw * 0.3, sy - bh - 0.012, bw * 0.4, 0.012);
-        c.fillStyle = mix('amber', 'cu', r(), 0.45); c.fillRect(bx, sy - bh * lv, bw, bh * lv - 0.0005);
+        c.fillStyle = mix('brass', 'cu', r(), 0.45); c.fillRect(bx, sy - bh * lv, bw, bh * lv - 0.0005);
         srect(g, bx, sy - bh, bw, bh, rgba('paper', 0.25), 1);
       }
     }
     // 칠판(S-02의 회차 운전 칠판): 머리 줄과 열여섯 줄
     const B = L.board;
-    rect(g, B.x - 0.004, B.y - 0.004, B.w + 0.008, B.h + 0.008, mix('amber', 'soot', 0.55));
+    rect(g, B.x - 0.004, B.y - 0.004, B.w + 0.008, B.h + 0.008, mix('brass', 'soot', 0.55));
     rect(g, B.x, B.y, B.w, B.h, mix('ink', 'soot', 0.45));
     txt(g, '회차 운전 칠판', B.x + 0.008, B.y + 0.011, 0.0055, F.chalk, chalk(1));
     line(g, B.x + 0.008, B.y + 0.0135, B.x + B.w - 0.008, B.y + 0.0135, chalk(0.7), 1.2);
@@ -3572,7 +3575,7 @@ function drawGiants(sc, ctx) {
       line(g, lx, g.y0, lx, ly - 0.03, rgba('paper', 0.25), 1);
       poly(g, [lx - 0.012, ly - 0.03, lx + 0.012, ly - 0.03, lx + 0.03, ly, lx - 0.03, ly], mix('cu', 'soot', 0.2));
       circ(g, lx, ly + 0.002, 0.009, rgba('paper', 0.8));
-      const lg = c.createLinearGradient(0, ly, 0, L.tf); lg.addColorStop(0, rgba('amber', 0.12)); lg.addColorStop(1, rgba('amber', 0));
+      const lg = c.createLinearGradient(0, ly, 0, L.tf); lg.addColorStop(0, rgba('brass', 0.12)); lg.addColorStop(1, rgba('brass', 0));
       c.fillStyle = lg; c.beginPath(); c.moveTo(lx - 0.028, ly); c.lineTo(lx + 0.028, ly); c.lineTo(lx + 0.2, L.tf); c.lineTo(lx - 0.2, L.tf); c.fill();
     }
   }
@@ -3586,7 +3589,7 @@ function drawGiants(sc, ctx) {
     c.fillStyle = tg; c.fillRect(tx0, L.wallB, tx1 - tx0, L.tf - L.wallB);
     if (g.s < 30) grainLines(g, tx0, L.wallB, tx1, L.tf, 14, rgba('soot', 0.18), 7);
     rect(g, tx0, L.tf, tx1 - tx0, 0.03, mix('cu', 'ink', 0.7));
-    line(g, tx0, L.tf, tx1, L.tf, rgba('amber', 0.35), 1.5);
+    line(g, tx0, L.tf, tx1, L.tf, rgba('brass', 0.35), 1.5);
     // 펠트 매트
     c.fillStyle = mix('ink', 'soot', 0.25); c.fillRect(M.x, M.y, M.w, M.h);
     if (g.s > 6 && g.s < 40) {
@@ -3595,10 +3598,10 @@ function drawGiants(sc, ctx) {
       for (let i = 0; i < n; i++) { const x = M.x + r() * M.w, y = M.y + r() * M.h, a = r() * TAU, l = 0.0008 + r() * 0.002; if (!inView(g, x, y, x, y, 0.003)) continue; c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); }
       c.stroke();
     }
-    srect(g, M.x, M.y, M.w, M.h, rgba('amber', 0.3), 1.5);
+    srect(g, M.x, M.y, M.w, M.h, rgba('brass', 0.3), 1.5);
     // 등빛이 닿는 자리
     const cy = L.Y0 + L.gh * 0.5, R = Math.max(L.gw, L.gh) * 0.75;
-    const rg = c.createRadialGradient(0, cy, 0, 0, cy, R); rg.addColorStop(0, rgba('amber', 0.1)); rg.addColorStop(1, rgba('amber', 0));
+    const rg = c.createRadialGradient(0, cy, 0, 0, cy, R); rg.addColorStop(0, rgba('brass', 0.1)); rg.addColorStop(1, rgba('brass', 0));
     c.fillStyle = rg; c.fillRect(M.x, M.y, M.w, M.h);
   }
   // 원뿔 덮개의 꼴(바닥 앞 테는 찢긴 결)
@@ -3644,7 +3647,7 @@ function drawGiants(sc, ctx) {
     const c = g.c, w = CV.w, ry = CV.ry, r = rng(9000 + i * 17);
     c.save(); c.globalAlpha *= a;
     // 테 가까운 종이 속(뒤에서 빛을 받아 결이 비침)
-    c.strokeStyle = rgba('amber', 0.2); lw(g, 1);
+    c.strokeStyle = rgba('brass', 0.2); lw(g, 1);
     for (let f = 0; f < 160; f++) {
       const th = Math.PI * (0.45 + r() * 0.55), x = w * Math.cos(th), y = ry * Math.sin(th) - r() * 0.0018, l = 0.0004 + r() * 0.0012, an = r() * TAU;
       c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(an + 1) * l * 0.5, y + Math.sin(an + 1) * l * 0.5, x + Math.cos(an) * l, y + Math.sin(an) * l); c.stroke();
@@ -3678,7 +3681,7 @@ function drawGiants(sc, ctx) {
     if (u <= 0) return;
     const x = cl.rx + 0.002, y = cl.base - 0.027, w = cl.rw - 0.002, h = 0.0175 * u, c = g.c;
     line(g, x + 0.0015, y + 0.001, x + 0.0015, cl.base + 0.0012, rgba('paper', 0.55), 1.2);
-    c.fillStyle = mix('amber', 'ink', 0.5); c.beginPath(); c.ellipse(x + 0.0015, cl.base + 0.0012, 0.004, 0.0012, 0, 0, TAU); c.fill();
+    c.fillStyle = mix('brass', 'ink', 0.5); c.beginPath(); c.ellipse(x + 0.0015, cl.base + 0.0012, 0.004, 0.0012, 0, 0, TAU); c.fill();
     rect(g, x, y, w, h, PAL.paper); srect(g, x, y, w, h, rgba('ink', 0.3), 1);
     circ(g, x + 0.0015, y + 0.0015, 0.0009, PAL.cu);
     if (u < 0.85) return;
@@ -3703,14 +3706,14 @@ function drawGiants(sc, ctx) {
       if (v === '맞음' && nose) { const w = tw(g, nose, FN, F.chalk) * m; line(g, x0, ny + 0.0012, x0 + w, ny + 0.0015, chalk(0.9), Math.max(1.2, 0.0005 * g.k)); }
     }
     // 받침, 빛, 잔, 카드
-    c.fillStyle = mix('amber', 'ink', 0.55); c.beginPath(); c.ellipse(cl.gx, cl.base, 0.0135, 0.0032, 0, 0, TAU); c.fill();
-    if (lit > 0) { const rg = c.createRadialGradient(cl.gx, cl.base - 0.018, 0, cl.gx, cl.base - 0.018, 0.022); rg.addColorStop(0, rgba('amber', 0.28 * lit)); rg.addColorStop(1, rgba('amber', 0)); c.fillStyle = rg; c.fillRect(cl.gx - 0.023, cl.base - 0.042, 0.046, 0.045); }
-    tulip(g, cl.gx, cl.base - 0.0004, GH, 0.55, { col: rgba('amber', 0.5 + 0.25 * lit), stroke: rgba('paper', 0.45 + 0.3 * lit) });
+    c.fillStyle = mix('brass', 'ink', 0.55); c.beginPath(); c.ellipse(cl.gx, cl.base, 0.0135, 0.0032, 0, 0, TAU); c.fill();
+    if (lit > 0) { const rg = c.createRadialGradient(cl.gx, cl.base - 0.018, 0, cl.gx, cl.base - 0.018, 0.022); rg.addColorStop(0, rgba('brass', 0.28 * lit)); rg.addColorStop(1, rgba('brass', 0)); c.fillStyle = rg; c.fillRect(cl.gx - 0.023, cl.base - 0.042, 0.046, 0.045); }
+    tulip(g, cl.gx, cl.base - 0.0004, GH, 0.55, { col: rgba('paper', 0.2 + 0.16 * lit), stroke: rgba('paper', 0.45 + 0.3 * lit) });
     card(g, cl);
     // 접사의 역광: 들린 덮개 밑 틈으로 불 켜진 유리가 하얗게 번진다
     if (i === macI() && g.s > 18) {
       const P = pose(t), mx = cl.gx + P.dx - CV.w * 0.55, my = cl.base - P.lift * 0.4, a = smr(18, 70, g.s);
-      const rg = c.createRadialGradient(mx, my, 0, mx, my, 0.016); rg.addColorStop(0, rgba('paper', 0.95 * a)); rg.addColorStop(0.45, rgba('amber', 0.7 * a)); rg.addColorStop(1, rgba('amber', 0));
+      const rg = c.createRadialGradient(mx, my, 0, mx, my, 0.016); rg.addColorStop(0, rgba('paper', 0.95 * a)); rg.addColorStop(0.45, rgba('brass', 0.7 * a)); rg.addColorStop(1, rgba('brass', 0));
       c.fillStyle = rg; c.fillRect(mx - 0.016, my - 0.016, 0.032, 0.032);
     }
     if (v === '다름') slip(g, cl, smr(0.55, 1, t) * (1 + 0.6 * Math.max(0, g.th('lastCover') - 1)));
@@ -3827,7 +3830,7 @@ function drawGiants(sc, ctx) {
   // 벽에 붙은 방울: 목은 둔덕(또는 자국)으로 넓게 퍼지며 이어지고, 방울 안은 가장자리가 어둡고 아래쪽에 창빛이 모인다
   function bead(g, x0, y0, x, y, rx, ry, al, nw) {
     const c = g.c, dy = y - y0;
-    if (Math.max(rx, ry) * g.k < 2.5) { circ(g, x, y, Math.max(rx, 0.6 * g.px), rgba('amber', 0.7 * al)); return; }
+    if (Math.max(rx, ry) * g.k < 2.5) { circ(g, x, y, Math.max(rx, 0.6 * g.px), rgba('brass', 0.7 * al)); return; }
     const outline = () => {
       c.moveTo(x0 - nw, y0);
       c.bezierCurveTo(x0 - nw * 0.45, y0 + dy * 0.4, x - rx * 0.6, y - ry * 0.95, x - rx * 0.97, y - ry * 0.25);
@@ -3836,7 +3839,7 @@ function drawGiants(sc, ctx) {
     };
     c.save(); c.globalAlpha *= al;
     c.beginPath(); outline(); c.closePath();
-    const fg = c.createLinearGradient(0, y0, 0, y + ry); fg.addColorStop(0, rgba('amber', 0.28)); fg.addColorStop(0.55, rgba('amber', 0.46)); fg.addColorStop(1, mix('amber', 'cu', 0.5, 0.72));
+    const fg = c.createLinearGradient(0, y0, 0, y + ry); fg.addColorStop(0, rgba('brass', 0.28)); fg.addColorStop(0.55, rgba('brass', 0.46)); fg.addColorStop(1, mix('brass', 'cu', 0.5, 0.72));
     c.fillStyle = fg; c.fill();
     c.save(); c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, TAU); c.clip();
     const R = Math.max(rx, ry), eg = c.createRadialGradient(x, y, R * 0.5, x, y, R * 1.02); eg.addColorStop(0, rgba('soot', 0)); eg.addColorStop(1, rgba('soot', 0.4));
@@ -3857,7 +3860,7 @@ function drawGiants(sc, ctx) {
       c.save(); c.globalAlpha *= 1 - top;
       rect(g, g.x0, g.y0, g.x1 - g.x0, g.y1 - g.y0, mix('soot', 'ink', 0.3));
       const wx = -0.11, wy = -0.19, ww = 0.095, wh = 0.235;
-      const wg = c.createLinearGradient(wx, wy, wx + ww, wy + wh); wg.addColorStop(0, rgba('paper', 0.55)); wg.addColorStop(1, rgba('amber', 0.3));
+      const wg = c.createLinearGradient(wx, wy, wx + ww, wy + wh); wg.addColorStop(0, rgba('paper', 0.55)); wg.addColorStop(1, rgba('brass', 0.3));
       c.fillStyle = wg; c.beginPath(); c.moveTo(wx, wy + wh); c.lineTo(wx, wy + ww / 2); c.arc(wx + ww / 2, wy + ww / 2, ww / 2, Math.PI, 0); c.lineTo(wx + ww, wy + wh); c.closePath(); c.fill();
       c.strokeStyle = mix('ink', 'soot', 0.4); c.lineWidth = 0.0026;
       c.beginPath(); c.moveTo(wx + ww / 2, wy); c.lineTo(wx + ww / 2, wy + wh); for (let i = 1; i < 5; i++) { c.moveTo(wx, wy + wh * i / 5); c.lineTo(wx + ww, wy + wh * i / 5); } c.stroke();
@@ -3868,7 +3871,7 @@ function drawGiants(sc, ctx) {
       if (g.y1 > tY) {
         const tg = c.createLinearGradient(0, tY, 0, tY + 0.12); tg.addColorStop(0, mix('cu', 'ink', 0.7)); tg.addColorStop(1, mix('cu', 'ink', 0.5));
         c.fillStyle = tg; c.fillRect(g.x0, tY, g.x1 - g.x0, g.y1 - tY);
-        line(g, g.x0, tY, g.x1, tY, rgba('amber', 0.3), 1.2);
+        line(g, g.x0, tY, g.x1, tY, rgba('brass', 0.3), 1.2);
         if (g.s < 20) grainLines(g, g.x0, tY + 0.004, g.x1, Math.min(g.y1, tY + 0.2), 9, rgba('soot', 0.18), 3);
       }
       c.restore();
@@ -3888,7 +3891,7 @@ function drawGiants(sc, ctx) {
       c.save(); g.screen();
       for (let i = 0; i < 9; i++) {
         const x = W * (0.05 + 0.6 * r()), y = H * (0.05 + 0.8 * r()), rad = Math.min(W, H) * (0.08 + 0.18 * r());
-        const rg = c.createRadialGradient(x, y, 0, x, y, rad); rg.addColorStop(0, rgba(i % 3 ? 'amber' : 'paper', 0.16 * a)); rg.addColorStop(0.7, rgba('amber', 0.06 * a)); rg.addColorStop(1, rgba('amber', 0));
+        const rg = c.createRadialGradient(x, y, 0, x, y, rad); rg.addColorStop(0, rgba(i % 3 ? 'brass' : 'paper', 0.16 * a)); rg.addColorStop(0.7, rgba('brass', 0.06 * a)); rg.addColorStop(1, rgba('brass', 0));
         c.fillStyle = rg; c.fillRect(x - rad, y - rad, rad * 2, rad * 2);
       }
       c.restore(); g.world();
@@ -3922,10 +3925,10 @@ function drawGiants(sc, ctx) {
     const tilt = clamp(-g.vel * 0.105, -0.105, 0.105) * side;
     c.save(); c.beginPath();
     for (let i = 0; i <= 14; i++) { const Y = lerp(YL, GB, i / 14), r = rOf(Y); if (r < 2e-4) continue; c.moveTo(r, Y * ce); c.ellipse(0, Y * ce, r, Math.max(r * se, 1e-6), 0, 0, TAU); }
-    const lg = c.createLinearGradient(0, YL * ce - RM, 0, GB * ce + 0.004); lg.addColorStop(0, rgba('amber', 0.62)); lg.addColorStop(1, mix('amber', 'cu', 0.6, 0.75));
+    const lg = c.createLinearGradient(0, YL * ce - RM, 0, GB * ce + 0.004); lg.addColorStop(0, rgba('brass', 0.62)); lg.addColorStop(1, mix('brass', 'cu', 0.6, 0.75));
     c.fillStyle = lg; c.fill(); c.restore();
     const rl = rOf(YL);
-    c.save(); c.translate(0, YL * ce); c.rotate(tilt); c.fillStyle = mix('amber', 'paper', 0.25, 0.55); c.beginPath(); c.ellipse(0, 0, rl, Math.max(rl * se, 1e-6), 0, 0, TAU); c.fill();
+    c.save(); c.translate(0, YL * ce); c.rotate(tilt); c.fillStyle = mix('brass', 'paper', 0.25, 0.55); c.beginPath(); c.ellipse(0, 0, rl, Math.max(rl * se, 1e-6), 0, 0, TAU); c.fill();
     c.strokeStyle = rgba('paper', 0.35); lw(g, 1); c.stroke(); c.restore();
     // 막(뒤쪽 벽, 위에서 보면 앞쪽도): 둔덕까지 엷은 호박빛
     const halves = front > 0.02 ? [[-Math.PI / 2, Math.PI / 2, 1], [Math.PI / 2, Math.PI * 1.5, front]] : [[-Math.PI / 2, Math.PI / 2, 1]];
@@ -3935,14 +3938,14 @@ function drawGiants(sc, ctx) {
         const TH = thetas(t0, t1, n);
         TH.forEach((th, i) => { const q = wallPt(th, topY(th), e); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); });
         for (let i = TH.length - 1; i >= 0; i--) { const q = wallPt(TH[i], YL, e); c.lineTo(q[0], q[1]); }
-        c.closePath(); c.fillStyle = rgba('amber', 0.17); c.fill();
+        c.closePath(); c.fillStyle = rgba('brass', 0.17); c.fill();
         // 둔덕: 굵어지는 띠와 윗가장자리의 빛
         if (rise > 0.6) {
           const a = smr(0.6, 1, rise);
           const path = (dy) => { c.beginPath(); TH.forEach((th, i) => { const q = wallPt(th, topY(th) + dy, e); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); };
           c.lineJoin = 'round'; c.lineCap = 'round';
-          path(thick * 0.2); c.strokeStyle = mix('amber', 'cu', 0.45, 0.5 * a); c.lineWidth = Math.max(thick * 0.95, 1.2 * g.px); c.stroke();
-          c.strokeStyle = rgba('amber', 0.45 * a); c.lineWidth = Math.max(thick * 0.5, 0.8 * g.px); c.stroke();
+          path(thick * 0.2); c.strokeStyle = mix('brass', 'cu', 0.45, 0.5 * a); c.lineWidth = Math.max(thick * 0.95, 1.2 * g.px); c.stroke();
+          c.strokeStyle = rgba('brass', 0.45 * a); c.lineWidth = Math.max(thick * 0.5, 0.8 * g.px); c.stroke();
           path(-thick * 0.26); c.strokeStyle = rgba('paper', 0.55 * a); c.lineWidth = Math.max(thick * 0.1, 0.7 * g.px); c.stroke();
           c.lineCap = 'butt';
         }
@@ -3964,7 +3967,7 @@ function drawGiants(sc, ctx) {
           // 자국(벽에 남은 엷은 막): 골에서 방울 목까지 이어지는 가는 띠, 목의 너비와 맞물린다
           const neckY = q[1] - ry * (1.2 + 0.8 * T.fall), w0 = rx * 0.1, w1 = rx * 0.2;
           c.save(); c.globalAlpha *= al;
-          const tg = c.createLinearGradient(0, q0[1], 0, neckY + 1e-6); tg.addColorStop(0, rgba('amber', 0.1)); tg.addColorStop(1, rgba('amber', 0.26)); c.fillStyle = tg;
+          const tg = c.createLinearGradient(0, q0[1], 0, neckY + 1e-6); tg.addColorStop(0, rgba('brass', 0.1)); tg.addColorStop(1, rgba('brass', 0.26)); c.fillStyle = tg;
           c.beginPath(); c.moveTo(q0[0] - w0, q0[1]); c.lineTo(q[0] - w1, neckY); c.lineTo(q[0] + w1, neckY); c.lineTo(q0[0] + w0, q0[1]); c.fill(); c.restore();
           bead(g, q[0], neckY, q[0], q[1], rx, ry, al, w1);
         } else bead(g, q0[0], q0[1], q[0], q[1], rx, ry, al, rx * (0.78 - 0.38 * T.form));
@@ -3974,7 +3977,7 @@ function drawGiants(sc, ctx) {
     if (front > 0.05) {
       const f4 = 0.00009 + 0.00032 * smr(0.8, 1, p), rmax = Math.sqrt(f4 * Math.log(5));
       c.save(); c.globalAlpha *= front;
-      const rg = c.createRadialGradient(0, 0, 0, 0, 0, rmax * 1.15); rg.addColorStop(0, rgba('amber', 0.3)); rg.addColorStop(1, rgba('amber', 0));
+      const rg = c.createRadialGradient(0, 0, 0, 0, 0, rmax * 1.15); rg.addColorStop(0, rgba('brass', 0.3)); rg.addColorStop(1, rgba('brass', 0));
       c.fillStyle = rg; c.beginPath(); c.arc(0, 0, rmax * 1.15, 0, TAU); c.fill();
       c.setLineDash([pw(g, 5), pw(g, 4)]);
       for (const cc of [0.8, 0.6, 0.4, 0.2]) scirc(g, 0, 0, Math.sqrt(f4 * Math.log(1 / cc)), rgba('paper', 0.18 + 0.5 * cc), 1.2);
@@ -3996,14 +3999,14 @@ function drawGiants(sc, ctx) {
   // 놋쇠 각도 눈금(0°에서 시작)과 두 호. 호 끝을 도는 눈물 방울이 끝에 닿는 p 0.75에 확정
   function scale(g, p, e) {
     const c = g.c, ce = Math.cos(e), ry = (R) => Math.max(R * Math.sin(e), 1e-6), px = 1 / g.k;
-    c.strokeStyle = mix('amber', 'cu', 0.35); lw(g, 2); c.beginPath(); c.ellipse(0, GT * ce, RSC, ry(RSC), 0, 0, TAU); c.stroke();
+    c.strokeStyle = mix('brass', 'cu', 0.35); lw(g, 2); c.beginPath(); c.ellipse(0, GT * ce, RSC, ry(RSC), 0, 0, TAU); c.stroke();
     c.beginPath();
     for (let i = 0; i < 36; i++) { const a = i * 10 * DEG, L = i % 9 === 0 ? 0.0013 : 0.0006, q0 = ringPt(a, RSC - 0.0003, e), q1 = ringPt(a, RSC + L, e); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); }
-    c.strokeStyle = rgba('amber', 0.8); lw(g, 1); c.stroke();
-    if (RR * g.k > 60) { c.save(); c.shadowColor = 'rgba(20,16,13,.95)'; c.shadowBlur = 4; for (const [a, t] of [[0, '0°'], [90, '90°'], [180, '180°'], [270, '270°']]) { const q = ringPt(a * DEG, RSC + 0.0022 + 12 * px, e); wtext(g, t, q[0], q[1] + 4 * px, 12 * px, F.mono, rgba('amber', 0.95), 'center'); } c.restore(); }
+    c.strokeStyle = rgba('brass', 0.8); lw(g, 1); c.stroke();
+    if (RR * g.k > 60) { c.save(); c.shadowColor = 'rgba(20,16,13,.95)'; c.shadowBlur = 4; for (const [a, t] of [[0, '0°'], [90, '90°'], [180, '180°'], [270, '270°']]) { const q = ringPt(a * DEG, RSC + 0.0022 + 12 * px, e); wtext(g, t, q[0], q[1] + 4 * px, 12 * px, F.mono, rgba('brass', 0.95), 'center'); } c.restore(); }
     const u = arcP(p), th = g.th('arc'), wpx = 3 + 1.6 * Math.max(0, th - 1) * 10;
     const arc = (R, A, col, wd) => { if (A <= 0 || u <= 0) return; c.lineCap = 'round'; c.beginPath(); c.ellipse(0, GT * ce, R, ry(R), 0, -Math.PI / 2, -Math.PI / 2 + A * u); c.strokeStyle = rgba('soot', 0.55); lw(g, wd + 3); c.stroke(); c.strokeStyle = col; lw(g, wd); c.stroke(); c.lineCap = 'butt'; };
-    if (C25) arc(R25, A25, mix('amber', 'paper', 0.2), wpx);
+    if (C25) arc(R25, A25, mix('brass', 'paper', 0.2), wpx);
     if (C23) arc(R23, A23, rgba('paper', 0.75), wpx * 0.6);
     // 호 끝을 도는 눈물 방울(자국이 호가 된다)
     if (u > 0 && u < 1) for (const [R, A] of [[R25, A25], [R23, A23]]) { if (A <= 0) continue; const q = ringPt(A * u, R, e); circ(g, q[0], q[1], Math.max(0.0005, 3 * px), rgba('paper', 0.9 * (1 - smr(0.94, 1, u)))); }
@@ -4017,7 +4020,7 @@ function drawGiants(sc, ctx) {
     c.save(); g.screen();
     for (let i = 0; i < 6; i++) {
       const x = W * r(), y = H * (0.55 + 0.45 * r()), rad = Math.min(W, H) * (0.06 + 0.1 * r());
-      const rg = c.createRadialGradient(x, y, rad * 0.6, x, y, rad); rg.addColorStop(0, rgba('amber', 0.05 * a)); rg.addColorStop(0.85, rgba('paper', 0.1 * a)); rg.addColorStop(1, rgba('paper', 0));
+      const rg = c.createRadialGradient(x, y, rad * 0.6, x, y, rad); rg.addColorStop(0, rgba('brass', 0.05 * a)); rg.addColorStop(0.85, rgba('paper', 0.1 * a)); rg.addColorStop(1, rgba('paper', 0));
       c.fillStyle = rg; c.beginPath(); c.arc(x, y, rad, 0, TAU); c.fill();
     }
     const sg = c.createLinearGradient(0, 0, W, 0); sg.addColorStop(0, rgba('paper', 0)); sg.addColorStop(0.12, rgba('paper', 0.05 * a)); sg.addColorStop(0.2, rgba('paper', 0)); c.fillStyle = sg; c.fillRect(0, 0, W, H);
@@ -4296,7 +4299,7 @@ function drawGiants(sc, ctx) {
     const sa = 0.22 * (1 - smr(1.4, 2.6, g.s)); if (!L.port && sa > 0.01) { c.save(); c.globalAlpha = sa; still(g, L.xR - 0.2, FLOOR, 0.3, { neck: 0.3, dark: 0.9, rim: false }); c.restore(); }
     // 수기 뒤의 불빛(처음 밝은 곳)
     const R = L.R, gl = c.createRadialGradient(R.cx, R.by - R.h * 0.5, 0, R.cx, R.by - R.h * 0.5, R.h * 1.3);
-    gl.addColorStop(0, rgba('amber', 0.13)); gl.addColorStop(1, rgba('amber', 0)); c.fillStyle = gl; c.fillRect(R.cx - R.h * 1.3, R.by - R.h * 1.8, R.h * 2.6, R.h * 2.6);
+    gl.addColorStop(0, rgba('brass', 0.13)); gl.addColorStop(1, rgba('brass', 0)); c.fillStyle = gl; c.fillRect(R.cx - R.h * 1.3, R.by - R.h * 1.8, R.h * 2.6, R.h * 2.6);
     // 바닥
     if (g.y1 > FLOOR) {
       rect(g, x0, FLOOR, x1 - x0, g.y1 - FLOOR + 0.01, mix('ink', 'soot', 0.3));
@@ -4315,29 +4318,29 @@ function drawGiants(sc, ctx) {
     c.stroke();
   }
   function table(g, L) {
-    const c = g.c, x0 = L.T0, x1 = L.T1, lg = mix('ink', 'amber', 0.2);
+    const c = g.c, x0 = L.T0, x1 = L.T1, lg = mix('ink', 'brass', 0.2);
     rect(g, x0 + 0.006, TY, 0.006, TBH, lg); rect(g, x1 - 0.012, TY, 0.006, TBH, lg);
-    rect(g, x0 + 0.006, TY + TBH * 0.62, x1 - x0 - 0.012, 0.003, mix('ink', 'amber', 0.14));
-    const tg = c.createLinearGradient(0, TY - 0.002, 0, TY + 0.006); tg.addColorStop(0, mix('amber', 'ink', 0.5)); tg.addColorStop(1, mix('amber', 'soot', 0.78));
+    rect(g, x0 + 0.006, TY + TBH * 0.62, x1 - x0 - 0.012, 0.003, mix('ink', 'brass', 0.14));
+    const tg = c.createLinearGradient(0, TY - 0.002, 0, TY + 0.006); tg.addColorStop(0, mix('brass', 'ink', 0.5)); tg.addColorStop(1, mix('brass', 'soot', 0.78));
     c.fillStyle = tg; c.fillRect(x0, TY - 0.002, x1 - x0, 0.008);
     line(g, x0, TY - 0.002, x1, TY - 0.002, rgba('paper', 0.22), 1);
   }
   // 라인 암에서 이어진 본류 관과 잔마다의 꼭지(따르는 동안 열린다)
   function rail(g, L, p) {
     const c = g.c, x0 = L.GX[0] - 0.035, x1 = L.GX[3] + 0.016, th = 0.006;
-    const br = c.createLinearGradient(0, RAILY - th / 2, 0, RAILY + th / 2); br.addColorStop(0, mix('amber', 'paper', 0.25)); br.addColorStop(0.45, mix('amber', 'cu', 0.45)); br.addColorStop(1, mix('cu', 'soot', 0.55));
+    const br = c.createLinearGradient(0, RAILY - th / 2, 0, RAILY + th / 2); br.addColorStop(0, mix('brass', 'paper', 0.25)); br.addColorStop(0.45, mix('brass', 'cu', 0.45)); br.addColorStop(1, mix('cu', 'soot', 0.55));
     c.fillStyle = br; c.fillRect(x0, RAILY - th / 2, x1 - x0, th);
-    rect(g, x1 - 0.002, RAILY - th * 0.75, 0.004, th * 1.5, mix('amber', 'soot', 0.4));
+    rect(g, x1 - 0.002, RAILY - th * 0.75, 0.004, th * 1.5, mix('brass', 'soot', 0.4));
     for (let i = 0; i < 4; i++) {
       const x = L.GX[i], a = PL[i] - FILL, b = PL[i], open = smr(a - 0.012, a, p) * (1 - smr(b - 0.006, b + 0.004, p));
-      rect(g, x - 0.0018, RAILY, 0.0036, NOZ - RAILY, mix('amber', 'cu', 0.5));
-      rect(g, x - 0.0026, NOZ - 0.002, 0.0052, 0.002, mix('amber', 'soot', 0.35));
+      rect(g, x - 0.0018, RAILY, 0.0036, NOZ - RAILY, mix('brass', 'cu', 0.5));
+      rect(g, x - 0.0026, NOZ - 0.002, 0.0052, 0.002, mix('brass', 'soot', 0.35));
       // 손잡이: 닫힘은 가로, 열림은 아래로 기운다
       const an = -0.15 + open * 1.1, hx = x + 0.0035, hy = RAILY - th / 2 - 0.0015;
       c.strokeStyle = mix('soot', 'paper', 0.3); c.lineWidth = 0.0016; c.lineCap = 'round'; c.beginPath(); c.moveTo(hx, hy); c.lineTo(hx + Math.cos(an) * 0.009, hy + Math.sin(an) * 0.009); c.stroke(); c.lineCap = 'butt';
       if (open > 0.02) {
         const top = NOZ, bot = GB - level(i, p) - 0.0005;
-        if (bot > top) stream(g, x, top, x, bot, Math.max(0.0012, pw(g, 1.4)) * (0.4 + 0.6 * open), rgba('amber', 0.82));
+        if (bot > top) stream(g, x, top, x, bot, Math.max(0.0012, pw(g, 1.4)) * (0.4 + 0.6 * open), rgba('brass', 0.82));
       }
     }
   }
@@ -4353,8 +4356,8 @@ function drawGiants(sc, ctx) {
     const edge = (y0, a, f) => { const out = []; for (let j = 0; j <= 28; j++) { const x = cx - w * 0.55 + w * 1.1 * j / 28; out.push([x, y0 + tilt * (x - cx) + a * Math.sin(j * 0.9 + f)]); } return out; };
     const E1 = edge(ys, amp * 0.6, ph), E2 = edge(yl, amp, ph + 1.7), E3 = edge(yh, amp * 1.3, ph + 3.1), E4 = edge(iby + 0.01, 0, 0);
     const bandF = (top, bot, fill) => { c.beginPath(); top.forEach(([x, y], j) => j ? c.lineTo(x, y) : c.moveTo(x, y)); for (let j = bot.length - 1; j >= 0; j--) c.lineTo(bot[j][0], bot[j][1]); c.closePath(); c.fillStyle = fill; c.fill(); };
-    bandF(E1, E2, mix('paper', 'amber', 0.35, 0.78));
-    bandF(E2, E3, mix('amber', 'cu', 0.12, 0.92));
+    bandF(E1, E2, mix('paper', 'brass', 0.35, 0.78));
+    bandF(E2, E3, mix('brass', 'cu', 0.12, 0.92));
     bandF(E3, E4, mix('cu', 'soot', 0.5, 0.96));
     // 무거운 층의 기름 알갱이, 가벼운 층의 거품
     const rr = rng(1001); c.fillStyle = rgba('soot', 0.45);
@@ -4377,7 +4380,7 @@ function drawGiants(sc, ctx) {
   }
   function coaster(g, L, i, p, sc) {
     const c = g.c, x = L.GX[i], x0 = x - CW / 2;
-    const wg = c.createLinearGradient(0, GB, 0, TY); wg.addColorStop(0, mix('amber', 'ink', 0.35)); wg.addColorStop(1, mix('amber', 'soot', 0.7));
+    const wg = c.createLinearGradient(0, GB, 0, TY); wg.addColorStop(0, mix('brass', 'ink', 0.35)); wg.addColorStop(1, mix('brass', 'soot', 0.7));
     c.fillStyle = wg; c.beginPath(); c.moveTo(x0 + 0.002, GB); c.lineTo(x0 + CW - 0.002, GB); c.quadraticCurveTo(x0 + CW, GB, x0 + CW, GB + 0.002); c.lineTo(x0 + CW, TY - 0.002); c.lineTo(x0, TY - 0.002); c.lineTo(x0, GB + 0.002); c.quadraticCurveTo(x0, GB, x0 + 0.002, GB); c.fill();
     // 못 자리 열(핵심어 열 개), 남은 수만큼 놋쇠 못. 넷째 잔은 문턱의 스프링으로 박힌다
     const n = KW.length, conf = i === 3 ? g.th('fourth') : smr(PL[i] - 0.004, PL[i] + 0.012, p), yN = GB + (TY - 0.002 - GB) * 0.55;
@@ -4386,7 +4389,7 @@ function drawGiants(sc, ctx) {
       circ(g, nx, yN, 0.00055, rgba('soot', 0.7));
       if (j < VK[i] && conf > 0) {
         const d = (1 - Math.min(1, conf)) * 0.004 + (conf > 1 ? (conf - 1) * -0.006 : 0), a = Math.min(1, conf * 1.4);
-        c.globalAlpha = a; circ(g, nx, yN - d, 0.0009, mix('amber', 'paper', 0.2)); circ(g, nx - 0.0003, yN - d - 0.0003, 0.0003, rgba('paper', 0.8)); c.globalAlpha = 1;
+        c.globalAlpha = a; circ(g, nx, yN - d, 0.0009, mix('brass', 'paper', 0.2)); circ(g, nx - 0.0003, yN - d - 0.0003, 0.0003, rgba('paper', 0.8)); c.globalAlpha = 1;
       }
     }
   }
@@ -4396,7 +4399,7 @@ function drawGiants(sc, ctx) {
     c.save(); c.globalAlpha = pl; c.translate(0, -lift);
     if (lv > 0) {
       const ly = GB - 0.0025 - lv, tilt = -g.vel * 0.105;
-      c.fillStyle = mix('amber', 'cu', 0.12 * i, 0.68); c.beginPath(); c.moveTo(x0 + 0.0012, ly - tilt * GWD * 0.5); c.lineTo(x1 - 0.0012, ly + tilt * GWD * 0.5); c.lineTo(x1 - 0.0012, GB - 0.0025); c.lineTo(x0 + 0.0012, GB - 0.0025); c.fill();
+      c.fillStyle = mix('brass', 'cu', 0.12 * i, 0.68); c.beginPath(); c.moveTo(x0 + 0.0012, ly - tilt * GWD * 0.5); c.lineTo(x1 - 0.0012, ly + tilt * GWD * 0.5); c.lineTo(x1 - 0.0012, GB - 0.0025); c.lineTo(x0 + 0.0012, GB - 0.0025); c.fill();
       c.strokeStyle = rgba('paper', 0.55); lw(g, 1); c.beginPath(); c.moveTo(x0 + 0.0012, ly - tilt * GWD * 0.5 - 0.0008); c.quadraticCurveTo(x, ly + 0.0004, x1 - 0.0012, ly + tilt * GWD * 0.5 - 0.0008); c.stroke();
       afterLines(g, x0, x1, ly, GH);
     }
@@ -4415,7 +4418,7 @@ function drawGiants(sc, ctx) {
     if (conf > 0.01 && lv > 0) {
       const y = GB - 0.0025 - VN[i] / 10 * TK, s = Math.max(0.3, conf);
       c.save(); c.globalAlpha = Math.min(1, conf * 1.5); c.translate(x1, y); c.scale(s, s);
-      c.fillStyle = mix('amber', 'paper', 0.15); c.beginPath(); c.moveTo(0.0004, -0.0011); c.lineTo(0.0042, -0.0016); c.lineTo(0.0042, 0.0016); c.lineTo(0.0004, 0.0011); c.closePath(); c.fill();
+      c.fillStyle = mix('brass', 'paper', 0.15); c.beginPath(); c.moveTo(0.0004, -0.0011); c.lineTo(0.0042, -0.0016); c.lineTo(0.0042, 0.0016); c.lineTo(0.0004, 0.0011); c.closePath(); c.fill();
       c.restore();
     }
   }
@@ -4424,7 +4427,7 @@ function drawGiants(sc, ctx) {
     // 매단 등과 빛 원뿔
     const lmY = yt - 0.2, lx = R.cx + 0.01;
     line(g, lx, L.yT + PD, lx, lmY - 0.02, rgba('soot', 0.9), 1.5);
-    const cone = c.createLinearGradient(0, lmY, 0, yb); cone.addColorStop(0, rgba('amber', 0.16)); cone.addColorStop(1, rgba('amber', 0.02));
+    const cone = c.createLinearGradient(0, lmY, 0, yb); cone.addColorStop(0, rgba('brass', 0.16)); cone.addColorStop(1, rgba('brass', 0.02));
     c.fillStyle = cone; c.beginPath(); c.moveTo(lx - 0.02, lmY); c.lineTo(lx + 0.02, lmY); c.lineTo(lx + R.w * 0.95, yb); c.lineTo(lx - R.w * 0.95, yb); c.closePath(); c.fill();
     c.fillStyle = mix('cu', 'soot', 0.45); c.beginPath(); c.moveTo(lx - 0.006, lmY - 0.022); c.lineTo(lx + 0.006, lmY - 0.022); c.lineTo(lx + 0.024, lmY); c.lineTo(lx - 0.024, lmY); c.closePath(); c.fill();
     circ(g, lx, lmY + 0.002, 0.006, rgba('paper', 0.9));
@@ -4442,8 +4445,8 @@ function drawGiants(sc, ctx) {
     // 액면 유리관: 되돌릴 때마다 내려갔다가 다음 회차의 피인트로 다시 찬다. 위에 퓨젤 기름이 뜬다
     const gx = x1 - 0.03, g0 = b0 + 0.014, g1 = b1 - 0.012, lev = clamp(0.56 + 0.17 * r * Math.cos(TAU * k4), 0.08, 0.95), ly = g1 - (g1 - g0) * lev;
     rect(g, gx - 0.006, g0, 0.012, g1 - g0, rgba('soot', 0.75));
-    rect(g, gx - 0.005, ly, 0.01, g1 - ly, mix('amber', 'paper', 0.3, 0.72));
-    rect(g, gx - 0.005, ly, 0.01, 0.0035, mix('cu', 'amber', 0.45, 0.95));
+    rect(g, gx - 0.005, ly, 0.01, g1 - ly, mix('brass', 'paper', 0.3, 0.72));
+    rect(g, gx - 0.005, ly, 0.01, 0.0035, mix('cu', 'brass', 0.45, 0.95));
     srect(g, gx - 0.006, g0, 0.012, g1 - g0, rgba('paper', 0.45), 1);
   }
   // 되돌림 관: 거리1 화면 둘레를 한 바퀴(수기 → 왼쪽 → 위 → 오른쪽 → 아래 → 솥 옆구리)
@@ -4465,7 +4468,7 @@ function drawGiants(sc, ctx) {
       c.stroke(); c.lineCap = 'butt';
       // 피인트 한 덩이(기름진 호박빛)
       const us = L.uV + (k4 % 1) * Lap, fade = smr(0, 0.04, k4 % 1) * (1 - smr(0.96, 1, k4 % 1));
-      if (fade > 0.01) for (let j = -8; j <= 8; j++) { const u = us + j * 0.008; if (u < 0 || u > P.len) continue; const q = on(u), a = fade * (1 - Math.abs(j) / 9); c.fillStyle = rgba('amber', 0.75 * a); c.beginPath(); c.arc(q.x, q.y, PD * 0.42, 0, TAU); c.fill(); }
+      if (fade > 0.01) for (let j = -8; j <= 8; j++) { const u = us + j * 0.008; if (u < 0 || u > P.len) continue; const q = on(u), a = fade * (1 - Math.abs(j) / 9); c.fillStyle = rgba('brass', 0.75 * a); c.beginPath(); c.arc(q.x, q.y, PD * 0.42, 0, TAU); c.fill(); }
     }
     // 시간 눈금: 관 한 바퀴 = 28번 최대 처리 시간(시간마다 한 줄, 여섯 시간마다 글자, 끝 글자는 솥 벽 앞에서 끝난다). 28번이 비면 눈금 없이 돈다
     if (C28) {
@@ -4476,17 +4479,17 @@ function drawGiants(sc, ctx) {
       const ta = 0.8 * (1 - smr(1.5, 2.3, g.s));
       if (ta > 0.02) for (let j = 0; j <= n; j += 6) { const q = on(L.uV + Lap * j / n), o = (j === 0 ? -1.6 : 1.5) * PD; wtext(g, j === n ? `${j}시간` : String(j), q.x + q.nx * o, q.y + q.ny * o, Math.min(0.016, (j === n ? 12 : 13) / g.k), F.mono, rgba('paper', ta), j === n ? 'right' : 'center', 'middle'); }
       // 대부분 1시간 안: 호박빛 고리
-      const q1 = on(L.uV + Lap * C28.typicalHours / n); c.strokeStyle = rgba('amber', 0.95); lw(g, 3); c.beginPath(); c.moveTo(q1.x - q1.nx * PD * 0.7, q1.y - q1.ny * PD * 0.7); c.lineTo(q1.x + q1.nx * PD * 0.7, q1.y + q1.ny * PD * 0.7); c.stroke();
+      const q1 = on(L.uV + Lap * C28.typicalHours / n); c.strokeStyle = rgba('brass', 0.95); lw(g, 3); c.beginPath(); c.moveTo(q1.x - q1.nx * PD * 0.7, q1.y - q1.ny * PD * 0.7); c.lineTo(q1.x + q1.nx * PD * 0.7, q1.y + q1.ny * PD * 0.7); c.stroke();
     }
     // 되돌림 밸브(손바퀴가 r만큼 돈다)
     const v = on(L.uV), wa = r * Math.PI * 1.5;
-    rect(g, v.x - 0.016, v.y - 0.012, 0.032, 0.024, mix('amber', 'cu', 0.55));
+    rect(g, v.x - 0.016, v.y - 0.012, 0.032, 0.024, mix('brass', 'cu', 0.55));
     rect(g, v.x - 0.0025, v.y - 0.04, 0.005, 0.028, mix('soot', 'paper', 0.3));
     c.strokeStyle = mix('soot', 'paper', 0.35); lw(g, 2.2); c.beginPath(); c.ellipse(v.x, v.y - 0.041, 0.017, 0.0055, 0, 0, TAU); c.stroke();
     lw(g, 1.4); c.beginPath(); for (let j = 0; j < 3; j++) { const a = wa + j * Math.PI / 3; c.moveTo(v.x - Math.cos(a) * 0.017, v.y - 0.041 - Math.sin(a) * 0.0055); c.lineTo(v.x + Math.cos(a) * 0.017, v.y - 0.041 + Math.sin(a) * 0.0055); } c.stroke();
     // 계량 창(28번: 입력·출력 가격과 최대 처리 시간은 곁의 라벨)
     const wq = on(L.uW);
-    rect(g, wq.x - 0.016, wq.y - 0.024, 0.032, 0.048, mix('amber', 'soot', 0.45)); rect(g, wq.x - 0.012, wq.y - 0.02, 0.024, 0.04, mix('paper', 'amber', 0.25, 0.85));
+    rect(g, wq.x - 0.016, wq.y - 0.024, 0.032, 0.048, mix('brass', 'soot', 0.45)); rect(g, wq.x - 0.012, wq.y - 0.02, 0.024, 0.04, mix('paper', 'brass', 0.25, 0.85));
     c.strokeStyle = rgba('ink', 0.85); lw(g, 1.2); c.beginPath(); c.arc(wq.x, wq.y + 0.006, 0.009, Math.PI * 1.1, Math.PI * 1.9); c.moveTo(wq.x, wq.y + 0.006); const na = Math.PI * (1.15 + 0.7 * ((k4 % 1 + 1) % 1)); c.lineTo(wq.x + Math.cos(na) * 0.008, wq.y + 0.006 + Math.sin(na) * 0.008); c.stroke();
     // 솥 옆구리의 이음 테
     const e = pts[pts.length - 1]; rect(g, e[0] - 0.002, e[1] - PD * 0.8 + jy, 0.004, PD * 1.6, mix('cu', 'soot', 0.5));
@@ -4498,7 +4501,7 @@ function drawGiants(sc, ctx) {
     const c = g.c, R = (w * w + h * h) / (2 * h), off = R - h, a = Math.asin(clamp(w / R, -1, 1));
     c.save(); c.translate(cx, cy); c.rotate(rot);
     const path = () => { c.beginPath(); c.arc(0, off, R, -Math.PI / 2 - a, -Math.PI / 2 + a); c.arc(0, -off, R, Math.PI / 2 - a, Math.PI / 2 + a); c.closePath(); };
-    const gr = c.createLinearGradient(0, -h, 0, h); gr.addColorStop(0, mix('amber', 'paper', 0.35, 0.95)); gr.addColorStop(0.45, mix('amber', 'cu', 0.35, 0.85)); gr.addColorStop(1, mix('cu', 'soot', 0.45, 0.9));
+    const gr = c.createLinearGradient(0, -h, 0, h); gr.addColorStop(0, mix('brass', 'paper', 0.35, 0.95)); gr.addColorStop(0.45, mix('brass', 'cu', 0.35, 0.85)); gr.addColorStop(1, mix('cu', 'soot', 0.45, 0.9));
     path(); c.fillStyle = gr; c.fill();
     c.strokeStyle = rgba('soot', 0.55); lw(g, 1.2); c.stroke();
     // 위 가장자리의 밝은 테와 기름막의 띠
@@ -4517,7 +4520,7 @@ function drawGiants(sc, ctx) {
     for (let j = 0; j < 8; j++) { const a = j * TAU / 8 + 0.2, bx = x + Math.cos(a) * (SGR + SGF) / 2, by = y + Math.sin(a) * (SGR + SGF) / 2, br = (SGF - SGR) * 0.24; c.fillStyle = mix('cu', 'soot', 0.55); c.beginPath(); for (let q = 0; q < 6; q++) { const t = q * TAU / 6 + a; c.lineTo(bx + Math.cos(t) * br, by + Math.sin(t) * br); } c.closePath(); c.fill(); c.strokeStyle = rgba('soot', 0.7); lw(g, 1); c.stroke(); circ(g, bx - br * 0.25, by - br * 0.3, br * 0.3, rgba('paper', 0.3)); }
     // 창 안
     c.save(); c.beginPath(); c.arc(x, y, SGR, 0, TAU); c.clip();
-    c.fillStyle = mix('amber', 'paper', 0.4, 0.55); c.fillRect(x - SGR, y - SGR, 2 * SGR, 2 * SGR);
+    c.fillStyle = mix('brass', 'paper', 0.4, 0.55); c.fillRect(x - SGR, y - SGR, 2 * SGR, 2 * SGR);
     if (g.k * SGR > 10) {
       // 미세한 기포(흐름 방향을 보인다)
       const rb = rng(77); c.fillStyle = rgba('paper', 0.5);
@@ -4740,7 +4743,7 @@ function drawGiants(sc, ctx) {
   // ── 그림: 원경(하늘과 먼 지붕은 원경의 시차, 지붕 단면과 안벽은 탑과 같은 자리) ──
   function sky(g, L) {
     const c = g.c, gr = c.createLinearGradient(0, L.yTop - 0.4, 0, 0.25);
-    gr.addColorStop(0, mix('soot', 'ink', 0.3)); gr.addColorStop(0.6, mix('ink', 'cu', 0.16)); gr.addColorStop(1, mix('cu', 'amber', 0.3));
+    gr.addColorStop(0, mix('soot', 'ink', 0.3)); gr.addColorStop(0.6, mix('ink', 'cu', 0.16)); gr.addColorStop(1, mix('cu', 'brass', 0.3));
     c.fillStyle = gr; c.fillRect(g.x0, g.y0, g.x1 - g.x0, g.y1 - g.y0);
     if (g.s > 2.4) return;
     const a0 = 1 - smr(1.3, 2.4, g.s), r = rng(1111);
@@ -4781,7 +4784,7 @@ function drawGiants(sc, ctx) {
     if (yw < FLOOR) {
       rect(g, x0, yw, x1 - x0, FLOOR - yw, mix('ink', 'soot', 0.45));
       bricks(g, x0, x1, yw, Math.min(g.y1, FLOOR));
-      const gl = c.createRadialGradient(0.01, 0.3, 0.01, 0.01, 0.3, 0.45); gl.addColorStop(0, rgba('amber', 0.22)); gl.addColorStop(1, rgba('amber', 0));
+      const gl = c.createRadialGradient(0.01, 0.3, 0.01, 0.01, 0.3, 0.45); gl.addColorStop(0, rgba('brass', 0.22)); gl.addColorStop(1, rgba('brass', 0));
       c.fillStyle = gl; c.fillRect(x0, yw, x1 - x0, FLOOR - yw);
     }
     c.restore();
@@ -4820,11 +4823,11 @@ function drawGiants(sc, ctx) {
   // ── 그림: 중경(탑, 접시 창, 점검 유리 안쪽의 접시와 버블 캡) ──
   function port(g, x, y, lt) {
     const c = g.c, r = PORTR;
-    if (lt > 0.01) { const gw = c.createRadialGradient(x, y, r * 0.6, x, y, r * 3.4); gw.addColorStop(0, rgba('amber', 0.34 * lt)); gw.addColorStop(1, rgba('amber', 0)); c.fillStyle = gw; c.beginPath(); c.arc(x, y, r * 3.4, 0, TAU); c.fill(); }
-    circ(g, x, y, r + 0.0018, mix('amber', 'cu', 0.55));
+    if (lt > 0.01) { const gw = c.createRadialGradient(x, y, r * 0.6, x, y, r * 3.4); gw.addColorStop(0, rgba('brass', 0.34 * lt)); gw.addColorStop(1, rgba('brass', 0)); c.fillStyle = gw; c.beginPath(); c.arc(x, y, r * 3.4, 0, TAU); c.fill(); }
+    circ(g, x, y, r + 0.0018, mix('brass', 'cu', 0.55));
     c.strokeStyle = rgba('soot', 0.75); lw(g, 1); c.beginPath(); c.arc(x, y, r + 0.0018, 0, TAU); c.stroke();
     const gg = c.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
-    gg.addColorStop(0, mix('soot', 'amber', 0.12 + 0.8 * lt)); gg.addColorStop(1, mix('soot', 'cu', 0.08 + 0.45 * lt));
+    gg.addColorStop(0, mix('soot', 'brass', 0.12 + 0.8 * lt)); gg.addColorStop(1, mix('soot', 'cu', 0.08 + 0.45 * lt));
     c.fillStyle = gg; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
     c.strokeStyle = rgba('paper', 0.35); lw(g, 1.2); c.beginPath(); c.arc(x, y, r * 0.72, Math.PI * 1.1, Math.PI * 1.45); c.stroke();
   }
@@ -4865,7 +4868,7 @@ function drawGiants(sc, ctx) {
     c.fillStyle = cuGrad(g, x - w, x + w, 0.12); c.beginPath(); c.moveTo(x - w, sk); c.lineTo(x - w, top + 0.002); c.quadraticCurveTo(x - w, top - 0.0012, x, top - 0.0012); c.quadraticCurveTo(x + w, top - 0.0012, x + w, top + 0.002); c.lineTo(x + w, sk); c.closePath(); c.fill();
     c.strokeStyle = rgba('soot', 0.6); lw(g, 1); c.stroke();
     // 틈
-    for (let s = 0; s < ns; s++) { const sx = x - w + (s + 0.5) * (2 * w) / ns, sw = 2 * w / ns * 0.46; rect(g, sx - sw / 2, sk - 0.003, sw, 0.003, mix('soot', 'amber', 0.3 * lt)); }
+    for (let s = 0; s < ns; s++) { const sx = x - w + (s + 0.5) * (2 * w) / ns, sw = 2 * w / ns * 0.46; rect(g, sx - sw / 2, sk - 0.003, sw, 0.003, mix('soot', 'brass', 0.3 * lt)); }
     if (!det) return;
     // 틈에서 나온 증기 방울(스크롤로 오른다)
     const r = rng(seed);
@@ -4883,19 +4886,19 @@ function drawGiants(sc, ctx) {
   }
   function froth(g, d, lq, lt, det, ph, seed) {
     const c = g.c;
-    if (!det) { rect(g, WX0, lq - 0.0012, WX1 - WX0, 0.0016, mix('paper', 'amber', 0.5, 0.3 + 0.3 * lt)); return; }
+    if (!det) { rect(g, WX0, lq - 0.0012, WX1 - WX0, 0.0016, mix('paper', 'brass', 0.5, 0.3 + 0.3 * lt)); return; }
     const r = rng(seed);
     for (let i = 0; i < 70; i++) {
       const x = WX0 + r() * (WX1 - WX0), rr = 0.0004 + r() * 0.001, t = ((ph * (0.5 + r()) + r()) % 1 + 1) % 1, a = Math.sin(t * Math.PI) * (0.35 + 0.35 * lt);
       const y = lq - rr * 0.5 - t * 0.0016;
       if (a < 0.03 || !inView(g, x - rr, y - rr, x + rr, y + rr)) continue;
-      c.fillStyle = mix('paper', 'amber', 0.45, 0.5 * a); c.beginPath(); c.arc(x, y, rr, 0, TAU); c.fill();
+      c.fillStyle = mix('paper', 'brass', 0.45, 0.5 * a); c.beginPath(); c.arc(x, y, rr, 0, TAU); c.fill();
       c.strokeStyle = rgba('paper', 0.6 * a); lw(g, 1); c.stroke();
     }
     // 튀는 물방울
     for (let i = 0; i < 24; i++) {
       const x = WX0 + r() * (WX1 - WX0), t = ((ph * (1.2 + r()) + r()) % 1 + 1) % 1, y = lq - 0.0015 - Math.sin(t * Math.PI) * (0.003 + r() * 0.004);
-      circ(g, x, y, 0.00016 + r() * 0.0002, rgba('amber', 0.7 * Math.sin(t * Math.PI)));
+      circ(g, x, y, 0.00016 + r() * 0.0002, rgba('brass', 0.7 * Math.sin(t * Math.PI)));
     }
   }
   function interior(g, p, n) {
@@ -4906,12 +4909,12 @@ function drawGiants(sc, ctx) {
     for (let j = 2; j <= 6; j++) {
       const d = FLOOR - SEC * j, lt = 0.3 + 0.7 * lit(j, n), lq = d - 0.0085;
       if (!inView(g, WX0, d - SEC, WX1, d + 0.003)) continue;
-      const vg = c.createLinearGradient(0, d - SEC, 0, d); vg.addColorStop(0, rgba('amber', 0)); vg.addColorStop(1, rgba('amber', 0.18 * lt)); c.fillStyle = vg; c.fillRect(WX0, d - SEC, WX1 - WX0, SEC);
+      const vg = c.createLinearGradient(0, d - SEC, 0, d); vg.addColorStop(0, rgba('brass', 0)); vg.addColorStop(1, rgba('brass', 0.18 * lt)); c.fillStyle = vg; c.fillRect(WX0, d - SEC, WX1 - WX0, SEC);
       const dcx = j % 2 ? WX1 - 0.012 : WX0 + 0.012; rect(g, dcx - 0.0008, d - SEC + 0.004, 0.0016, SEC - 0.0125, mix('cu', 'soot', 0.4));
-      const lg = c.createLinearGradient(0, lq, 0, d); lg.addColorStop(0, mix('amber', 'paper', 0.12, 0.55 + 0.3 * lt)); lg.addColorStop(0.45, mix('amber', 'cu', 0.45, 0.5 + 0.3 * lt)); lg.addColorStop(1, mix('cu', 'soot', 0.45, 0.6 + 0.3 * lt));
+      const lg = c.createLinearGradient(0, lq, 0, d); lg.addColorStop(0, mix('brass', 'paper', 0.12, 0.55 + 0.3 * lt)); lg.addColorStop(0.45, mix('brass', 'cu', 0.45, 0.5 + 0.3 * lt)); lg.addColorStop(1, mix('cu', 'soot', 0.45, 0.6 + 0.3 * lt));
       c.fillStyle = lg; c.fillRect(WX0, lq, WX1 - WX0, d - lq);
       for (let i = 0; i < 3; i++) cap(g, CAPX[i], d, lq, lt, det, ph + i * 0.37 + j * 0.61, 31 + i * 7 + j * 101);
-      rect(g, WX0, lq, WX1 - WX0, d - 0.0025 - lq, mix('amber', 'cu', 0.3, 0.22 + 0.12 * lt));   // 잠긴 치마 위로 비치는 액체
+      rect(g, WX0, lq, WX1 - WX0, d - 0.0025 - lq, mix('brass', 'cu', 0.3, 0.22 + 0.12 * lt));   // 잠긴 치마 위로 비치는 액체
       froth(g, d, lq, lt, det, ph + j * 0.3, 500 + j);
       rect(g, WX0, d, WX1 - WX0, 0.0016, mix('cu', 'soot', 0.3)); rect(g, WX0, d, WX1 - WX0, 0.0004, rgba('paper', 0.25));
     }
@@ -4920,7 +4923,7 @@ function drawGiants(sc, ctx) {
   function frame(g) {
     if (!inView(g, WX0 - WFR, WY0 - WFR, WX1 + WFR, WY1 + WFR)) return;
     const c = g.c;
-    c.fillStyle = mix('amber', 'cu', 0.5); c.beginPath(); c.rect(WX0 - WFR, WY0 - WFR, WX1 - WX0 + 2 * WFR, WY1 - WY0 + 2 * WFR); c.rect(WX0, WY0, WX1 - WX0, WY1 - WY0); c.fill('evenodd');
+    c.fillStyle = mix('brass', 'cu', 0.5); c.beginPath(); c.rect(WX0 - WFR, WY0 - WFR, WX1 - WX0 + 2 * WFR, WY1 - WY0 + 2 * WFR); c.rect(WX0, WY0, WX1 - WX0, WY1 - WY0); c.fill('evenodd');
     srect(g, WX0 - WFR, WY0 - WFR, WX1 - WX0 + 2 * WFR, WY1 - WY0 + 2 * WFR, rgba('soot', 0.7), 1);
     srect(g, WX0, WY0, WX1 - WX0, WY1 - WY0, rgba('soot', 0.9), 2);
     rect(g, WX0 - WFR, WY0 - WFR, WX1 - WX0 + 2 * WFR, 0.0012, rgba('paper', 0.25));
@@ -4949,7 +4952,7 @@ function drawGiants(sc, ctx) {
     // 대각선 y = x
     c.setLineDash([px(6), px(5)]); line(g, DXw(0), DYw(0), DXw(1), DYw(1), rgba('paper', 0.42 * a), 1.1); c.setLineDash([]);
     // 운전선
-    const m = K.m, b = K.b; line(g, DXw(0), DYw(b), DXw(1), DYw(m + b), rgba('amber', 0.9 * a), 1.5);
+    const m = K.m, b = K.b; line(g, DXw(0), DYw(b), DXw(1), DYw(m + b), rgba('brass', 0.9 * a), 1.5);
     // 평형 곡선(보이는 구간만 촘촘히)
     c.strokeStyle = rgba('paper', 0.94 * a); lw(g, 1.8); c.beginPath();
     for (let i = 0; i <= 180; i++) { const x = lerp(ax0, ax1, i / 180), X = DXw(x), Y = DYw(eq(x)); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }
@@ -4962,7 +4965,7 @@ function drawGiants(sc, ctx) {
     for (let i = 0; i < nf; i++) { const [x, , y1] = s[i]; if (inView(g, DXw(x), DYw(y1), DXw(x), DYw(y1), px(4))) circ(g, DXw(x), DYw(y1), px(2.2), rgba('paper', 0.9 * a)); }
     if (nf < s.length && N > nf) {
       const f = N - nf, [x, y0, y1, x1] = s[nf], fv = Math.min(1, f * 2);
-      c.strokeStyle = rgba('amber', a); lw(g, 1.8); c.beginPath(); c.moveTo(DXw(x), DYw(y0)); c.lineTo(DXw(x), DYw(y0 + (y1 - y0) * fv));
+      c.strokeStyle = rgba('brass', a); lw(g, 1.8); c.beginPath(); c.moveTo(DXw(x), DYw(y0)); c.lineTo(DXw(x), DYw(y0 + (y1 - y0) * fv));
       if (f > 0.5) c.lineTo(DXw(x + (x1 - x) * (f * 2 - 1)), DYw(y1));
       c.stroke();
     }
@@ -4970,12 +4973,12 @@ function drawGiants(sc, ctx) {
     // 이름(새긴 글자)
     const nc = rgba('paper', 0.72), f12 = fs(12);
     wtext(g, '평형 곡선', DXw(0.2), DYw(eq(0.2)) - px(8), f12, F.mono, nc, 'right', 'bottom');
-    wtext(g, '운전선', DXw(0.42), DYw(m * 0.42 + b) + px(8), f12, F.mono, rgba('amber', 0.9), 'left', 'top');
+    wtext(g, '운전선', DXw(0.42), DYw(m * 0.42 + b) + px(8), f12, F.mono, rgba('brass', 0.9), 'left', 'top');
     wtext(g, '대각선', DXw(0.5) + px(8), DYw(0.5) + px(6), f12, F.mono, rgba('paper', 0.5), 'left', 'top');
-    circ(g, DXw(XA), DYw(XA), px(3.2), rgba('amber', 0.95));
+    circ(g, DXw(XA), DYw(XA), px(3.2), rgba('brass', 0.95));
     const rd = K.rd || 0, ro = Math.max(px(10), rd + px(6)) * 0.72;
-    if (rd > 0 && (DXw(XA) - rd - g.x0) * g.k < 96) wtext(g, '공비점 xa', DXw(XA), DYw(XA) + rd + px(5), f12, F.mono, rgba('amber', 0.95), 'center', 'top');
-    else wtext(g, '공비점 xa', DXw(XA) - ro, DYw(XA) - ro, f12, F.mono, rgba('amber', 0.95), 'right', 'bottom');
+    if (rd > 0 && (DXw(XA) - rd - g.x0) * g.k < 96) wtext(g, '공비점 xa', DXw(XA), DYw(XA) + rd + px(5), f12, F.mono, rgba('brass', 0.95), 'center', 'top');
+    else wtext(g, '공비점 xa', DXw(XA) - ro, DYw(XA) - ro, f12, F.mono, rgba('brass', 0.95), 'right', 'bottom');
   }
   function glassAndDiagram(g, p, K, n, rd) {
     if (!inView(g, WX0, WY0, WX1, WY1)) return;
@@ -5015,7 +5018,7 @@ function drawGiants(sc, ctx) {
     bg.addColorStop(0, rgba('paper', 0.1)); bg.addColorStop(0.78, rgba('paper', 0.05)); bg.addColorStop(0.95, rgba('paper', 0.3)); bg.addColorStop(1, rgba('paper', 0.55));
     c.fillStyle = bg; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
     c.strokeStyle = rgba('soot', 0.55); lw(g, 1.5); c.stroke();
-    if (th > 0.01) { c.strokeStyle = rgba('amber', 0.5 * Math.min(1, th)); lw(g, 3); c.beginPath(); c.arc(x, y, r * 1.012, 0, TAU); c.stroke(); }
+    if (th > 0.01) { c.strokeStyle = rgba('brass', 0.5 * Math.min(1, th)); lw(g, 3); c.beginPath(); c.arc(x, y, r * 1.012, 0, TAU); c.stroke(); }
     // 글자 알갱이
     if (C22) {
       GR.forEach(([gx, gy, ch, part], i) => {
@@ -5024,7 +5027,7 @@ function drawGiants(sc, ctx) {
         c.save(); c.globalAlpha = Math.min(1, f * 1.6);
         if (part < 1) { c.beginPath(); c.rect(cx - gr * 1.2, cy - gr * 1.2, gr * 1.2, gr * 2.4); c.clip(); }
         const gg = c.createRadialGradient(cx - gr * 0.3, cy - gr * 0.35, gr * 0.1, cx, cy, gr);
-        gg.addColorStop(0, mix('paper', 'amber', 0.25)); gg.addColorStop(1, mix('amber', 'cu', 0.35));
+        gg.addColorStop(0, mix('paper', 'brass', 0.25)); gg.addColorStop(1, mix('brass', 'cu', 0.35));
         c.fillStyle = gg; c.beginPath(); c.arc(cx, cy, gr, 0, TAU); c.fill();
         c.strokeStyle = rgba('soot', 0.6); lw(g, 1.2); c.stroke();
         wtext(g, ch, cx, cy + gr * 0.06, gr * 1.15, F.serif, rgba('ink', 0.92), 'center', 'middle', '700');
@@ -8674,8 +8677,8 @@ function drawGiants(sc, ctx) {
     c.restore(); g.world();
   }
 
-  const brass = (c, x0, y0, x1, y1) => { const gr = c.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, mix('amber', 'soot', 0.6)); gr.addColorStop(0.28, mix('amber', 'paper', 0.28)); gr.addColorStop(0.5, mix('amber', 'cu', 0.3)); gr.addColorStop(1, mix('amber', 'soot', 0.62)); return gr; };
-  function rivet(c, x, y, r) { c.fillStyle = mix('amber', 'soot', 0.45); c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.fillStyle = rgba('paper', 0.55); c.beginPath(); c.arc(x - r * 0.3, y - r * 0.3, r * 0.35, 0, TAU); c.fill(); }
+  const brass = (c, x0, y0, x1, y1) => { const gr = c.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, mix('brass', 'soot', 0.6)); gr.addColorStop(0.28, mix('brass', 'paper', 0.28)); gr.addColorStop(0.5, mix('brass', 'cu', 0.3)); gr.addColorStop(1, mix('brass', 'soot', 0.62)); return gr; };
+  function rivet(c, x, y, r) { c.fillStyle = mix('brass', 'soot', 0.45); c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.fillStyle = rgba('paper', 0.55); c.beginPath(); c.arc(x - r * 0.3, y - r * 0.3, r * 0.35, 0, TAU); c.fill(); }
 
   // 덮개: 두꺼운 유리, 놋쇠 살 넷, 테, 아래 가로대의 걸쇠와 자물쇠
   function lid(g, G) {
@@ -8684,7 +8687,7 @@ function drawGiants(sc, ctx) {
     c.save(); g.screen(); c.globalAlpha = 1 - G.thr;
     c.translate(W / 2, G.H / 2); c.scale(G.m, G.m); c.translate(-W / 2, -G.H / 2);
     // 유리: 엷은 푸른 기, 판 가장자리 두께, 비스듬한 빛줄기
-    c.fillStyle = 'rgba(196, 214, 204, 0.07)'; c.fillRect(0, top, W, h);
+    c.fillStyle = rgba('paper', 0.07); c.fillRect(0, top, W, h);
     const edges = [0, ...G.bars, W];
     for (let j = 0; j < edges.length - 1; j++) {
       const a = edges[j] + (j ? G.bar / 2 : G.stile), b = edges[j + 1] - (j < edges.length - 2 ? G.bar / 2 : G.stile), e = Math.min(22, (b - a) * 0.2);
@@ -8711,7 +8714,7 @@ function drawGiants(sc, ctx) {
     // 띠쇠(경첩 받침)
     c.fillStyle = brass(c, cx - 2.2 * u, 0, cx + 2.2 * u, 0); c.fillRect(cx - 2.2 * u, hy - 4 * u, 4.4 * u, 3.2 * u); rivet(c, cx - 1.2 * u, hy - 2.4 * u, 0.5 * u); rivet(c, cx + 1.2 * u, hy - 2.4 * u, 0.5 * u);
     // 고리(가로대에 박힌 놋쇠 고리)
-    c.strokeStyle = mix('amber', 'soot', 0.25); c.lineWidth = 0.9 * u; c.beginPath(); c.ellipse(cx, ry - 2.6 * u, 1.2 * u, 1.6 * u, 0, Math.PI, TAU); c.stroke();
+    c.strokeStyle = mix('brass', 'soot', 0.25); c.lineWidth = 0.9 * u; c.beginPath(); c.ellipse(cx, ry - 2.6 * u, 1.2 * u, 1.6 * u, 0, Math.PI, TAU); c.stroke();
     // 걸쇠 판: 열림(위로 젖힘) → 닫힘(아래로), 스프링 초과는 조금 더 내려갔다 돌아온다
     const ang = -2.5 * (1 - th);
     c.save(); c.translate(cx, hy - 0.8 * u); c.rotate(ang);
@@ -9015,9 +9018,9 @@ function drawGiants(sc, ctx) {
       const c = g.c, b = box(g); vp(g);
       const cx = b.x + b.w * 0.5, caskTop = b.y + b.h * 0.42, caskH = b.h * 0.5, cw = Math.min(b.w * 0.8, 240);
       // 통(옆에서 본 단면): 액면 높이는 0.6
-      c.fillStyle = mix('amber', 'soot', 0.75); c.beginPath(); c.ellipse(cx, caskTop + caskH / 2, cw / 2, caskH / 2, 0, 0, TAU); c.fill();
+      c.fillStyle = mix('brass', 'soot', 0.75); c.beginPath(); c.ellipse(cx, caskTop + caskH / 2, cw / 2, caskH / 2, 0, 0, TAU); c.fill();
       c.save(); c.beginPath(); c.ellipse(cx, caskTop + caskH / 2, cw / 2 - 6, caskH / 2 - 6, 0, 0, TAU); c.clip();
-      const lv = caskTop + caskH * 0.38; c.fillStyle = rgba('amber', 0.7); c.fillRect(cx - cw, lv, cw * 2, caskH);
+      const lv = caskTop + caskH * 0.38; c.fillStyle = rgba('brass', 0.7); c.fillRect(cx - cw, lv, cw * 2, caskH);
       c.restore();
       c.strokeStyle = rgba('ink', 0.9); c.lineWidth = 5; for (const f of [0.2, 0.8]) { c.beginPath(); c.moveTo(cx - cw / 2 * Math.sqrt(1 - Math.pow(f * 2 - 1, 2)), caskTop + caskH * f); c.lineTo(cx + cw / 2 * Math.sqrt(1 - Math.pow(f * 2 - 1, 2)), caskTop + caskH * f); c.stroke(); }
       // 계량봉: 0 위, 0.5 잠김, 1 들림
@@ -9026,7 +9029,7 @@ function drawGiants(sc, ctx) {
       const wetTo = caskTop + caskH * 0.38;          // 액면
       const wet = clamp((y0 + L - wetTo) / L); if (wet > sc.st.wet) sc.st.wet = wet;
       c.fillStyle = mix('paper', 'ink', 0.18); c.fillRect(cx - 5, y0, 10, L);
-      c.fillStyle = rgba('amber', 0.55); c.fillRect(cx - 5, y0 + L * (1 - sc.st.wet), 10, L * sc.st.wet);
+      c.fillStyle = rgba('brass', 0.55); c.fillRect(cx - 5, y0 + L * (1 - sc.st.wet), 10, L * sc.st.wet);
       c.strokeStyle = PAL.ink; c.lineWidth = 1;
       const T = 16; for (let i = 0; i <= T; i++) { const yy = y0 + L - L * i / T; c.beginPath(); c.moveTo(cx - 5, yy); c.lineTo(cx + (i % 4 === 0 ? 8 : 3), yy); c.stroke(); }
       c.fillStyle = mix('cu', 'soot', 0.2); c.fillRect(cx - 14, y0 - 8, 28, 8);
@@ -9041,7 +9044,7 @@ function drawGiants(sc, ctx) {
       const ang = smr(0, 1, p) * Math.PI;            // 0 앞면 → π/2 옆면 → π 뒷면
       // 병(호박색 유리, 면의 농도로 입체)
       const gr = c.createLinearGradient(cx - W / 2, 0, cx + W / 2, 0);
-      gr.addColorStop(0, mix('amber', 'soot', 0.7)); gr.addColorStop(0.35, mix('amber', 'soot', 0.25)); gr.addColorStop(1, mix('amber', 'soot', 0.8));
+      gr.addColorStop(0, mix('brass', 'soot', 0.7)); gr.addColorStop(0.35, mix('brass', 'soot', 0.25)); gr.addColorStop(1, mix('brass', 'soot', 0.8));
       c.fillStyle = gr; c.beginPath();
       c.moveTo(cx - W / 2, by); c.lineTo(cx - W / 2, by - H * 0.62); c.quadraticCurveTo(cx - W / 2, by - H * 0.72, cx - W * 0.16, by - H * 0.8);
       c.lineTo(cx - W * 0.14, by - H); c.lineTo(cx + W * 0.14, by - H); c.lineTo(cx + W * 0.16, by - H * 0.8);

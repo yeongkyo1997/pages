@@ -101,9 +101,9 @@
       // 판(먹빛 석판)과 호박빛 테
       c.fillStyle = mix('ink', 'soot', 0.45); c.fillRect(-BW / 2, -BH / 2, BW, BH);
       if (g.s > 30) macro(g, sc);
-      c.strokeStyle = mix('amber', 'soot', 0.55); lw(g, Math.max(3, 0.0016 * g.k)); c.strokeRect(-BW / 2, -BH / 2, BW, BH);
+      c.strokeStyle = mix('brass', 'soot', 0.55); lw(g, Math.max(3, 0.0016 * g.k)); c.strokeRect(-BW / 2, -BH / 2, BW, BH);
       // 받침, 분필, 지우개
-      rect(g, -BW / 2 - 0.002, BH / 2 + 0.0015, BW + 0.004, 0.0035, mix('amber', 'soot', 0.55));
+      rect(g, -BW / 2 - 0.002, BH / 2 + 0.0015, BW + 0.004, 0.0035, mix('brass', 'soot', 0.55));
       rect(g, -0.02, BH / 2 + 0.0008, 0.009, 0.0011, PAL.paper); rect(g, -0.008, BH / 2 + 0.0008, 0.006, 0.0011, rgba('paper', 0.8));
       rect(g, BW * 0.28, BH / 2 - 0.0004, 0.013, 0.0024, PAL.ink); rect(g, BW * 0.28, BH / 2 + 0.0012, 0.013, 0.0008, CHALK);
       // 받침에 쌓인 가루(써진 줄 수만큼)
@@ -134,14 +134,14 @@
       const gx = -BW / 2 + BW * inv(0.78, 0.94, sc.pMax);
       if (gx > -BW / 2) {
         c.save(); c.beginPath(); c.rect(-BW / 2, -BH / 2, gx + BW / 2, BH); c.clip();
-        c.fillStyle = rgba('amber', 0.07); c.fillRect(-BW / 2, -BH / 2, BW, BH);
+        c.fillStyle = rgba('brass', 0.07); c.fillRect(-BW / 2, -BH / 2, BW, BH);
         for (let i = 0; i < 7; i++) { const xx = -BW / 2 + i * BW / 6; c.fillStyle = rgba('paper', 0.05); c.beginPath(); c.moveTo(xx, -BH / 2); c.lineTo(xx + 0.006, -BH / 2); c.lineTo(xx + 0.006 - 0.02, BH / 2); c.lineTo(xx - 0.02, BH / 2); c.fill(); }
         c.restore();
       }
       if (p > 0.76 && p < 0.99) {
         const bx = lerp(-BW / 2 - 0.006, BW / 2 + 0.002, inv(0.78, 0.94, p));
-        rect(g, bx - 0.0015, -BH / 2 - 0.002, 0.004, BH + 0.004, mix('amber', 'soot', 0.4));
-        rect(g, bx + 0.0025, -0.004, 0.022, 0.008, mix('amber', 'ink', 0.3));
+        rect(g, bx - 0.0015, -BH / 2 - 0.002, 0.004, BH + 0.004, mix('brass', 'soot', 0.4));
+        rect(g, bx + 0.0025, -0.004, 0.022, 0.008, mix('brass', 'ink', 0.3));
         c.strokeStyle = rgba('paper', 0.25); lw(g, 1); for (let i = 0; i < 10; i++) { const yy = -BH / 2 + BH * i / 9; c.beginPath(); c.moveTo(bx - 0.0015, yy); c.lineTo(bx + 0.0025, yy); c.stroke(); }
       }
     },

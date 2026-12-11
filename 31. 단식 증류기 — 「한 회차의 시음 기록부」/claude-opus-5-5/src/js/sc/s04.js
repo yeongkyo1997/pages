@@ -87,8 +87,8 @@
         const x = P[t * 3] * a, y = FLOOR - rd - P[t * 3 + 1] * a;
         if (x + rd < g.x0 || x - rd > g.x1 || y + rd < g.y0 || y - rd > g.y1) continue;
         const z = P[t * 3 + 2] / zMax;
-        circ(g, x, y, rd, mix('amber', 'soot', 0.42 - 0.3 * (z + 1) / 2));
-        if (rpx > 2.5) { const gr = c.createRadialGradient(x - rd * 0.35, y - rd * 0.4, rd * 0.05, x, y, rd); gr.addColorStop(0, rgba('paper', 0.55)); gr.addColorStop(0.35, rgba('amber', 0.25)); gr.addColorStop(1, rgba('soot', 0.35)); c.fillStyle = gr; c.beginPath(); c.arc(x, y, rd, 0, TAU); c.fill(); }
+        circ(g, x, y, rd, mix('brass', 'soot', 0.42 - 0.3 * (z + 1) / 2));
+        if (rpx > 2.5) { const gr = c.createRadialGradient(x - rd * 0.35, y - rd * 0.4, rd * 0.05, x, y, rd); gr.addColorStop(0, rgba('paper', 0.55)); gr.addColorStop(0.35, rgba('brass', 0.25)); gr.addColorStop(1, rgba('soot', 0.35)); c.fillStyle = gr; c.beginPath(); c.arc(x, y, rd, 0, TAU); c.fill(); }
         if (rpx > 5) circ(g, x - rd * 0.34, y - rd * 0.4, rd * 0.16, rgba('paper', 0.9));
       }
       c.restore(); return;
@@ -104,7 +104,7 @@
     if (bx1 <= bx0 || by1 <= by0) return;
     const o = buf.im.data, zb = buf.z;
     for (let y = by0; y < by1; y++) { const r0 = y * W; zb.fill(-1e9, r0 + bx0, r0 + bx1); o.fill(0, (r0 + bx0) * 4, (r0 + bx1) * 4); }
-    const rr = Math.max(0.75, rpx / S), r2 = rr * rr, ir = Math.ceil(rr), AM = RGB.amber, rz = rd / a;
+    const rr = Math.max(0.75, rpx / S), r2 = rr * rr, ir = Math.ceil(rr), AM = RGB.brass, rz = rd / a;
     for (let t = 0; t < n; t++) {
       if (DD[t] < cull) continue;
       const z = P[t * 3 + 2]; if (z < -2.5) continue;
@@ -243,7 +243,7 @@
       // 발효조 줄(원경): 나무 통과 쇠테
       for (let i = 0; i < 5; i++) {
         const x = -1.35 + i * 0.62 + (i > 1 ? 0.5 : 0); if (Math.abs(x) < 0.5) continue;
-        rect(g, x, -0.42, 0.34, 0.76, mix('amber', 'soot', 0.84));
+        rect(g, x, -0.42, 0.34, 0.76, mix('brass', 'soot', 0.84));
         for (let h = 0; h < 4; h++) rect(g, x - 0.005, -0.36 + h * 0.2, 0.35, 0.012, mix('ink', 'soot', 0.3));
       }
       rect(g, -2, 0.335, 4, 1, mix('ink', 'soot', 0.2));
@@ -280,7 +280,7 @@
       const lin = smr(0.665, 0.705, p);
       line(g, SG.x, SG.yb, -rIn(SG.yb) - WALL, SG.yb, pipe, 4); line(g, SG.x, SG.yt - 0.008, -rIn(SG.yt - 0.008) - WALL, SG.yt - 0.008, pipe, 4);
       rect(g, SG.x - SG.w / 2, SG.yt - 0.014, SG.w, SG.yb - SG.yt + 0.028, rgba('paper', 0.08)); srect(g, SG.x - SG.w / 2, SG.yt - 0.014, SG.w, SG.yb - SG.yt + 0.028, rgba('paper', 0.6), 1.5);
-      rect(g, SG.x - 0.004, SG.yt - 0.008, 0.008, SG.yb - SG.yt + 0.016, mix('paper', 'amber', 0.12));
+      rect(g, SG.x - 0.004, SG.yt - 0.008, 0.008, SG.yb - SG.yt + 0.016, mix('paper', 'brass', 0.12));
       const yOf = (v) => lerp(SG.yb - (SG.yb - SG.yt) * (v <= 1 ? 0 : Math.log10(v) / Math.max(1, EMAX)), SG.yb - (SG.yb - SG.yt) * v / (V6 || 1), lin);
       if (V6) {
         for (let e = 0; e <= EMAX; e++) { const y = yOf(Math.pow(10, e)); line(g, SG.x - 0.004, y, SG.x + 0.002, y, PAL.ink, 1.5); if (1 - lin > 0.05) wpow(g, e, SG.x - SG.w / 2 - 0.003, y + 0.002, 0.0062, F.mono, rgba('paper', 0.9 * (1 - lin)), 'right'); }
@@ -290,8 +290,8 @@
       const N = nAt(p), melt = V6 ? smr(0.61, 0.64, p) : 0;
       const boil = smr(0.79, 0.84, p) + Math.max(0, g.th('receiver') - 1), out = V7 && V6 ? Math.min(V7, V6) * boil : 0;
       const tokIn = V6 ? V6 * (melt + Math.max(0, g.th('charge') - 1) + 0.15 * mv * melt) : 0, yL = levelOf((tokIn - out) * VOL1);
-      if (melt > 0) liquid(g, yL, boil > 0 ? mix('amber', 'ink', 0.2 + 0.35 * boil, 0.92) : mix('amber', 'paper', 0.18, 0.9));
-      line(g, -rIn(CHARGE), CHARGE, rIn(CHARGE), CHARGE, rgba('amber', 0.9), 2);
+      if (melt > 0) liquid(g, yL, boil > 0 ? mix('brass', 'ink', 0.2 + 0.35 * boil, 0.92) : mix('brass', 'paper', 0.18, 0.9));
+      line(g, -rIn(CHARGE), CHARGE, rIn(CHARGE), CHARGE, rgba('brass', 0.9), 2);
       // 지금 든 양(눈금 위의 구리 선)
       if (V6) { const y = yOf(Math.max(1, melt > 0 ? tokIn - out : N)); line(g, SG.x - SG.w / 2, y, SG.x + SG.w / 2, y, PAL.cu, 3); }
       // ⑤ 더미(0.165-0.64): 꼭지에서 방울이 떨어져 쌓인다
@@ -300,12 +300,12 @@
         heap(g, N, 1 - melt);
         if (p > 0.22 && p < 0.6) {      // 꼭지에서 더미 꼭대기까지 떨어지는 방울 줄
           const rd = RD * Math.cbrt(tpdOf(N)), top = FLOOR - hr, len = top - TAP;
-          for (let i = 0; i < 9; i++) { const f = (i / 9 + p * 40) % 1, y = TAP + len * f * f; if (y > g.y0 - rd && y < g.y1 + rd) circ(g, 0, y, rd, mix('amber', 'paper', 0.3, 0.85)); }
+          for (let i = 0; i < 9; i++) { const f = (i / 9 + p * 40) % 1, y = TAP + len * f * f; if (y > g.y0 - rd && y < g.y1 + rd) circ(g, 0, y, rd, mix('brass', 'paper', 0.3, 0.85)); }
         }
         const e = eAt(p); for (const [ev, , kind] of VESSEL) { const d = Math.abs(e - ev); if (d < 0.5 && p > 0.22 && p < 0.6) vessel(g, kind, heapR(Math.pow(10, ev)), 1 - smr(0.3, 0.5, d)); }
       }
       // ⑥ 접사: 첫 방울(0.11-0.165 낙하, 이후 더미의 첫 방울)
-      if (p > 0.1 && p < 0.165) { const f = smr(0.11, 0.165, p), y = lerp(FLOOR - 0.012, FLOOR - RD, f * f); drop(g, 0, y, RD, 0.7 * (1 - f), rgba('amber', 0.55)); }
+      if (p > 0.1 && p < 0.165) { const f = smr(0.11, 0.165, p), y = lerp(FLOOR - 0.012, FLOOR - RD, f * f); drop(g, 0, y, RD, 0.7 * (1 - f), rgba('brass', 0.55)); }
       if (p > 0.16 && p < 0.23) { const f = (p - 0.16) / 0.07; scirc(g, 0, FLOOR, RD * (1.2 + f * 2.5), rgba('paper', 0.4 * (1 - f)), 1.2, Math.PI, TAU); }
       // ⑦ 끓임: 기포, 증기, 거품(H = H0 × (1 + 4 × max(0, V ÷ Vc − 1)), 목 높이를 넘을 때만 라인 암으로)
       if (p > 0.77 && melt >= 1) {
@@ -324,18 +324,18 @@
       // ⑧ 같은 단면의 두 기둥(0.655부터): 높이 비 = 6번 ÷ 7번
       const show = smr(0.655, 0.69, p), f7 = V7 && RATIO ? smr(0.79, 0.84, p) + Math.max(0, g.th('receiver') - 1) : 0;
       rect(g, COL.xa - 0.022, COL.base, COL.xb - COL.xa + 0.044, 0.006, mix('ink', 'paper', 0.25));
-      if (V7 && RATIO) glassCyl(g, COL.xb - COL.w / 2, COL.base - COL.HG, COL.w, COL.HG, { level: COL.H / RATIO * f7 / COL.HG, col: rgba('amber', 0.85), a: 0.65 });
+      if (V7 && RATIO) glassCyl(g, COL.xb - COL.w / 2, COL.base - COL.HG, COL.w, COL.HG, { level: COL.H / RATIO * f7 / COL.HG, col: rgba('brass', 0.85), a: 0.65 });
       else { c.setLineDash([pw(g, 4), pw(g, 4)]); srect(g, COL.xb - COL.w / 2, COL.base - COL.HG, COL.w, COL.HG, CHALK, 1); c.setLineDash([]); }
       if (show > 0 && V6) {
         c.save(); c.globalAlpha = show;
         const lv = COL.H * (1 + 0.15 * mv) - (RATIO ? COL.H / RATIO * f7 : 0);
-        glassCyl(g, COL.xa - COL.w / 2, COL.base - COL.HG, COL.w, COL.HG, { level: lv / COL.HG, col: f7 > 0 ? mix('amber', 'ink', 0.2 + 0.35 * f7, 0.9) : mix('amber', 'paper', 0.18, 0.9), a: 0.65 });
-        line(g, COL.xa - COL.w / 2 - 0.003, COL.base - COL.H, COL.xa + COL.w / 2 + 0.003, COL.base - COL.H, rgba('amber', 0.95), 2);
+        glassCyl(g, COL.xa - COL.w / 2, COL.base - COL.HG, COL.w, COL.HG, { level: lv / COL.HG, col: f7 > 0 ? mix('brass', 'ink', 0.2 + 0.35 * f7, 0.9) : mix('brass', 'paper', 0.18, 0.9), a: 0.65 });
+        line(g, COL.xa - COL.w / 2 - 0.003, COL.base - COL.H, COL.xa + COL.w / 2 + 0.003, COL.base - COL.H, rgba('brass', 0.95), 2);
         for (let i = 0; i <= 10; i++) { const y = COL.base - COL.H * i / 10; line(g, COL.xa - COL.w / 2 - (i % 5 ? 0.002 : 0.004), y, COL.xa - COL.w / 2, y, rgba('paper', 0.75), 1); }
         c.restore();
       }
       // 끓는 동안 냉각관 끝에서 수기로
-      if (V7 && RATIO && p > 0.79 && f7 < 1) stream(g, COL.xb, py, COL.xb, COL.base - COL.H / RATIO * f7, pw(g, 2.5), rgba('amber', 0.8));
+      if (V7 && RATIO && p > 0.79 && f7 < 1) stream(g, COL.xb, py, COL.xb, COL.base - COL.H / RATIO * f7, pw(g, 2.5), rgba('brass', 0.8));
     },
     near(g, p) {
       // 접사 동안 앞 유리의 김

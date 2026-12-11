@@ -8,7 +8,7 @@
   const M = { x: 0.13, y: -0.25, w: 0.0095 };                         // 접사 자리(256×256 구리 결 격자)
   const v8 = isFilled(8) ? CELL(8).v.usd : null, c10 = isFilled(10) ? CELL(10).v : null, c26 = isFilled(26) ? CELL(26).v : null;
   const SN = ['되풀이된 말', '첫 문단의 주장', '고유 명사와 숫자', '단서와 예외', '글쓴이의 어조'];
-  const SCOL = [() => PAL.amber, () => PAL.paper, () => mix('cu', 'paper', 0.45), () => mix('paper', 'cu', 0.35), () => mix('cu', 'amber', 0.35)];
+  const SCOL = [() => BRASS, () => PAL.paper, () => mix('cu', 'paper', 0.5), () => mix('paper', 'cu', 0.2), () => PAL.cu];
   const pick = () => E.share.strand >= 0 ? E.share.strand : 4;
   // 관의 모양: 반지름 R(s), 원근 z(s), 굽음
   const Rr = (s) => 1 - 0.1 * s, zz = (s) => 1 + s, bend = (s) => Math.max(0, s - 1.8) ** 2;
@@ -20,7 +20,7 @@
   // 먹빛 실(황) 다섯: 나선으로 목을 오른다. 실이 지나는 줄이 얼룩의 씨앗
   const TH = [0, 1.3, 2.5, 3.8, 5.0];
   const angD = (a, b) => { const d = Math.abs(((a - b) % TAU + TAU) % TAU); return Math.min(d, TAU - d); };
-  const CU = RGB.cu, STL = [152, 150, 144], SUL = [24, 22, 32];
+  const CU = RGB.cu, STL = RGB.soot.map((v, i) => Math.round(v + (RGB.paper[i] - v) * 0.62)), SUL = RGB.ink.map((v, i) => Math.round(v + (RGB.soot[i] - v) * 0.5));
 
   // 빛: 원뿔 그라데이션 48칸(위 왼쪽 큰 반사, 오른쪽 아래 둘째 반사, 반대편 그늘)
   const NL = 48, LIGHT = [];
@@ -28,7 +28,7 @@
   function lightFill(c, cx, cy, aH, aS, warm) {
     if (!c.createConicGradient) return null;
     const cg = c.createConicGradient(0, cx, cy);
-    for (let k = 0; k <= NL; k++) { const v = LIGHT[k]; cg.addColorStop(k / NL, v >= 0 ? (warm ? `rgba(255,226,190,${(v * aH).toFixed(3)})` : `rgba(238,240,238,${(v * aH).toFixed(3)})`) : `rgba(16,11,8,${(-v * aS).toFixed(3)})`); }
+    for (let k = 0; k <= NL; k++) { const v = LIGHT[k]; cg.addColorStop(k / NL, v >= 0 ? rgba('paper', +(v * aH * (warm ? 1 : 0.85)).toFixed(3)) : rgba('soot', +(-v * aS).toFixed(3))); }
     return cg;
   }
 
@@ -74,12 +74,12 @@
       }
       c.fillStyle = col; c.fill();
     };
-    pass(1.45, 'rgba(112,56,72,0.22)'); pass(1, `rgb(${SUL})`); pass(0.55, 'rgba(52,62,104,0.55)', true);
+    pass(1.45, mix('cu', 'ink', 0.6, 0.22)); pass(1, `rgb(${SUL})`); pass(0.55, rgba('paper', 0.16), true);
   }
   // 관 안쪽 벽: 먼 띠부터. 얼룩은 세 띠 늦게 얹어 가까운 벽이 덮되 띠 경계에서 잘리지 않게 한다
   function tunnel(g, p, steel) {
     const c = g.c, G = grid(), { NI, s } = G, base = steel ? STL : CU;
-    const qe = ring(S1); circ(g, qe.x, qe.y, qe.r * 1.05, 'rgb(14,10,8)');
+    const qe = ring(S1); circ(g, qe.x, qe.y, qe.r * 1.05, PAL.soot);
     const col = [], dkA = [];
     for (let i = 0; i <= NI; i++) {
       const L = 0.26 + 0.74 * Math.exp(-s[i] / 2.2), dk = steel ? 0 : 0.78 * Math.pow(theta(s[i], p), 1.4);
@@ -106,13 +106,13 @@
       const a = steel ? 0.7 : clamp(1 - 1.7 * theta(o.s, p)); if (a <= 0.02) continue;
       const [x, y] = at(o.s, o.ph, 0.99), r = RT / zz(o.s) * 0.022 * o.z;
       if (x + r < g.x0 || x - r > g.x1 || y + r < g.y0 || y - r > g.y1) continue;
-      c.globalAlpha = a * 0.8; c.strokeStyle = 'rgba(255,244,222,0.85)'; c.lineWidth = r * 0.1;
+      c.globalAlpha = a * 0.8; c.strokeStyle = rgba('paper', 0.85); c.lineWidth = r * 0.1;
       c.beginPath(); c.moveTo(x - r, y); c.lineTo(x + r, y); c.moveTo(x, y - r * 0.7); c.lineTo(x, y + r * 0.7); c.stroke();
-      circ(g, x, y, r * 0.12, 'rgba(255,250,236,0.9)');
+      circ(g, x, y, r * 0.12, rgba('paper', 0.9));
     }
     c.restore();
     // 구리 두께 눈금(벽 한쪽의 놋쇠 띠)
-    c.fillStyle = mix('amber', 'soot', 0.25);
+    c.fillStyle = mix('brass', 'soot', 0.25);
     c.beginPath(); for (let k = 0; k <= 24; k++) { const [x, y] = at(0.04 + 2.1 * k / 24, 0.3); k ? c.lineTo(x, y) : c.moveTo(x, y); } for (let k = 24; k >= 0; k--) { const [x, y] = at(0.04 + 2.1 * k / 24, 0.42); c.lineTo(x, y); } c.closePath(); c.fill();
     c.strokeStyle = PAL.ink; c.lineWidth = g.px * 1.2; c.beginPath(); for (let k = 0; k <= 21; k++) { const ss = 0.04 + 0.1 * k, [xa, ya] = at(ss, 0.3), [xb, yb] = at(ss, k % 5 ? 0.34 : 0.4); c.moveTo(xa, ya); c.lineTo(xb, yb); } c.stroke();
   }
@@ -135,7 +135,7 @@
       for (let j = 1; j <= 90; j++) { const s = 0.05 + (S1 - 0.35) * j / 90, q = at(s, ph0 + 1.4 * s + 0.7 * p, 0.84); c.lineWidth = RT / zz(s) * 0.0035; c.beginPath(); c.moveTo(prev[0], prev[1]); c.lineTo(q[0], q[1]); c.stroke(); prev = q; }
       c.globalAlpha = 1;
       const sp = smr(0.15, 0.6, p);
-      if (sp > 0) for (let j = 2; j < 40; j += 3) { const s = 0.05 + 2.6 * j / 40, [x, y] = at(s, ph0 + 1.4 * s + 0.2, 0.995); circ(g, x, y, RT / zz(s) * 0.012 * sp, mix(i === 0 ? 'amber' : 'cu', 'paper', 0.25, 0.5)); }
+      if (sp > 0) for (let j = 2; j < 40; j += 3) { const s = 0.05 + 2.6 * j / 40, [x, y] = at(s, ph0 + 1.4 * s + 0.2, 0.995); circ(g, x, y, RT / zz(s) * 0.012 * sp, mix(i === 0 ? 'brass' : 'cu', 'paper', 0.25, 0.5)); }
     }
     c.restore();
   }
@@ -180,9 +180,9 @@
         const t = X.T[i];
         if (!steel && t <= T) {
           const age = T - t, band = 0.5 + 0.5 * Math.cos(t * 150), e = X.EM[i] - 0.5;
-          if (age < 0.008) { r = 196; gg = 112; b = 70; }
-          else { r = SUL[0] + 6 + 44 * e + 7 * band; gg = SUL[1] + 6 + 48 * e + 7 * band; b = SUL[2] + 10 + 76 * e + 14 * band; if (e > 0.22) { r += 16; gg += 20; b += 38; } }
-        } else if (!steel && t <= T + 0.03) { const k = (t - T) / 0.03; r = r * (0.55 + 0.45 * k) + 50 * (1 - k); gg *= 0.5 + 0.5 * k; b = b * (0.6 + 0.4 * k) + 40 * (1 - k); }   // 결정 둘레의 보랏빛 변색
+          if (age < 0.008) { r = RGB.brass[0]; gg = RGB.brass[1]; b = RGB.brass[2]; }
+          else { const q = 6 + 46 * e + 8 * band + (e > 0.22 ? 18 : 0); r = SUL[0] + q; gg = SUL[1] + q * 0.96; b = SUL[2] + q * 0.88; }
+        } else if (!steel && t <= T + 0.03) { const m = 0.5 * (1 - (t - T) / 0.03); r += (RGB.ink[0] - r) * m; gg += (RGB.ink[1] - gg) * m; b += (RGB.ink[2] - b) * m; }   // 결정 둘레의 먹빛 변색
         const e4 = Math.min(x, y, N - 1 - x, N - 1 - y) / 26, k4 = i * 4;
         d[k4] = r; d[k4 + 1] = gg; d[k4 + 2] = b; d[k4 + 3] = 255 * Math.min(1, e4);
       }
@@ -218,7 +218,7 @@
     const on = smr(0.78, 0.86, p); if (on <= 0) return;
     const c = g.c, L = lay(), U = L.U, x0 = L.x0, x1 = x0 + 10 * U, y0 = L.y0, y1 = y0 + SH, fs = Math.max(0.014, 11 * g.px);
     c.save(); c.globalAlpha = on;
-    if (E.share.steel) { const sg = c.createLinearGradient(x0, 0, x1, 0); sg.addColorStop(0, '#6f6d68'); sg.addColorStop(0.45, '#bab8b2'); sg.addColorStop(1, '#5b5955'); c.fillStyle = sg; } else c.fillStyle = cuGrad(g, x0, x1, 0.1);
+    if (E.share.steel) { const sg = c.createLinearGradient(x0, 0, x1, 0); sg.addColorStop(0, mix('soot', 'paper', 0.42)); sg.addColorStop(0.45, mix('soot', 'paper', 0.78)); sg.addColorStop(1, mix('soot', 'paper', 0.34)); c.fillStyle = sg; } else c.fillStyle = cuGrad(g, x0, x1, 0.1);
     c.fillRect(x0, y0, x1 - x0, y1 - y0);
     c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip(); c.strokeStyle = rgba('soot', 0.25); lw(g, 1); c.beginPath(); for (let k = -10; k < 70; k++) { c.moveTo(x0 + k * 0.012, y0); c.lineTo(x0 + k * 0.012 - (y1 - y0), y1); } c.stroke(); c.restore();
     rect(g, x0, y0, 0.007, y1 - y0, mix('ink', 'soot', 0.4));                        // 안쪽 면(증기가 닿는 쪽)에 앉은 얼룩
@@ -244,7 +244,7 @@
     if (c26 && pb > 0) {
       for (const b of PB) {
         const len = c26[b.n] * U * pb, n = c26[b.m], y = y0 + b.d;
-        rect(g, x0, y - b.h / 2, len, b.h, mix('amber', 'paper', b.n === 'w5' ? 0.1 : 0.4, 0.94));
+        rect(g, x0, y - b.h / 2, len, b.h, mix('brass', 'paper', b.n === 'w5' ? 0.1 : 0.4, 0.94));
         c.strokeStyle = PAL.ink; lw(g, 0.8); c.beginPath(); for (let k = 1; k <= n; k++) { const x = x0 + c26[b.n] * U * k / n; if (x > x0 + len) break; c.moveTo(x, y - b.h / 2); c.lineTo(x, y + (k % 5 ? 0 : b.h / 2)); } c.stroke();
       }
       if (pb > 0.95) tag('26번', x0 + c26.w60 * U + 0.008, y0 + (PB[0].d + PB[1].d) / 2);

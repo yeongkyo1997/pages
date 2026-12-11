@@ -60,8 +60,8 @@
     c.restore(); g.world();
   }
 
-  const brass = (c, x0, y0, x1, y1) => { const gr = c.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, mix('amber', 'soot', 0.6)); gr.addColorStop(0.28, mix('amber', 'paper', 0.28)); gr.addColorStop(0.5, mix('amber', 'cu', 0.3)); gr.addColorStop(1, mix('amber', 'soot', 0.62)); return gr; };
-  function rivet(c, x, y, r) { c.fillStyle = mix('amber', 'soot', 0.45); c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.fillStyle = rgba('paper', 0.55); c.beginPath(); c.arc(x - r * 0.3, y - r * 0.3, r * 0.35, 0, TAU); c.fill(); }
+  const brass = (c, x0, y0, x1, y1) => { const gr = c.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, mix('brass', 'soot', 0.6)); gr.addColorStop(0.28, mix('brass', 'paper', 0.28)); gr.addColorStop(0.5, mix('brass', 'cu', 0.3)); gr.addColorStop(1, mix('brass', 'soot', 0.62)); return gr; };
+  function rivet(c, x, y, r) { c.fillStyle = mix('brass', 'soot', 0.45); c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.fillStyle = rgba('paper', 0.55); c.beginPath(); c.arc(x - r * 0.3, y - r * 0.3, r * 0.35, 0, TAU); c.fill(); }
 
   // 덮개: 두꺼운 유리, 놋쇠 살 넷, 테, 아래 가로대의 걸쇠와 자물쇠
   function lid(g, G) {
@@ -70,7 +70,7 @@
     c.save(); g.screen(); c.globalAlpha = 1 - G.thr;
     c.translate(W / 2, G.H / 2); c.scale(G.m, G.m); c.translate(-W / 2, -G.H / 2);
     // 유리: 엷은 푸른 기, 판 가장자리 두께, 비스듬한 빛줄기
-    c.fillStyle = 'rgba(196, 214, 204, 0.07)'; c.fillRect(0, top, W, h);
+    c.fillStyle = rgba('paper', 0.07); c.fillRect(0, top, W, h);
     const edges = [0, ...G.bars, W];
     for (let j = 0; j < edges.length - 1; j++) {
       const a = edges[j] + (j ? G.bar / 2 : G.stile), b = edges[j + 1] - (j < edges.length - 2 ? G.bar / 2 : G.stile), e = Math.min(22, (b - a) * 0.2);
@@ -97,7 +97,7 @@
     // 띠쇠(경첩 받침)
     c.fillStyle = brass(c, cx - 2.2 * u, 0, cx + 2.2 * u, 0); c.fillRect(cx - 2.2 * u, hy - 4 * u, 4.4 * u, 3.2 * u); rivet(c, cx - 1.2 * u, hy - 2.4 * u, 0.5 * u); rivet(c, cx + 1.2 * u, hy - 2.4 * u, 0.5 * u);
     // 고리(가로대에 박힌 놋쇠 고리)
-    c.strokeStyle = mix('amber', 'soot', 0.25); c.lineWidth = 0.9 * u; c.beginPath(); c.ellipse(cx, ry - 2.6 * u, 1.2 * u, 1.6 * u, 0, Math.PI, TAU); c.stroke();
+    c.strokeStyle = mix('brass', 'soot', 0.25); c.lineWidth = 0.9 * u; c.beginPath(); c.ellipse(cx, ry - 2.6 * u, 1.2 * u, 1.6 * u, 0, Math.PI, TAU); c.stroke();
     // 걸쇠 판: 열림(위로 젖힘) → 닫힘(아래로), 스프링 초과는 조금 더 내려갔다 돌아온다
     const ang = -2.5 * (1 - th);
     c.save(); c.translate(cx, hy - 0.8 * u); c.rotate(ang);

@@ -120,13 +120,13 @@
       for (let i = 1; i < 3; i++) line(g, 0.42 + 0.2 * i / 3, -0.46, 0.42 + 0.2 * i / 3, -0.18, PAL.ink, 3);
       const gr = c.createLinearGradient(0.62, -0.4, -0.3, 0.2); gr.addColorStop(0, rgba('paper', 0.09)); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(-1.2, -0.6, 2.4, 0.7);
       // 회차 기록 칠판
-      c.fillStyle = mix('ink', 'soot', 0.4); c.fillRect(-0.64, -0.45, 0.24, 0.25); c.strokeStyle = mix('amber', 'soot', 0.55); lw(g, 4); c.strokeRect(-0.64, -0.45, 0.24, 0.25);
+      c.fillStyle = mix('ink', 'soot', 0.4); c.fillRect(-0.64, -0.45, 0.24, 0.25); c.strokeStyle = mix('brass', 'soot', 0.55); lw(g, 4); c.strokeRect(-0.64, -0.45, 0.24, 0.25);
       // 선반과 시료 병 스물여덟(계량 장부): 찬 병은 호박빛, 빈 병은 —
-      rect(g, -0.36, -0.06, 0.76, 0.008, mix('amber', 'soot', 0.6));
+      rect(g, -0.36, -0.06, 0.76, 0.008, mix('brass', 'soot', 0.6));
       D.ledger.cells.forEach((cl, j) => {
         const x = -0.34 + j * 0.026, full = cl.state === '찬 병';
         c.fillStyle = rgba('paper', 0.06); c.fillRect(x - 0.007, -0.094, 0.014, 0.034);
-        if (full) { c.fillStyle = rgba('amber', 0.55); c.fillRect(x - 0.006, -0.085, 0.012, 0.025); }
+        if (full) { c.fillStyle = rgba('brass', 0.55); c.fillRect(x - 0.006, -0.085, 0.012, 0.025); }
         c.strokeStyle = rgba('paper', 0.4); lw(g, 1); c.strokeRect(x - 0.007, -0.094, 0.014, 0.034); c.strokeRect(x - 0.0025, -0.104, 0.005, 0.01);
         if (full) { c.fillStyle = PAL.paper; c.fillRect(x - 0.0028, -0.1, 0.0056, 0.003); }
         if (g.k * 0.014 > 30) wtext(g, String(cl.n), x, -0.064, 0.004, F.mono, rgba('ink', 0.9), 'center', 'alphabetic', '700');
@@ -135,10 +135,10 @@
     mid(g, p, sc) {
       const c = g.c, st = sc.st;
       // 작업대
-      rect(g, -0.3, BY, 0.72, 0.02, mix('amber', 'soot', 0.55)); rect(g, -0.3, BY + 0.02, 0.72, 0.004, mix('amber', 'soot', 0.75));
+      rect(g, -0.3, BY, 0.72, 0.02, mix('brass', 'soot', 0.55)); rect(g, -0.3, BY + 0.02, 0.72, 0.004, mix('brass', 'soot', 0.75));
       rect(g, -0.29, BY + 0.024, 0.012, 0.2, mix('ink', 'soot', 0.3)); rect(g, 0.4, BY + 0.024, 0.012, 0.2, mix('ink', 'soot', 0.3));
       // 비중계 상자(누운 비중계: 아직 띄우지 않은 것만)
-      rect(g, -0.29, BY - 0.012, 0.05, 0.012, mix('amber', 'soot', 0.5));
+      rect(g, -0.29, BY - 0.012, 0.05, 0.012, mix('brass', 'soot', 0.5));
       let lying = 0; for (let i = 0; i < NI; i++) if (p < slot(i)[0]) lying++;
       for (let j = 0; j < lying; j++) line(g, -0.287, BY - 0.0105 + j * 0.0006, -0.243, BY - 0.0108 + j * 0.0006, rgba('paper', 0.55), 1.2);
       // 실린더 열여섯
@@ -147,7 +147,7 @@
         const [a, b] = slot(i), u = inv(a, b, p), fill = smr(0, 0.45, u);
         const lv = BY - (BY - LV) * fill;
         // 액체(호박빛) — 속도에 따라 기울고 잔상
-        glassCyl(g, x - CW / 2, CT, CW, BY - CT, { level: fill * (BY - LV) / (BY - CT), col: rgba('amber', 0.45), px: 1.4 });
+        glassCyl(g, x - CW / 2, CT, CW, BY - CT, { level: fill * (BY - LV) / (BY - CT), col: rgba('brass', 0.45), px: 1.4 });
         const it = items[i], pencil = kind(it) === 'n', empty = kind(it) === 'u';
         if (empty) { wtext(g, '—', x, LV, 0.008, F.mono, PAL.paper, 'center'); continue; }
         if (u > 0.3) {
@@ -163,7 +163,7 @@
       const vals = [D.log.cellsQueried, D.log.cellsFilled, D.log.cellsEmpty];
       MC.forEach((x, j) => {
         const t = smr(0.83 + j * 0.02, 0.88 + j * 0.02, p) * (j === 2 ? 1 : 1), H = 0.085, y0 = BY - H;
-        glassCyl(g, x - 0.009, y0, 0.018, H, { level: (vals[j] / 28) * t * 0.94, col: rgba('amber', 0.6), ticks: 28 });
+        glassCyl(g, x - 0.009, y0, 0.018, H, { level: (vals[j] / 28) * t * 0.94, col: rgba('brass', 0.6), ticks: 28 });
         line(g, x - 0.012, BY - H * 0.94, x + 0.012, BY - H * 0.94, rgba('cu', 0.9), 1.5);
         if (!vals[j] && p > 0.9) wtext(g, '0', x, BY - 0.004, 0.005, F.mono, PAL.paper, 'center');
       });

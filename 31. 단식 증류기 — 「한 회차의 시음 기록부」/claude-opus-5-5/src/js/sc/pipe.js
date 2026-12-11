@@ -55,9 +55,9 @@
       c.strokeStyle = rgba('paper', 0.3); lw(g, 1);
       for (let i = 1; i < 6; i++) { const v = -RB + 2 * RB * i / 6, l = RG * 0.5 * (1 - (v * v) / (RB * RB)); c.beginPath(); c.moveTo(-RG * 0.75, v); c.lineTo(-RG * 0.75 + l, v); c.stroke(); }
       c.restore();
-      c.strokeStyle = mix('amber', 'soot', 0.3); lw(g, 6); c.beginPath(); c.arc(0, 0, RG, 0, TAU); c.stroke();
+      c.strokeStyle = mix('brass', 'soot', 0.3); lw(g, 6); c.beginPath(); c.arc(0, 0, RG, 0, TAU); c.stroke();
       c.strokeStyle = rgba('paper', 0.5); lw(g, 1.5); c.beginPath(); c.arc(0, 0, RG * 0.94, 0, TAU); c.stroke();
-      for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; circ(g, Math.cos(a) * RG * 1.08, Math.sin(a) * RG * 1.08, pw(g, 3.5), mix('amber', 'soot', 0.35)); }
+      for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; circ(g, Math.cos(a) * RG * 1.08, Math.sin(a) * RG * 1.08, pw(g, 3.5), mix('brass', 'soot', 0.35)); }
       c.restore();
     },
     near(g, p) {
