@@ -197,13 +197,15 @@ function flowLight(y, H) {
   const alt = lerp(a[0], b[0], u), az = lerp(a[1], b[1], u);
   let pool = null; const fl = S.scenes.find((s) => s.kind === 'flow' && s.top < y + H && s.top + s.h > y);
   if (fl) pool = fl.top + fl.h / 2;
-  return { light: lightState(alt, az, null, 0), pool, flow: fl || null };
+  // 핀과 핀 사이에서는 검수원이 걷고 빛웅덩이가 바닥을 아래에서 위로 건넌다
+  const walk = prev && next ? { u, dir: S.pins.indexOf(next) % 2 ? 1 : -1 } : null;
+  return { light: lightState(alt, az, null, 0), pool, flow: fl || null, walk };
 }
 function renderFlow(y, H) {
   const V = S.V; const f = flowLight(y, H);
   CTX.setTransform(1, 0, 0, 1, 0, 0); CTX.globalAlpha = 1; CTX.globalCompositeOperation = 'source-over';
   CTX.fillStyle = PAL.stone; CTX.fillRect(0, 0, CV.width, CV.height);
-  drawFlowComp(CTX, V, f.light, y, f.pool, null);
+  drawFlowComp(CTX, V, f.light, y, f.pool, null, f.walk);
   M.light = f.light; M.flowId = f.flow ? f.flow.id : null;
   $('#floor').style.transform = 'translate3d(0,0,0)';
 }
@@ -226,6 +228,7 @@ function anchorPx(sc, name, R) {
 function visibleOn(L, p, R) { if (R && R.open < 0.6) return false; if (p < L.show[0] || p > L.show[1]) return false; if (L.cond && COND[L.cond] && !COND[L.cond]()) return false; return true; }
 function setOn(L, on) { if (L.on === on) return; L.on = on; L.e.classList.toggle('on', on); if (L.e.classList.contains('hit')) L.e.inert = !on; if (!on) L.e.style.transform = 'translate3d(-9999px,0,0)'; }
 function hideOverlay(sc) { for (const L of (sc._lbs || []).concat(sc._hits || [], sc._ctls || [])) setOn(L, false); }
+const RING8 = [[0, 1], [0, -1], [-1, 0], [1, 0], [-1, 1], [1, 1], [-1, -1], [1, -1]];
 function placeOverlay(sc, R) {
   const V = R.V, p = R.p; const placed = [];
   const top = 8;
@@ -262,6 +265,14 @@ function placeOverlay(sc, R) {
       let hit = null; for (const r of placed) if (x < r[0] + r[2] + 3 && x + w + 3 > r[0] && yy < r[1] + r[3] + 3 && yy + h + 3 > r[1]) { hit = r; break; }
       if (!hit) { clear = true; break; }
       const down = hit[1] + hit[3] + 4; if (down + h <= bottom) yy = down; else { const up = hit[1] - h - 4; if (up >= top) yy = up; else { x = hit[0] + hit[2] + 6 + w <= V.W ? hit[0] + hit[2] + 6 : Math.max(4, hit[0] - w - 6); } }
+    }
+    if (!clear) { // 위아래로만 밀다 막히면 처음 자리 둘레를 가까운 데부터 찾아본다
+      const bx = clamp(it.x, 4, Math.max(4, V.W - w - 4)), by = clamp(it.y, top, Math.max(top, bottom - h));
+      search: for (let k = 1; k <= 12; k++) for (const [ux, uy] of RING8) {
+        const X = clamp(bx + ux * k * 26, 4, Math.max(4, V.W - w - 4)), Y = clamp(by + uy * k * 18, top, Math.max(top, bottom - h));
+        let ok = true; for (const r of placed) if (X < r[0] + r[2] + 3 && X + w + 3 > r[0] && Y < r[1] + r[3] + 3 && Y + h + 3 > r[1]) { ok = false; break; }
+        if (ok) { x = X; yy = Y; clear = true; break search; }
+      }
     }
     if (!clear && !it.ctl && L.a !== 'main') { setOn(L, false); continue; }
     setOn(L, true); L.e.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + yy.toFixed(1) + 'px,0)'; placed.push([x, yy, w, h]);

@@ -184,11 +184,25 @@ function drawWindow(ctx, R, opt = {}) {
       const nb = c.bub.length / 3;
       ctx.save(); ctx.clip(c.path);
       if (s > 2.2 * 0.9 * V.H) {
-        ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 0.0009;
+        ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = Math.min(0.0009, 2.5 / s);
         for (let k = 0; k < 7; k++) {
           ctx.beginPath(); const yy = c.bb[1] + ((k + 0.5) / 7) * (c.bb[3] - c.bb[1]);
           for (let xx = c.bb[0]; xx <= c.bb[2] + 0.004; xx += 0.002) { const y2 = yy + Math.sin(xx * 160 + c.grain + k) * 0.0022 + Math.sin(xx * 47 + c.grain * 2) * 0.004; if (xx === c.bb[0]) ctx.moveTo(xx, y2); else ctx.lineTo(xx, y2); }
           ctx.stroke();
+        }
+        // 결(B4): 표면의 잔물결. 줄 간격 0.0006은 월드에 고정, 위상은 셀 번호와 줄 번호의 해시
+        const fine = clamp((s * 0.0006 - 12) / 30, 0, 1);
+        if (fine > 0) {
+          const xa = Math.max(c.bb[0], vb[0]), xb = Math.min(c.bb[2], vb[2]), ya = Math.max(c.bb[1], vb[1]), yb = Math.min(c.bb[3], vb[3]);
+          const sp = 0.0006, j0 = Math.floor(ya / sp) - 1, j1 = Math.ceil(yb / sp) + 1, dx = 6 / s;
+          if (xb > xa && j1 - j0 < 240) {
+            ctx.strokeStyle = `rgba(255,255,255,${(0.07 * fine).toFixed(3)})`; ctx.lineWidth = 1.2 / s; ctx.beginPath();
+            for (let j = j0; j <= j1; j++) {
+              const ph = h01(c.i * 977 + j, 61) * TAU + c.grain, amp = sp * (0.2 + 0.3 * h01(c.i + j * 13, 67));
+              for (let xx = xa - dx; xx <= xb + dx; xx += dx) { const y2 = j * sp + Math.sin(xx * 9000 + ph) * amp + Math.sin(xx * 2300 + ph * 2) * amp * 0.8; if (xx === xa - dx) ctx.moveTo(xx, y2); else ctx.lineTo(xx, y2); }
+            }
+            ctx.stroke();
+          }
         }
       }
       for (let k = 0; k < nb; k++) {
@@ -207,7 +221,10 @@ function drawWindow(ctx, R, opt = {}) {
   ctx.lineJoin = 'round';
   ctx.strokeStyle = PAL.lead; ctx.lineWidth = lw;
   for (const c of vis) ctx.stroke(c.path);
-  ctx.strokeStyle = `rgba(230,224,212,${opt.hiA || 0.34})`; ctx.lineWidth = 1 / s;
+  // 접사: 납 띠의 단면(어두운 가장자리, 둥근 날개 양 끝의 하이라이트, 납작한 윗면)
+  const came = lw * s > 24;
+  if (came) cameFace(ctx, vis.map((c) => c.path), lw, s);
+  ctx.strokeStyle = `rgba(230,224,212,${(opt.hiA || 0.34) * (came ? 0.35 : 1)})`; ctx.lineWidth = 1 / s;
   for (const c of vis) ctx.stroke(c.path);
   // 납땜 자리
   if (s > 1.4 * 0.9 * V.H) {
@@ -228,7 +245,17 @@ function drawWindow(ctx, R, opt = {}) {
   for (const y of WORLD.SADDLE) { ctx.moveTo(-0.32, y); ctx.lineTo(0.32, y); }
   ctx.stroke(); ctx.restore();
   ctx.strokeStyle = PAL.lead; ctx.lineWidth = BORDERW(V); ctx.stroke(ARCH_PATH);
-  ctx.strokeStyle = 'rgba(230,224,212,0.3)'; ctx.lineWidth = 1 / s; ctx.stroke(ARCH_PATH);
+  if (BORDERW(V) * s > 24) cameFace(ctx, [ARCH_PATH], BORDERW(V), s);
+  else { ctx.strokeStyle = 'rgba(230,224,212,0.3)'; ctx.lineWidth = 1 / s; ctx.stroke(ARCH_PATH); }
+}
+// 납 띠 단면: 같은 경로를 폭을 줄여 가며 겹쳐 그린다(층마다 모든 경로를 먼저 그려 이음 자리가 자연스럽게 섞인다)
+function cameFace(ctx, paths, w, s) {
+  const e = 1.6 / s;
+  const pass = (col, lw) => { ctx.strokeStyle = col; ctx.lineWidth = lw; for (const p of paths) ctx.stroke(p); };
+  pass('rgba(230,224,212,0.24)', w * 0.8);
+  pass(PAL.stone, w * 0.8 - 2 * e);
+  pass('rgba(230,224,212,0.05)', w * 0.34);
+  pass('rgba(14,13,16,0.6)', Math.max(1 / s, w * 0.04));
 }
 
 // ----- 웅덩이: 창 네 꼭짓점의 바닥 대응으로 호모그래피를 풀고 셀 꼭짓점을 옮긴다 -----
@@ -404,16 +431,16 @@ function drawShade(ctx, R, ang, front, pen, dark) {
 function shadeWorld(R, fn) { return (x, y) => { const s = w2s(R, 'm', x, y); return fn(s[0], s[1]); }; }
 
 // ----- 흐름 배치: 위 창 구역, 가운데 포석(문서와 함께 흐름) 위의 빛웅덩이 -----
-function drawPaving(ctx, V, y0, y1, offset, light) {
+function drawPaving(ctx, V, y0, y1, offset, light, xoff = 0) {
   if (y1 <= y0) return;
   const d = V.dpr; ctx.setTransform(d, 0, 0, d, 0, 0);
   ctx.save(); ctx.beginPath(); ctx.rect(0, y0, V.W, y1 - y0); ctx.clip();
   const rowH = V.mobile ? 46 : 70;
   const r0 = Math.floor((y0 + offset) / rowH) - 1, r1 = Math.ceil((y1 + offset) / rowH) + 1;
-  const b = 0.5 + 0.6 * light.bright;
+  const b = 0.74 + 0.42 * light.bright; // 밤에도 포석의 결이 남아 바닥이 흐르는 것이 보이게
   for (let r = r0; r <= r1; r++) {
-    const yy = r * rowH - offset; let x = -h01(r, 41) * 120, k = 0;
-    while (x < V.W && k < 60) {
+    const yy = r * rowH - offset; let x = -h01(r, 41) * 120 - 900 + xoff, k = 0; // 걸음에 따라 옆으로 밀려도 돌의 차례는 그대로
+    while (x < V.W && k < 90) {
       const w = (V.mobile ? 70 : 110) + h01(r * 977 + k, 43) * (V.mobile ? 80 : 130);
       const tone = 0.82 + h01(r * 131 + k * 7, 47) * 0.32;
       ctx.fillStyle = rgbStr(mixLin(STONE_LIN, mulLin(STONE_LIN, light.tint), 0.5), b * tone);
@@ -421,39 +448,54 @@ function drawPaving(ctx, V, y0, y1, offset, light) {
       x += w; k++;
     }
   }
-  ctx.fillStyle = 'rgba(14,13,16,0.6)';
+  ctx.fillStyle = 'rgba(14,13,16,0.85)';
   for (let r = r0; r <= r1; r++) ctx.fillRect(0, r * rowH - offset - 1, V.W, 2);
+  ctx.fillStyle = 'rgba(230,224,212,0.035)'; // 줄눈 아래 돌 모서리에 남는 옅은 빛
+  for (let r = r0; r <= r1; r++) ctx.fillRect(0, r * rowH - offset + 1, V.W, 1);
   ctx.restore();
 }
-function drawFlowPool(ctx, V, light, y, k, alpha) {
+function drawFlowPool(ctx, V, light, y, k, alpha, xoff = 0, clipTop = 0) {
   const L = light.L; if (L[1] < 0.004 || L[2] < 0.01) return;
   const d = V.dpr; ctx.setTransform(d, 0, 0, d, 0, 0);
-  const inten = light.direct * (0.45 + 0.75 * light.bright);
+  const inten = light.direct * (0.45 + 0.75 * light.bright); if (inten <= 0.002) return;
   const cols = [0, 1, 2, 3, 4].map((i) => rgbStr(specRGB(light.cct, i), inten * 1.3));
+  ctx.save(); ctx.beginPath(); ctx.rect(0, clipTop, V.W, V.H - clipTop); ctx.clip();
   ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = alpha;
   for (const c of S.glass.cells) {
     ctx.fillStyle = cols[c.color]; ctx.beginPath();
     for (let i = 0; i < c.v.length; i += 2) {
       floorHit(L, c.v[i], c.v[i + 1], _p);
       const Z = Math.min(_p[1], 9);
-      const sx = V.W / 2 + _p[0] * k, sy = y + Z * k * 0.5;
+      const sx = V.W / 2 + xoff + _p[0] * k, sy = y + Z * k * 0.5;
       if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
     }
     ctx.closePath(); ctx.fill();
   }
-  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.restore(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+}
+// 흐름 빛웅덩이의 깊이 폭(화면 px): 창 아래 끝과 꼭대기가 바닥에 닿는 거리 차
+function flowPoolSpan(light, k) {
+  const L = light.L; if (L[1] < 0.004 || L[2] < 0.01) return 0;
+  const z0 = Math.min(9, (WORLD.FY / L[1]) * L[2]), z1 = Math.min(9, ((WORLD.FY + 1) / L[1]) * L[2]);
+  return { near: z0 * k * 0.5, far: z1 * k * 0.5 };
 }
 // 흐름 배치 전체: 창 구역은 고정 틀, 가운데는 포석이 문서와 함께 지나간다
-function drawFlowComp(ctx, V, light, scrollY, poolDocY, extra) {
-  const R = { V, light, cam: { n: flowCam(V), m: flowCam(V), f: flowCam(V) }, t: S.t, vel: S.vel, nudge: 0, stat: false, p: 0, pl: { n: 0, m: 0, f: 0 } };
+function drawFlowComp(ctx, V, light, scrollY, poolDocY, extra, walk) {
+  const cam = walk ? flowWalk(V, walk.u, walk.dir) : flowCam(V);
+  const R = { V, light, cam: { n: cam, m: cam, f: cam }, t: S.t, vel: S.vel, nudge: 0, stat: false, p: 0, pl: { n: 0, m: 0, f: 0 } };
   const zone = V.zone * V.H;
   ctx.save(); ctx.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); ctx.beginPath(); ctx.rect(0, 0, V.W, zone); ctx.clip();
   drawSky(ctx, R); drawWall(ctx, R); drawWindow(ctx, R);
   if (extra && extra.window) extra.window(ctx, R);
   const ps = poolSet(R); drawRays(ctx, R, ps, { n: 120, gain: 0.8 });
   ctx.restore();
-  drawPaving(ctx, V, zone, V.H, scrollY, light);
-  if (poolDocY !== null && poolDocY !== undefined) drawFlowPool(ctx, V, light, poolDocY - scrollY, V.H * 0.2, 0.42);
+  const xoff = walk ? -cam.x * cam.s : 0; // 창이 화면에서 옆으로 간 만큼 바닥도 함께
+  drawPaving(ctx, V, zone, V.H, scrollY, light, xoff);
+  if (walk) {
+    // 걸음 동안 빛웅덩이가 바닥 아래 끝에서 들어와 창 구역 밑으로 건너간다
+    const k = ((V.mobile ? 0.62 : 0.34) * V.W) / ARCH.w; const sp = flowPoolSpan(light, k);
+    if (sp) { const y = lerp(V.H - sp.near + 4, zone - sp.far - 4, walk.u); drawFlowPool(ctx, V, light, y, k, 0.5, xoff, zone); }
+  } else if (poolDocY !== null && poolDocY !== undefined) drawFlowPool(ctx, V, light, poolDocY - scrollY, V.H * 0.2, 0.42, 0, zone);
   if (extra && extra.floor) extra.floor(ctx, R, zone);
   ctx.setTransform(V.dpr, 0, 0, V.dpr, 0, 0);
   ctx.fillStyle = stoneCol(R, 0.6); ctx.fillRect(0, zone - 3, V.W, 6);
@@ -483,8 +525,21 @@ function textAt(ctx, R, L, txt, x, y, px, col, align = 'left') {
   ctx.font = `${px}px "Nanum Myeongjo",serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
   ctx.fillText(txt, s[0], s[1]); ctx.textAlign = 'left';
 }
+// 월드 단위 글자: 캔버스는 1px보다 훨씬 작은 글꼴을 그리지 않으므로 화면 좌표의 글꼴 크기로 바꿔 쓴다
+function wText(ctx, R, L, txt, x, y, size, col, align = 'left', base = 'alphabetic', maxPx = 180) {
+  const f = layerXf(R, L); const px = size * f.s;
+  if (px >= 3 && px <= maxPx) { // 접사에서 화면보다 커진 글자는 읽히지 않으므로 그리지 않는다
+    const sx = x * f.s + f.ox, sy = y * f.s + f.oy + (R.nudge || 0), w = px * txt.length;
+    if (sx > -w && sx < R.V.W + w && sy > -px * 2 && sy < R.V.H + px * 2) {
+      setScreen(ctx, R); ctx.font = `${px}px "Nanum Myeongjo",serif`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = base;
+      ctx.fillText(txt, sx, sy); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    }
+  }
+  setXf(ctx, R, L);
+}
 function stamp(ctx, R, L, x, y, r, y01, label) {
   if (y01 <= 0.001) return;
+  r = Math.min(r, 0.05 * R.V.min + 6); // 접사에서도 도장은 손바닥만 하다
   const s = w2s(R, L, x, y); setScreen(ctx, R);
   const k = y01; const rr = r * (k > 1 ? k : 0.4 + 0.6 * k);
   ctx.globalAlpha = clamp(k, 0, 1);

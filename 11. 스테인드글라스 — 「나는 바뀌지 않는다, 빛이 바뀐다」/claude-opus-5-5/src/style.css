@@ -151,6 +151,14 @@ dialog.sched form{margin-top:.6em}
   .scene.flow{height:calc(var(--vm) * 1svh)}
   .scene.docs,.plate-doc{min-height:calc(var(--vm) * 1svh)}
   .band{max-height:20svh;font-size:.95rem}
+  .doc .tablewrap{overflow:visible}
+  .doc table,.doc tbody,.doc tr{display:block;width:100%}
+  .doc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .doc tr{padding:.5em 0 .55em;border-bottom:1px solid rgba(230,224,212,.18)}
+  .doc td{display:inline;border:0;padding:0}
+  .doc td:first-child{font-weight:600}
+  .doc td+td::before{content:" · " attr(data-h) " ";font-size:.8em;opacity:.66;font-weight:400}
+  .doc td+td::before{content:" · " attr(data-h) " "/""}
   .band-wrap{bottom:calc(var(--band-pin-px,3svh) + .8svh)}
   .title{font-size:.88rem}
   .lb{font-size:.78rem;max-width:72vw}

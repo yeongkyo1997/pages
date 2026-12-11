@@ -113,7 +113,7 @@ L.i02 = [
   lb('cell:clear', [0.42, 0.62], deco('i02-1', DECO.i02[1]), { cond: 'i02unpressed', dx: 30 }),
   lb('main', [0.75, 1], `<span class="big">${N('calc', F.shipMinusCut)}</span>일 · 출하일 − 소성 완료일 ${kind('calc')}${fx(`${SHIP} − ${CUTDAY} = ${F.shipMinusCut}일 · 소성 완료일 ${CUT}은 그 달 말일로 셈 · 입력 칸 1·2`)}${tSrc(CELL[1].src.concat(CELL[2].src))}`, { cls: 'main' }),
 ];
-C.i02 = `<button type="button" class="ctl" data-act="i02key" data-a="cells" data-show="0.2,1">유리 누르기</button>`;
+C.i02 = `<button type="button" class="ctl" data-act="i02key" data-a="cells" data-show="0.2,1">유리 누르기<span class="sr-only"> — 누른 자리에 잠깐 새겨지는 말: ${deco('i02-0', DECO.i02[0])}</span></button>`;
 // 품목 03
 const famName = (r) => r.name.replace('Claude ', '');
 L.i03 = [
@@ -125,7 +125,7 @@ L.i03 = [
   lb('plate:6', [0.4, 0.66], `이 창 ÷ 앞 가마(${esc(CELL[11].v.model)}): 개구부 ${N('calc', fmtTrim(F.ctxVsPrev))}배 · 투사 단가 ${N('calc', fmtTrim(F.outVsPrev))}배 ${kind('calc')}${fx('1M ÷ 1M · $20 ÷ $25 · 입력 칸 6·9·11')}`, { dy: 30 }),
   lb('keystone', [0.38, 0.66], `머릿돌 납 점 ${N('src', CELL[5].v.count)}개 = 같은 가마 창 수(칸 5) ${tSrc(CELL[5].src)}${fx(`같은 5.5 계열 형제: Claude Sonnet 5.5 · Claude Haiku 5.5 ${tSrc(ITEM[4].src)}`)}`, { dy: -80 }),
   lb('refw', [0.37, 0.66], `기준 폭 = 개구부 1M 토큰(가장 큰 값) · 빛 띠 기준 $10`, { dy: 60, cls: 'small' }),
-  lb('chart', [0.8, 0.92], `가마 온도 기록지 ${ill()} 곡선 모양과 눈금 간격${fx(`세로 눈금: 소성 완료일 ${N('src', CUT)} · 출하일 ${N('src', SHIP)} ${tSrc([1])}`)}`, { dy: -90 }),
+  lb('chart', [0.8, 0.92], `가마 온도 기록지 ${ill()} 곡선 모양과 눈금 간격${fx(`세로 눈금: 소성 완료일 ${N('src', CUT)} · 출하일 ${N('src', SHIP)} ${tSrc([1])}`)}${fx(`서랭 끝 뒤의 바늘 글: ${deco('i03-0', DECO.i03[0])}`)}`, { dy: -90 }),
   lb('needle', [0.78, 1], `바늘: <span data-dyn="needle">승온</span>`, { cls: 'small', dy: 16 }),
   lb('main', [0.62, 1], `<span class="big">${N('calc', F.sinceFirst)}</span>일 · 조사일 − 첫 가마 출하일 ${kind('calc')}${fx(`${RDAY} − ${F.firstShip} = ${F.sinceFirst}일 · 입력 칸 25 · 조사일은 반입 기록`)}${tSrc([FAM[0].relSrc])}`, { cls: 'main' }),
 ];
@@ -150,6 +150,7 @@ L.i05 = [
   lb('ruler', [0.3, 1], `<div data-dyn="i05row"></div>`, { dx: 12 }),
   lb('rulerhead', [0.4, 0.75], `대조 자 머리 ${N('count', ROWS.length)}칸 · 어긋난 행마다 판유리 한 장`, { cls: 'small', dy: 30 }),
   lb('unknown', [0.32, 0.62], `${deco('i05-1', DECO.i05[1])} — ${N('count', F.unknown)}행`, { cls: 'small', dy: 20 }),
+  lb('gap', [0.69, 0.81], `<b>정정 내역 첫 줄</b> · ${esc(diffRows[0].k)} ${diffRows[0].no} ${esc(diffRows[0].name)} — 기억 ‘${esc(diffRows[0].mem)}’ → 성적서 ‘${esc(diffRows[0].src)}’ ${tSrc(diffRows[0].srcNo)}`, { cls: 'small', dy: -10 }),
   lb('floorlist', [0.88, 1], `<b>정정 내역 ${N('count', F.diff)}건</b> · 따른 쪽은 모두 성적서<ul class="mini">${diffRows.map((r) => `<li>${esc(r.k)} ${r.no} ${esc(r.name)} · ${esc(r.reason)} ${tSrc(r.srcNo)}</li>`).join('')}</ul>`),
   lb('main', [0.5, 1], `<span class="big">${N('count', F.diff)}</span>행 어긋남 · 기억 없음 ${N('count', F.unknown)}행 · 같음 ${N('count', F.same)} · 빈 ${N('count', F.empty)} ${kind('count')}`, { cls: 'main' }),
 ];
@@ -161,7 +162,7 @@ L.i06 = [
   lb('pool:out', [0.5, 1], `투사 단가 ${N('src', '$' + CELL[9].v.usd)} ${tSrc(CELL[9].src)}`, { cls: 'small' }),
   lb('pool:ref', [0.5, 1], `기준 웅덩이 $1`, { cls: 'small' }),
   lb('pool:disc', [0.6, 1], `점선: 일괄 처리 ${N('src', c10.batchPct + '%')} 할인 → ${N('calc', '$' + F.batchIn)} / ${N('calc', '$' + F.batchOut)} ${fx('$4 × 0.5 · $20 × 0.5 · 입력 칸 8·9·10')}${fx(`캐시 읽기 ${N('src', '$' + fmt(c10.cacheRead, 2))}(입력가의 ${N('src', c10.cacheReadPct + '%')}) · 캐시 쓰기 5분 ${N('src', '$' + c10.cacheWrite5m)} · 1시간 ${N('src', '$' + c10.cacheWrite1h)} ${tSrc(CELL[10].src)}`)}`, { cls: 'small' }),
-  lb('marker', [0.3, 1], `<span data-dyn="floorword">빛 밖</span>`, { cls: 'small word', dx: 22, dy: -14 }),
+  lb('marker', [0.3, 1], `<span data-dyn="floorword">빛 밖</span><span class="sr-only"> · 셀 색에 묶인 바닥 낱말 다섯: ${deco('i06-0', DECO.i06[0])}</span>`, { cls: 'small word', dx: 22, dy: -14 }),
   lb('main', [0.82, 1], `<span class="big">${N('src', '$' + CELL[9].v.usd)}</span>/ 100만 토큰 · 투사 단가 ${tSrc(CELL[9].src)}${fx(`투사 ÷ 입광 = ${N('calc', fmtTrim(F.outOverIn))}배 · $20 ÷ $4 · 입력 칸 8·9 ${kind('calc')}`)}`, { cls: 'main' }),
 ];
 C.i06 = `<div class="ctl grab" role="slider" tabindex="0" data-grab="i06" data-ctlid="i06" data-a="marker" data-dx="-70" data-dy="10" data-show="0.3,1" data-label="사람 표식" aria-label="사람 표식 (누르거나 Enter로 잡기)" aria-valuemin="-160" aria-valuemax="160" aria-valuenow="0" aria-valuetext="바닥 빛 밖">표식 ✥</div>`;
@@ -277,7 +278,12 @@ function listHtml(sc) {
   const und = ITEMS.undisclosed.map((u) => `<li>${esc(u.what)} ${tNone('비공개')} — ${esc(u.note)}</li>`).join('');
   const noneItems = ITEMS.items.filter((i) => i.verdict !== 'src');
   const intakeT = [['보낸 조회', NQUERY], ['연 문서', INTAKE.opened], ['채택 성적서', INTAKE.adopted], ['버린 문서', INTAKE.discarded], ['열지 못한 문서', INTAKE.failedOpen], ['조회한 칸', NQ], ['확인한 칸', NC], ['빈 칸', NE], ['성적서 속 지시를 만난 건수', INTAKE.inDocumentInstructions]].map((r) => `<tr data-clip><td><span class="clip" aria-hidden="true"></span>${esc(r[0])}</td><td>${N('rec', r[1])}</td></tr>`).join('');
-  const T = (head, rows) => `<div class="tablewrap"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  // 좁은 화면에서는 행마다 '머리말 · 값'이 이어지는 한 문단으로 쌓는다(칸마다 머리말을 data-h로, 표 의미는 role로 남김)
+  const T = (head, rows) => {
+    const hs = head.map((h) => h.replace(/<[^>]+>/g, ''));
+    const body = rows.replace(/<tr([^>]*)>([\s\S]*?)<\/tr>/g, (m, a, inner) => { let k = 0; return `<tr role="row"${a}>` + inner.replace(/<td(?=[\s>])/g, () => `<td role="cell" data-h="${esc(hs[k++] || '')}"`) + '</tr>'; });
+    return `<div class="tablewrap"><table role="table"><thead role="rowgroup"><tr role="row">${head.map((h) => `<th scope="col" role="columnheader">${h}</th>`).join('')}</tr></thead><tbody role="rowgroup">${body}</tbody></table></div>`;
+  };
   return `<section class="scene docs" id="s-${sc.id}" data-id="${sc.id}" style="--vd:${sc.vh[0]};--vm:${sc.vh[1]}" aria-labelledby="h-list"><div class="doc" id="list-doc"><div class="lightband" aria-hidden="true"></div>
 <h2 id="h-list">첨부 성적서 목록</h2>
 <p>조사일 ${N('rec', RDAY)} · ${deco('list-0', DECO.list[0])}. 화면의 "최신"과 "현재"도 모두 이 날 기준이다.</p>

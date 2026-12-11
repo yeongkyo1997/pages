@@ -221,17 +221,21 @@ SCN.i05 = {
           if (k === 1 && r.status !== 'empty') { ctx.fillStyle = 'rgba(163,40,61,0.75)'; ctx.fillRect(x0 + 0.03, y - 0.0012, x1 - x0 - 0.06, 0.0024); }
           if (k === 0 && (r.status === 'same' || r.status === 'diff')) { const yy = r.status === 'diff' ? y + I05.gap : y; ctx.fillStyle = 'rgba(14,13,16,0.85)'; ctx.fillRect(x0 + 0.03, yy - 0.0018, x1 - x0 - 0.06, 0.0036); }
         }
-        // 접사: 종이 섬유와 먹 번짐
-        if (f.s > 20 * 0.9 * V.H) {
-          const y0 = I05.y(I05.firstDiff); const rnd = mulberry32(5005);
-          ctx.strokeStyle = 'rgba(230,224,212,0.22)'; ctx.lineWidth = 0.00012;
-          for (let i = 0; i < 160; i++) { const x = 0.1 + (rnd() - 0.5) * 0.05, y = y0 + (rnd() - 0.5) * 0.04; ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x + 0.004, y + (rnd() - 0.5) * 0.003, x + 0.008, y + (rnd() - 0.5) * 0.003, x + 0.012, y + (rnd() - 0.5) * 0.004); ctx.stroke(); }
-          ctx.fillStyle = 'rgba(14,13,16,0.35)';
-          for (let i = 0; i < 90; i++) { const x = 0.1 + (rnd() - 0.5) * 0.05; ctx.beginPath(); ctx.arc(x, y0 + I05.gap + (rnd() - 0.5) * 0.0042, 0.0002 + rnd() * 0.0006, 0, TAU); ctx.fill(); }
-        }
         // 말린 끝
         ctx.fillStyle = rgbStr(paper, 0.7 + 0.4 * R.light.bright); ctx.fillRect(x0 - 0.01, edge - 0.012, x1 - x0 + 0.02, 0.024);
       }
+    }
+    // 접사: 기름 먹인 종이의 섬유 결, 먹선 가장자리를 따라 섬유로 번진 털(두 장을 다 그린 뒤 한 번)
+    const y0d = I05.y(I05.firstDiff);
+    if (f.s > 12 * 0.9 * V.H && edge > y0d + I05.gap) {
+      const mk = clamp((f.s / (0.9 * V.H) - 12) / 20, 0, 1); const rnd = mulberry32(5005);
+      ctx.strokeStyle = `rgba(230,224,212,${(0.16 * mk).toFixed(3)})`; ctx.lineWidth = 0.00004; ctx.beginPath();
+      for (let i = 0; i < 260; i++) { const x = 0.1 + (rnd() - 0.5) * 0.05, y = y0d + (rnd() - 0.5) * 0.03, Lf = 0.003 + rnd() * 0.01, bd = (rnd() - 0.5) * 0.0016; ctx.moveTo(x, y); ctx.quadraticCurveTo(x + Lf / 2, y + bd, x + Lf, y + bd * 0.3 + (rnd() - 0.5) * 0.0008); }
+      ctx.stroke();
+      const yi = y0d + I05.gap, hw = 0.0018;
+      ctx.strokeStyle = `rgba(14,13,16,${(0.5 * mk).toFixed(3)})`; ctx.lineWidth = 0.00005; ctx.beginPath();
+      for (let i = 0; i < 240; i++) { const x = 0.1 + (rnd() - 0.5) * 0.05, side = rnd() < 0.5 ? -1 : 1, len = 0.00008 + Math.pow(rnd(), 2) * 0.0009, y = yi + side * hw * 0.95; ctx.moveTo(x, y); ctx.lineTo(x + (rnd() - 0.5) * len * 0.9, y + side * len); }
+      ctx.stroke();
     }
     // 봉인 납 도장: 첫 조회 전에 찍혔고, 한 번 깨지면 붙지 않는다
     const sx = -0.17, sy = -1.13, sr = 0.03;
@@ -320,10 +324,19 @@ SCN.i06 = {
         for (const [X, pr] of [[-0.24, c8], [0.24, c9]]) { projF(X, 0.33, _a); const h = k1 * Math.sqrt(pr); ctx.strokeStyle = PAL.lead; ctx.lineWidth = 3 / f.s; ctx.beginPath(); ctx.moveTo(_a[0] - 0.35 * h, _a[1] - h); ctx.lineTo(_a[0] + 0.35 * h, _a[1] - h); ctx.stroke(); stamp(ctx, R, 'm', _a[0] + 0.3 * h, _a[1] - h, Math.max(4, 0.012 * f.s), evVal(R.sc, 'lock')); }
         // 사람 표식(원과 그림자): 스크롤이 옮기지 않는다
         projF(I06.X, I06.Z, _a); const t = WORLD.ZE / (WORLD.ZE - I06.Z); setXf(ctx, R, 'm');
+        const mz = smooth(inv(8, 30, f.s / (0.9 * V.H))); // 접사로 들어가면 몸은 걷히고 발밑 한 점만 남는다
+        ctx.globalAlpha = 1 - mz;
         ctx.fillStyle = 'rgba(14,13,16,0.55)'; ctx.beginPath(); ctx.ellipse(_a[0] + R.light.L[0] * 0.03, _a[1] + 0.004, 0.022 * t, 0.008 * t, 0, 0, TAU); ctx.fill();
         ctx.fillStyle = PAL.text; ctx.beginPath(); ctx.arc(_a[0], _a[1] - 0.05 * t, 0.014 * t, 0, TAU); ctx.fill();
         ctx.strokeStyle = I06.grabbed ? PAL.glass[2] : PAL.lead; ctx.lineWidth = 2 / f.s; ctx.stroke();
         ctx.strokeStyle = PAL.text; ctx.lineWidth = 0.004 * t; ctx.beginPath(); ctx.moveTo(_a[0], _a[1] - 0.036 * t); ctx.lineTo(_a[0], _a[1]); ctx.stroke();
+        ctx.globalAlpha = 1;
+        if (mz > 0.01) {
+          const q = w2s(R, 'm', _a[0], _a[1]); setScreen(ctx, R); ctx.globalAlpha = mz; ctx.lineCap = 'butt';
+          const sight = () => { ctx.beginPath(); ctx.arc(q[0], q[1], 12, 0, TAU); for (const [ux, uy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(q[0] + ux * 6, q[1] + uy * 6); ctx.lineTo(q[0] + ux * 24, q[1] + uy * 24); } ctx.stroke(); };
+          ctx.strokeStyle = PAL.lead; ctx.lineWidth = 4; sight(); ctx.strokeStyle = I06.grabbed ? PAL.glass[2] : PAL.text; ctx.lineWidth = 1.5; sight();
+          ctx.fillStyle = PAL.text; ctx.beginPath(); ctx.arc(q[0], q[1], 2.2, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; setXf(ctx, R, 'm');
+        }
       },
     });
     // 발밑 좌표의 투영 텍스처 색을 읽어 셀 색에 고정 대응한 낱말을 고른다

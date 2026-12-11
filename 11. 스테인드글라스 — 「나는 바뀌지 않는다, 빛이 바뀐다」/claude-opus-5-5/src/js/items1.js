@@ -24,6 +24,14 @@ function drawItemNo(ctx, R) {
   drawGlyph(ctx, R, sc.no, px, sx, sy, R.p, { alpha: 0.9 });
 }
 function mainSpec(id) { return DATA.main[id]; }
+// 주 수치의 셀 색: 바닥 새김이라 창보다 덜 어두워진다(밤에도 읽히는 밝기를 남긴다)
+function mainCols(R) {
+  if (R._mc) return R._mc;
+  const k = Math.max(0.62, 0.05 + 1.05 * R.light.bright) * 1.15;
+  const t = mixLin(R.light.tint, [1, 1, 1], clamp(1 - R.light.bright * 2, 0, 1) * 0.6);
+  R._mc = GLASS_LIN.map((g) => rgbStr(mulLin(g, t), k));
+  return R._mc;
+}
 // 거대한 주 수치: 바닥 띠 위 오른쪽에 바닥 새김처럼 앉힌다. 화면 폭을 넘으면 글자 크기만 줄인다(값은 그대로)
 function mainFloorY(R) { const sc = R.sc, V = R.V; const bt = sc._bandTop || V.H * 0.82; return bt - (V.mobile ? 8 : 14); }
 function drawMain(ctx, R, pos, fillOverride) {
@@ -43,7 +51,7 @@ function drawMain(ctx, R, pos, fillOverride) {
   const sy = base - px * 0.98;
   const sx = clamp(V.W - V.W * 0.025 - (uw ? uw + up * 0.3 : 0) - d.w + px * 0.12, 4, Math.max(4, V.W - d.w - 4));
   const fill = fillOverride !== undefined ? fillOverride : inv(sc.fill[0], sc.fill[1], R.p);
-  drawGlyph(ctx, R, txt, px, sx, sy, fill, { none: m.none });
+  drawGlyph(ctx, R, txt, px, sx, sy, fill, { none: m.none, cols: mainCols(R) });
   const right = sx + d.w - px * 0.12;
   if (fill >= 0.999 && m.unit) {
     setScreen(ctx, R); ctx.font = `${up}px "Nanum Myeongjo",serif`; ctx.textBaseline = 'alphabetic';
@@ -139,7 +147,7 @@ SCN.i01 = {
             ctx.fillStyle = 'rgba(14,13,16,0.78)';
             const L = [0.18 + h01(i, 3) * 0.12, 0.1 + h01(i, 5) * 0.14, 0.06 + h01(i, 7) * 0.08];
             let x = rc.x0 + 0.12; for (const w of L) { ctx.fillRect(x, y + rh * 0.38, w, rh * 0.14); x += w + 0.025; }
-            ctx.font = `${rh * 0.5}px "Nanum Myeongjo",serif`; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), rc.x0 + 0.035, y + rh * 0.45);
+            wText(ctx, R, 'm', String(i + 1), rc.x0 + 0.035, y + rh * 0.45, rh * 0.5, 'rgba(14,13,16,0.78)', 'left', 'middle');
             if (DATA.items[i].verdict === 'src') { ctx.fillStyle = '#4a474f'; ctx.beginPath(); ctx.arc(rc.x1 - 0.05, y + rh * 0.45, rh * 0.28, 0, TAU); ctx.fill(); }
           }
         }
@@ -207,8 +215,11 @@ SCN.i01 = {
           const rnd = mulberry32(911);
           for (let i = 0; i < 46; i++) { const bx = x0 + rnd() * 0.03, by = y0 + 0.0006 + rnd() * 0.0044, br = 0.00008 + rnd() * 0.00022; ctx.beginPath(); ctx.arc(bx, by, br, 0, TAU); ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = br * 0.25; ctx.stroke(); }
           ctx.fillStyle = '#4a474f'; ctx.beginPath(); ctx.arc(an.x + 0.0042, an.y + 0.0018, 0.0016, 0, TAU); ctx.fill();
-          ctx.font = `${0.0011}px "Nanum Myeongjo",serif`; ctx.fillStyle = 'rgba(14,13,16,0.9)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(DATA.items[0].src.join('·'), an.x + 0.0042, an.y + 0.0018); ctx.textAlign = 'left';
+          // 도장의 번호 홈: 성적서 번호를 눌러 새긴 자리(어두운 홈 위에 밝은 턱)
+          ctx.strokeStyle = 'rgba(14,13,16,0.55)'; ctx.lineWidth = 0.00012; ctx.beginPath(); ctx.arc(an.x + 0.0042, an.y + 0.0018, 0.00128, 0, TAU); ctx.stroke();
+          const sn = DATA.items[0].src.join('·');
+          wText(ctx, R, 'm', sn, an.x + 0.0042 + 0.00004, an.y + 0.0018 + 0.00004, 0.0009, 'rgba(230,224,212,0.35)', 'center', 'middle');
+          wText(ctx, R, 'm', sn, an.x + 0.0042, an.y + 0.0018, 0.0009, 'rgba(14,13,16,0.9)', 'center', 'middle');
         }
       },
       onWindow: () => {
@@ -288,7 +299,7 @@ SCN.i03 = {
     if (n.startsWith('arch:')) { const k = +n.slice(5); return { x: I03.slots[k].x, y: (fb.sill + fb.top) / 2 }; }
     if (n.startsWith('archfeet:')) { const k = +n.slice(9); return { x: I03.slots[k].x - 0.05, y: WORLD.FY - 0.12, size: 0.6 }; }
     if (n === 'plinth:all') return { x: 6.6, y: V && V.mobile ? 0.9 : 0.42, width: 9.0 };
-    if (n === 'chart:end') return { x: -0.5 + 0.62, y: 0.06, layer: 'n', feature: 0.004 };
+    if (n === 'chart:end') return { x: -0.5 + 0.62 + 0.0012, y: 0.135 - 0.12 * 0.08 - 0.0008, layer: 'n', feature: 0.004 }; // 서랭 끝 눈금과 평평한 선이 만나는 모서리
     if (n === 'chart') return { x: -0.5, y: 0.2, layer: 'n' };
     if (n.startsWith('plate:')) { const k = +n.slice(6); return { x: I03.slots[k].x, y: fb.top - 0.05 }; }
     if (n.startsWith('gap:')) { const k = +n.slice(4); return { x: (I03.slots[k].x + I03.slots[k + 1].x) / 2, y: -0.3 }; }
@@ -328,14 +339,15 @@ SCN.i03 = {
         const flow = inv(0.26, 0.36, p);
         if (flow > 0) { const xa = dayX(I03.selfCutDay), xb = dayX(lerp(I03.selfCutDay, I03.selfShipDay, flow)); ctx.fillStyle = rgbStr(R.light.tint, 1.2, 0.45); ctx.fillRect(Math.min(xa, xb), py0 - 0.012, Math.abs(xa - xb) + 0.004, 0.012); }
         // 막힌 아치: 틀 크기는 모두 같고, 개구부 폭만 27번 칸에 비례
-        const lit = inv(0.36, 0.5, p) * 7;
+        // 카메라가 아치마다 멈춰 서는 자리(시공도의 arch:k 키)에 닿을 때 그 아치가 열린다
+        const archAt = (k) => 0.38 + (k * 0.12) / 7;
         for (let k = 0; k < 8; k++) {
           const sl = I03.slots[k]; const r = sl.r; const x = sl.x;
           if (x + 0.4 < vb[0] || x - 0.4 > vb[2]) continue;
           ctx.save(); ctx.translate(x, fb.sill); ctx.scale(fb.w / 0.6, (fb.sill - fb.top) / 1.0);
           if (!r.self) {
             ctx.fillStyle = stoneCol(R, 1.5); ctx.fill(ARCH_PATH);
-            const open = clamp(lit - k, 0, 1);
+            const open = smooth(inv(archAt(k) - 0.009, archAt(k) + 0.003, p));
             if (open > 0) { const ow = (r.context / 1e6) * 0.52 * open; ctx.save(); ctx.clip(ARCH_PATH); ctx.fillStyle = rgbStr(R.light.tint, 1.1, 0.85); ctx.fillRect(-ow / 2, -1, ow, 1); ctx.restore(); }
             ctx.strokeStyle = PAL.lead; ctx.lineWidth = 6 / f.s / (fb.w / 0.6); ctx.stroke(ARCH_PATH);
           } else {
@@ -370,16 +382,30 @@ SCN.i03 = {
         const f = setXf(ctx, R, 'n'); const x0 = -0.5, x1 = 0.5, y0 = 0.0, y1 = 0.15;
         ctx.fillStyle = rgbStr(mulLin(GLASS_LIN[4], R.light.tint), 0.35 + 0.5 * R.light.bright); ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
         const cx = (u) => x0 + u * (x1 - x0), cy = (v) => y1 - 0.015 - v * (y1 - y0 - 0.03);
-        ctx.strokeStyle = 'rgba(14,13,16,0.85)'; ctx.lineWidth = 2 / f.s; ctx.beginPath();
+        // 접사: 기록지 모눈(눈금 간격이 화면에서 8px을 넘을 때만)
+        const gA = 0.18 * clamp((f.s * 0.001 - 8) / 30, 0, 1);
+        if (gA > 0) {
+          const vb = viewBox(R, 'n'), g1 = 0.001, xa = Math.max(vb[0], x0), xb = Math.min(vb[2], x1), ya = Math.max(vb[1], y0), yb = Math.min(vb[3], y1);
+          if (xb > xa && yb > ya) {
+            ctx.strokeStyle = `rgba(163,40,61,${gA.toFixed(3)})`; ctx.lineWidth = 1 / f.s; ctx.beginPath();
+            for (let gx = Math.ceil(xa / g1) * g1; gx < xb; gx += g1) { ctx.moveTo(gx, ya); ctx.lineTo(gx, yb); }
+            for (let gy = Math.ceil(ya / g1) * g1; gy < yb; gy += g1) { ctx.moveTo(xa, gy); ctx.lineTo(xb, gy); }
+            ctx.stroke();
+          }
+        }
+        ctx.strokeStyle = 'rgba(14,13,16,0.85)'; ctx.lineWidth = Math.max(2 / f.s, Math.min(0.0003, 22 / f.s)); ctx.lineJoin = 'round'; ctx.beginPath();
         const curve = (u) => (u < 0.3 ? u / 0.3 : u < 0.5 ? 1 : u < 0.62 ? 1 - ((u - 0.5) / 0.12) * 0.92 : 0.08);
         for (let i = 0; i <= 200; i++) { const u = i / 200; const v = curve(u); if (!i) ctx.moveTo(cx(u), cy(v)); else ctx.lineTo(cx(u), cy(v)); }
         ctx.stroke();
         // 소성 완료일(서랭 끝)과 출하일 세로 눈금, 그 뒤는 날짜 비례
         const uShip = 0.62 + (F.shipMinusCut / F.sinceCut) * 0.38;
-        ctx.strokeStyle = 'rgba(14,13,16,0.9)'; ctx.lineWidth = 1.5 / f.s; ctx.beginPath(); ctx.moveTo(cx(0.62), y0); ctx.lineTo(cx(0.62), y1); ctx.moveTo(cx(uShip), y0); ctx.lineTo(cx(uShip), y1); ctx.stroke();
-        if (f.s > 2 * 0.9 * V.H) { // 접사: 잉크 번짐
-          const rnd = mulberry32(5150); ctx.fillStyle = 'rgba(14,13,16,0.3)';
-          for (let i = 0; i < 40; i++) { ctx.beginPath(); ctx.arc(cx(0.62) + (rnd() - 0.5) * 0.002, cy(0.08) + (rnd() - 0.5) * 0.002, rnd() * 0.0006, 0, TAU); ctx.fill(); }
+        ctx.strokeStyle = 'rgba(14,13,16,0.9)'; ctx.lineWidth = Math.max(1.5 / f.s, Math.min(0.00012, 8 / f.s)); ctx.beginPath(); ctx.moveTo(cx(0.62), y0); ctx.lineTo(cx(0.62), y1); ctx.moveTo(cx(uShip), y0); ctx.lineTo(cx(uShip), y1); ctx.stroke();
+        if (f.s > 2 * 0.9 * V.H) { // 접사: 종이 섬유를 따라 번진 잉크 털, 펜이 멈칫한 모서리에 고인 잉크
+          const mk = clamp((f.s / (0.9 * V.H) - 2) / 30, 0, 1), xc = cx(0.62), yc = cy(0.08), hw = Math.min(0.00015, 11 / f.s);
+          const rnd = mulberry32(5150); ctx.strokeStyle = `rgba(14,13,16,${(0.5 * mk).toFixed(3)})`; ctx.lineWidth = Math.max(0.7 / f.s, 0.00002); ctx.beginPath();
+          for (let i = 0; i < 160; i++) { const x = xc - 0.0006 + rnd() * 0.01, side = rnd() < 0.5 ? -1 : 1, len = 0.00006 + Math.pow(rnd(), 2) * 0.0005, y = yc + side * hw * 0.9; ctx.moveTo(x, y); ctx.lineTo(x + (rnd() - 0.5) * len, y + side * len); }
+          ctx.stroke();
+          ctx.fillStyle = `rgba(14,13,16,${(0.85 * mk).toFixed(3)})`; ctx.beginPath(); ctx.ellipse(xc + hw * 0.4, yc - hw * 0.2, hw * 2.1, hw * 1.6, 0.3, 0, TAU); ctx.fill();
         }
         // 바늘 (독자가 끄는 값, 스크롤이 덮어쓰지 않는다)
         const nx = cx(I03.needle); ctx.strokeStyle = PAL.glass[0]; ctx.lineWidth = 2 / f.s; ctx.beginPath(); ctx.moveTo(nx, y0 - 0.02); ctx.lineTo(nx, y1); ctx.stroke();

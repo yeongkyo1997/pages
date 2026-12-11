@@ -81,7 +81,7 @@ SCN.i07 = {
       for (let i = 0; i < n; i++) { const dx = I07.sx[i] - w.x, dy = I07.sy[i] - w.y; if (dx * dx + dy * dy < 3600) { const f = 1 - Math.sqrt(dx * dx + dy * dy) / 60; Vv[3 * i] += (w.dx / (0.9 * R.V.H)) * 0.08 * f; Vv[3 * i + 1] += (w.dy / (0.9 * R.V.H)) * 0.08 * f; } }
     }
     I07.wind.length = 0;
-    const o = I07.one; for (let a = 0; a < 3; a++) { let u = 0, v = 0; while (u === 0) u = rnd(); v = rnd(); o.vel[a] = o.vel[a] * damp + Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v) * sig * 0.1 + (o.home[a] - o.pos[a]) * 0.002; o.pos[a] += o.vel[a] * k; }
+    const o = I07.one; for (let a = 0; a < 3; a++) { let u = 0, v = 0; while (u === 0) u = rnd(); v = rnd(); o.vel[a] = o.vel[a] * damp + Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v) * sig * 0.1 + (o.home[a] - o.pos[a]) * 0.02; o.pos[a] += o.vel[a] * k; }
   },
   draw(ctx, R) {
     const p = R.p, V = R.V;
@@ -126,10 +126,40 @@ SCN.i07 = {
           const dx = o.pos[0] - c.A[0], dy = o.pos[1] - c.A[1], dz = o.pos[2]; const t = dx * c.L[0] + dy * c.L[1] + dz * c.L[2];
           const d = Math.hypot(dx - t * c.L[0], dy - t * c.L[1], dz - t * c.L[2]); const Rr = Math.max(1e-6, t * TAN9);
           const b = (1 - smooth(inv(0.7 * Rr, 1.3 * Rr, d))) * R.light.direct;
-          setScreen(ctx, R); const rnd = mulberry32(0xF1B);
-          ctx.strokeStyle = rgbStr(R.light.tint, 0.4 + 0.9 * b); ctx.lineCap = 'round';
-          for (let k = 0; k < 9; k++) { ctx.lineWidth = rr * (0.03 + rnd() * 0.05); ctx.beginPath(); const a = rnd() * TAU; ctx.moveTo(s[0] + Math.cos(a) * rr * 0.2, s[1] + Math.sin(a) * rr * 0.2); ctx.bezierCurveTo(s[0] + (rnd() - 0.5) * rr * 1.6, s[1] + (rnd() - 0.5) * rr * 1.6, s[0] + (rnd() - 0.5) * rr * 1.8, s[1] + (rnd() - 0.5) * rr * 1.8, s[0] + Math.cos(a + 2) * rr, s[1] + Math.sin(a + 2) * rr); ctx.stroke(); }
-          ctx.fillStyle = rgbStr(R.light.tint, 0.25 + 0.6 * b, 0.8); ctx.beginPath(); ctx.arc(s[0], s[1], rr * 0.32, 0, TAU); ctx.fill();
+          setScreen(ctx, R); const tint = R.light.tint; const mk = smooth(inv(6, 60, rr));
+          if (mk > 0) {
+            // 넓은 반그림자 띠: 원뿔 경계가 화면을 비스듬히 건너므로 한쪽은 밝고 한쪽은 어둡다
+            let nx = -c.L[1], ny = c.L[0]; const m = Math.hypot(nx, ny) || 1; nx /= m; ny /= m;
+            const Lg = Math.hypot(V.W, V.H) / 2, cx = V.W / 2, cy = V.H / 2; const dA = R.light.direct * mk;
+            const g = ctx.createLinearGradient(cx - nx * Lg, cy - ny * Lg, cx + nx * Lg, cy + ny * Lg);
+            g.addColorStop(0, rgbStr(tint, 1, 0.2 * dA)); g.addColorStop(0.45, rgbStr(tint, 1, 0.1 * dA)); g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(0, 0, V.W, V.H);
+            // 초점 밖의 다른 먼지: 흐린 원
+            const r2 = mulberry32(0xB0C);
+            for (let i = 0; i < 18; i++) {
+              const bx = r2() * V.W, by = r2() * V.H, rad = 12 + r2() * 64, a = (0.05 + r2() * 0.09) * dA;
+              const gg = ctx.createRadialGradient(bx, by, 0, bx, by, rad); gg.addColorStop(0, rgbStr(tint, 1.2, a)); gg.addColorStop(0.75, rgbStr(tint, 1.2, a * 0.7)); gg.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(bx, by, rad, 0, TAU); ctx.fill();
+            }
+            ctx.globalCompositeOperation = 'source-over';
+          }
+          // 알: 시드로 정한 불규칙한 조각, 빛 쪽 가장자리가 밝다
+          const rnd = mulberry32(0xF1B); const fl = [];
+          for (let k = 0; k < 12; k++) { const a = (k / 12) * TAU, rad = rr * 0.36 * (0.7 + 0.55 * rnd()); fl.push(s[0] + Math.cos(a) * rad, s[1] + Math.sin(a) * rad * 0.78); }
+          const flake = () => { ctx.beginPath(); ctx.moveTo(fl[0], fl[1]); for (let i = 2; i < fl.length; i += 2) ctx.lineTo(fl[i], fl[i + 1]); ctx.closePath(); };
+          ctx.lineJoin = 'round'; ctx.fillStyle = rgbStr(tint, 0.3 + 0.7 * b, 0.6); flake(); ctx.fill();
+          ctx.strokeStyle = rgbStr(tint, 0.7 + 1.1 * b, 0.85); ctx.lineWidth = Math.max(1, rr * 0.012); flake(); ctx.stroke();
+          ctx.fillStyle = 'rgba(14,13,16,0.22)'; ctx.beginPath(); ctx.ellipse(s[0] + rr * 0.05, s[1] + rr * 0.04, rr * 0.13, rr * 0.09, 0.6, 0, TAU); ctx.fill();
+          // 섬유 몇 가닥: 조각 가장자리에서 뻗은 가는 실, 몇 가닥은 잔털이 갈라진다
+          ctx.lineCap = 'round';
+          for (let k = 0; k < 6; k++) {
+            const a = rnd() * TAU, len = rr * (0.7 + rnd() * 0.9), bend = (rnd() - 0.5) * 0.9;
+            const x0 = s[0] + Math.cos(a) * rr * 0.3, y0 = s[1] + Math.sin(a) * rr * 0.24, x1 = x0 + Math.cos(a) * len, y1 = y0 + Math.sin(a) * len;
+            const mx = (x0 + x1) / 2 - Math.sin(a) * len * bend * 0.5, my = (y0 + y1) / 2 + Math.cos(a) * len * bend * 0.5;
+            ctx.strokeStyle = rgbStr(tint, 0.5 + 0.9 * b, 0.75); ctx.lineWidth = Math.max(0.8, rr * 0.011 * (1 + rnd()));
+            ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mx, my, x1, y1); ctx.stroke();
+            if (rnd() < 0.6) { const t = 0.35 + rnd() * 0.4, hx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * x1, hy = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * y1, ha = a + (rnd() < 0.5 ? -1 : 1) * (0.5 + rnd() * 0.5), hl = len * (0.15 + rnd() * 0.2); ctx.lineWidth = Math.max(0.6, rr * 0.006); ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + Math.cos(ha) * hl, hy + Math.sin(ha) * hl); ctx.stroke(); }
+          }
         }
         // 기준틀 10×10과 알 40개(알 하나 = 1토큰, 틀 밖으로 나가지 않는다)
         setXf(ctx, R, 'm'); const side = I07.side, cw = side / 10, x0 = I07.M[0] - side / 2, y0 = I07.M[1] - side / 2;
@@ -206,6 +236,14 @@ SCN.i08 = {
           ctx.fillStyle = PAL.lead; if (xl > -0.3) ctx.fillRect(xl - 0.003, I08.top, 0.004, I08.bot - I08.top);
         }
         ctx.restore();
+        // 접사: 바깥 테두리 납 띠 두 토막을 이은 납땜 이음매(인두 자국 고리와 윤기)
+        if (BORDERW(V) * f.s > 30) {
+          const ex = -0.3, ey = -0.42, rx = BORDERW(V) * 0.36, ry = 0.0014;
+          ctx.fillStyle = '#2a282e'; ctx.beginPath(); ctx.ellipse(ex, ey, rx, ry, 0, 0, TAU); ctx.fill();
+          ctx.strokeStyle = 'rgba(230,224,212,0.16)'; ctx.lineWidth = 1.2 / f.s;
+          for (let k = 1; k < 6; k++) { ctx.beginPath(); ctx.ellipse(ex + Math.sin(k * 2.1) * rx * 0.06, ey + Math.cos(k * 1.7) * ry * 0.08, rx * 0.17 * k, ry * 0.17 * k, 0, 0.3 * k, 0.3 * k + 4.2); ctx.stroke(); }
+          ctx.fillStyle = 'rgba(230,224,212,0.12)'; ctx.beginPath(); ctx.ellipse(ex - rx * 0.3, ey - ry * 0.35, rx * 0.3, ry * 0.22, 0, 0, TAU); ctx.fill();
+        }
       },
       onNear: () => {
         // 돌 멀리온(나가는 줄과 들어오는 줄의 경계)과 새김 자리
@@ -295,28 +333,25 @@ SCN.i09 = {
         const f = setXf(ctx, R, 'm'); ctx.lineCap = 'round';
         // 시공 당시부터 금 간 셀: 사광이 낮아질수록 경계 쪽부터 드러난다(자라지 않음)
         const rev = Math.floor(inv(0.1, 0.22, p) * I09.pre.segs.length + 1e-6);
-        ctx.strokeStyle = 'rgba(240,236,228,0.85)'; ctx.lineWidth = Math.max(0.9 / f.s, 0.0006);
-        ctx.beginPath(); for (let i = 0; i < rev; i++) { const s = I09.pre.segs[i]; ctx.moveTo(s.x0, s.y0); ctx.lineTo(s.x1, s.y1); } ctx.stroke();
-        if (rev > 0) { const e = I09.end; const k = evVal(sc, 'crack-stop'); if (k > 0.01) { ctx.fillStyle = `rgba(207,138,36,${0.8 * clamp(k, 0, 1)})`; ctx.beginPath(); ctx.arc(e.x1, e.y1, Math.max(3 / f.s, 0.0009) * (0.6 + 0.4 * k), 0, TAU); ctx.fill(); } }
-        // 독자가 깬 균열(되감아도 남는다)
-        ctx.strokeStyle = 'rgba(240,236,228,0.92)';
-        for (const v of I09.cracks.values()) {
-          ctx.beginPath();
-          for (let i = 0; i <= v.n && i < v.segs.length; i++) { const s = v.segs[i]; const t = i < v.n ? 1 : clamp(v.grown / (s.len || 1), 0, 1); ctx.moveTo(s.x0, s.y0); ctx.lineTo(s.x0 + (s.x1 - s.x0) * t, s.y0 + (s.y1 - s.y0) * t); }
-          ctx.stroke();
-        }
+        // 균열의 굵기는 화면에서 2px 남짓으로 묶고, 접사에서는 빛이 꺾이는 옅은 띠를 한 겹 더한다
+        const cw = Math.max(0.9 / f.s, Math.min(0.0006, 2.2 / f.s)), halo = f.s > 6 * 0.9 * V.H;
+        const crackPath = new Path2D(); for (let i = 0; i < rev; i++) { const s = I09.pre.segs[i]; crackPath.moveTo(s.x0, s.y0); crackPath.lineTo(s.x1, s.y1); }
+        for (const v of I09.cracks.values()) for (let i = 0; i <= v.n && i < v.segs.length; i++) { const s = v.segs[i]; const t = i < v.n ? 1 : clamp(v.grown / (s.len || 1), 0, 1); crackPath.moveTo(s.x0, s.y0); crackPath.lineTo(s.x0 + (s.x1 - s.x0) * t, s.y0 + (s.y1 - s.y0) * t); }
+        if (halo) { ctx.strokeStyle = 'rgba(240,236,228,0.1)'; ctx.lineWidth = 9 / f.s; ctx.stroke(crackPath); ctx.strokeStyle = 'rgba(14,13,16,0.35)'; ctx.lineWidth = 4 / f.s; ctx.stroke(crackPath); }
+        ctx.strokeStyle = 'rgba(240,236,228,0.9)'; ctx.lineWidth = cw; ctx.stroke(crackPath);
+        if (rev > 0) { const e = I09.end; const k = evVal(sc, 'crack-stop'); if (k > 0.01) { ctx.strokeStyle = `rgba(207,138,36,${0.9 * clamp(k, 0, 1)})`; ctx.lineWidth = Math.max(1.2 / f.s, Math.min(0.0003, 2.5 / f.s)); ctx.beginPath(); ctx.arc(e.x1, e.y1, Math.max(5 / f.s, Math.min(0.0012, 16 / f.s)) * (0.6 + 0.4 * k), 0, TAU); ctx.stroke(); } }
         // 납 원호 눈금: 한 바퀴 = 만점, 0에서 시작(12시 방향), 점수만큼의 각으로 빛이 찬다
         const arcs = evList(sc, 'arc');
         for (let k = 0; k < I09.cells.length; k++) {
           const c = I09.cells[k], t = I09.tests[k]; const e = arcs[k]; const pe = e ? e.p : 0.5; const fk = inv(pe - 0.0157, pe, p);
           const rings = t.full ? [[t, c.size * 0.62]].concat(t.inner ? [[t.inner, c.size * 0.5]] : []) : [];
           for (const [tt, r] of rings) {
-            ctx.strokeStyle = PAL.lead; ctx.lineWidth = Math.max(3 / f.s, 0.0015); ctx.beginPath(); ctx.arc(c.cx, c.cy, r, 0, TAU); ctx.stroke();
+            ctx.strokeStyle = PAL.lead; ctx.lineWidth = Math.max(3 / f.s, Math.min(0.0015, 26 / f.s)); ctx.beginPath(); ctx.arc(c.cx, c.cy, r, 0, TAU); ctx.stroke();
             ctx.strokeStyle = 'rgba(230,224,212,0.5)'; ctx.lineWidth = 1 / f.s; ctx.beginPath();
             for (let q = 0; q < 10; q++) { const a = -Math.PI / 2 + (q / 10) * TAU; ctx.moveTo(c.cx + Math.cos(a) * r * 0.94, c.cy + Math.sin(a) * r * 0.94); ctx.lineTo(c.cx + Math.cos(a) * r * 1.06, c.cy + Math.sin(a) * r * 1.06); }
             ctx.stroke();
             const ang = (TAU * tt.score) / tt.full * fk;
-            if (ang > 0) { ctx.strokeStyle = rgbStr(R.light.tint, 1.3); ctx.lineWidth = Math.max(2.2 / f.s, 0.0011); ctx.beginPath(); ctx.arc(c.cx, c.cy, r, -Math.PI / 2, -Math.PI / 2 + ang); ctx.stroke(); }
+            if (ang > 0) { ctx.strokeStyle = rgbStr(R.light.tint, 1.3); ctx.lineWidth = Math.max(2.2 / f.s, Math.min(0.0011, 14 / f.s)); ctx.beginPath(); ctx.arc(c.cx, c.cy, r, -Math.PI / 2, -Math.PI / 2 + ang); ctx.stroke(); }
             if (e && e.y > 0.01 && tt === t) { const a = -Math.PI / 2 + (TAU * t.score) / t.full; stamp(ctx, R, 'm', c.cx + Math.cos(a) * r, c.cy + Math.sin(a) * r, Math.max(3, 0.006 * f.s), e.y); setXf(ctx, R, 'm'); }
           }
           if (!t.full) {

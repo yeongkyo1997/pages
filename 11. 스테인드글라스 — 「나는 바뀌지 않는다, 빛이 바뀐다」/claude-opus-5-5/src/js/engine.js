@@ -80,6 +80,17 @@ function flowCam(V) {
   const zone = V.zone * V.H; const s = (0.86 * zone) / 1.0;
   return { x: 0, y: -0.5 + (V.H / 2 - zone / 2) / s, s };
 }
+// 핀 사이의 검수원 걸음: 앞 핀이 닫힌 자리에서 창 앞으로 다가가 한쪽 칸과 다른 쪽 칸을 차례로 보고 물러나 다음 핀의 문 앞에 선다.
+// 양 끝(u=0, 1)은 기본 흐름 카메라라서 핀이 열리고 닫히는 자리와 이어진다. 창은 그대로이고 눈만 움직인다.
+function flowWalk(V, u, dir) {
+  const b = flowCam(V);
+  if (!(u > 0 && u < 1)) return b;
+  const zone = V.zone * V.H;
+  const sz = clamp((0.8 * V.W) / ARCH.w, b.s * 1.6, b.s * 3.4);
+  const s = b.s * Math.pow(sz / b.s, Math.sin(Math.PI * u));
+  const x = (dir || 1) * Math.sin(2 * Math.PI * u) * (0.22 * V.W) / s;
+  return { x, y: -0.5 + (V.H / 2 - zone / 2) / s, s };
+}
 function resolveKey(sc, k, V) {
   const mod = SCN[sc.id];
   const a = (mod && mod.anchor && mod.anchor(k.anchor, V)) || defaultAnchor(k.anchor, V);
@@ -187,7 +198,7 @@ function smoothScene(sc, dt) {
   for (const k of ['n', 'm', 'f']) {
     let c = sc.pl[k];
     if (S.reduced) c = tgt;
-    else { c += (tgt - c) * (1 - Math.exp(-dt / TAU_L[k])); if (Math.abs(tgt - c) < 0.0005) c = tgt; else moving = true; }
+    else { c += (tgt - c) * (1 - Math.exp(-dt / TAU_L[k])); if (Math.abs(tgt - c) < 0.00003) c = tgt; else moving = true; } // 마지막 맞춤이 1px 안쪽이 되게
     sc.pl[k] = c;
   }
   return moving;
