@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 폴더 규칙: `<주제>/<모델>/`
 
-생성하는 모든 파일은 반드시 `주제 > 모델` 2단 폴더 아래에 둔다. 저장소 루트에는 목차용 `index.html`과 `CLAUDE.md`만 둔다.
+생성하는 모든 파일은 반드시 `주제 > 모델` 2단 폴더 아래에 둔다. 저장소 루트에는 목차용 `index.html`, `CLAUDE.md`, `.gitignore`만 둔다.
 
 ```
 <주제>/<모델 ID>/
