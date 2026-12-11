@@ -1,0 +1,131 @@
+{
+ "title": "회차 운전 칠판",
+ "note": "조회 전에 적음 · 이후 손대지 않음",
+ "written_at": "2026-12-11T09:18:04.432Z",
+ "model_from_env": "claude-opus-5-5",
+ "env_basis": "시스템 안내문과 get_session(session_context.model)",
+ "items": [
+  {
+   "no": 1,
+   "item": "품명과 회차 번호",
+   "meaning": "공식 모델명과 버전 식별자",
+   "nose": "Claude Opus 5.5 · claude-opus-5-5",
+   "basis": "환경 안내문에서 읽은 이름"
+  },
+  {
+   "no": 2,
+   "item": "제조장",
+   "meaning": "개발사",
+   "nose": "Anthropic",
+   "basis": "기억"
+  },
+  {
+   "no": 3,
+   "item": "첫 출고일",
+   "meaning": "공개일과 발표문",
+   "nose": "모름",
+   "basis": "기억 없음"
+  },
+  {
+   "no": 4,
+   "item": "같은 증류소의 통",
+   "meaning": "모델 계열과 세대(직전 세대, 형제 모델)",
+   "nose": "형제 Sonnet 5.5 · Haiku 5.5 · Fable 5.2, 앞 통은 Opus 4 계열(정확한 앞 통 모름)",
+   "basis": "형제는 환경 안내문, 앞 통은 기억"
+  },
+  {
+   "no": 5,
+   "item": "증류 마감일",
+   "meaning": "지식 기준 시점",
+   "nose": "2026년 6월",
+   "value": "2026-06",
+   "basis": "환경 안내문이 그렇게 적음"
+  },
+  {
+   "no": 6,
+   "item": "증류기 충전량",
+   "meaning": "컨텍스트 창 크기",
+   "nose": "200,000 토큰",
+   "value": 200000,
+   "unit": "토큰",
+   "basis": "기억(Claude 계열의 흔한 창 크기)"
+  },
+  {
+   "no": 7,
+   "item": "수기 한 통",
+   "meaning": "최대 출력 길이",
+   "nose": "64,000 토큰",
+   "value": 64000,
+   "unit": "토큰",
+   "basis": "기억, 확신 낮음"
+  },
+  {
+   "no": 8,
+   "item": "받는 원료와 내는 꼴",
+   "meaning": "입력·출력 형식",
+   "nose": "입력 글·이미지(PDF 포함), 출력 글",
+   "basis": "기억"
+  },
+  {
+   "no": 9,
+   "item": "부속 설비",
+   "meaning": "지원 도구와 기능",
+   "nose": "도구 사용, 웹 검색, 코드 실행, 컴퓨터 사용, 확장 사고, 프롬프트 캐싱, 일괄 처리, 파일 API, 인용, MCP 커넥터",
+   "basis": "기억"
+  },
+  {
+   "no": 10,
+   "item": "출하 경로",
+   "meaning": "제공 경로",
+   "nose": "Claude 앱, Claude API, Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry",
+   "basis": "기억"
+  },
+  {
+   "no": 11,
+   "item": "출고가",
+   "meaning": "공개 가격",
+   "nose": "입력 5달러 · 출력 25달러 / 100만 토큰",
+   "value": {
+    "input": 5,
+    "output": 25
+   },
+   "unit": "USD / 100만 토큰",
+   "basis": "기억(앞 통 가격에서 미루어 봄), 확신 낮음"
+  },
+  {
+   "no": 12,
+   "item": "분석 성적",
+   "meaning": "개발사가 발표한 평가 결과",
+   "nose": "모름",
+   "basis": "기억 없음"
+  },
+  {
+   "no": 13,
+   "item": "경고 문구",
+   "meaning": "개발사가 밝힌 한계와 주의 사항",
+   "nose": "사실과 다른 말을 지어낼 수 있음, 지식 기준 시점 뒤의 일을 모름",
+   "basis": "기억(일반적인 경고)"
+  },
+  {
+   "no": 14,
+   "item": "출하 규정",
+   "meaning": "안전 정책과 사용 제한",
+   "nose": "사용 정책과 책임 있는 확장 정책 아래 ASL-3 보호 조치",
+   "basis": "기억, 추정"
+  },
+  {
+   "no": 15,
+   "item": "표기 언어",
+   "meaning": "지원 언어, 한국어에 관한 공식 언급",
+   "nose": "한국어 포함 다국어 지원, 공식 수치 모름",
+   "basis": "기억"
+  },
+  {
+   "no": 16,
+   "item": "출고 종료 예정",
+   "meaning": "지원 종료 일정",
+   "nose": "모름",
+   "basis": "기억 없음"
+  }
+ ]
+}

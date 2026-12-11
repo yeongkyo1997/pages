@@ -1,0 +1,21 @@
+n	local	title	publisher	grade	url	published_or_updated	read	status	note
+1	d01	Claude Opus 5.5 (model overview)	Anthropic	1	https://platform.claude.com/docs/en/models/opus-5-5/overview	표기 없음	2026-12-11	채택	출고일, 충전량, 수기, 가격, 캐시, 지식 기준, 출고 종료, 플랫폼, 토큰 환산
+2	d03	Introducing Claude Opus 5.5	Anthropic	2	https://www.anthropic.com/news/claude-opus-5-5	2026-09-22	2026-12-11	채택	분석 성적, 앞 통 대비 가격, 안전장치
+3	d10	Claude Opus 5.5 System Card (230쪽 PDF)	Anthropic	1	https://www.anthropic.com/claude-opus-5-5-system-card	2026-09-22	2026-12-11	채택	학습 자료, 한계, 사실성 순점수, 요약 공개율, ProgramBench
+4	d04	Pricing	Anthropic	1	https://platform.claude.com/docs/en/about-claude/pricing	표기 없음	2026-12-11	채택	원료값, 원액값, 캐시, 일괄 처리
+5	d02	What's new in Claude Opus 5.5	Anthropic	1	https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5	표기 없음	2026-12-11	채택	기능 지원 12종, 일괄 처리가
+6	d05	Models overview	Anthropic	1	https://platform.claude.com/docs/en/models/overview	표기 없음	2026-12-11	채택	최신 4종, 전체 21종, 형제 통 제원
+7	d06	Model deprecations	Anthropic	1	https://platform.claude.com/docs/en/about-claude/model-deprecations	표기 없음	2026-12-11	채택	출고 종료 예정
+8	d07	Claude Opus 5 (model overview)	Anthropic	1	https://platform.claude.com/docs/en/models/opus-5/overview	표기 없음	2026-12-11	채택	앞 통 출고일, 제원
+9	d18	Claude Sonnet 5.5 (model overview)	Anthropic	1	https://platform.claude.com/docs/en/models/sonnet-5-5/overview	표기 없음	2026-12-11	채택	형제 통 출고일
+10	d19	Claude Haiku 5.5 (model overview)	Anthropic	1	https://platform.claude.com/docs/en/models/haiku-5-5/overview	표기 없음	2026-12-11	채택	형제 통 출고일
+11	d20	Claude Fable 5.2 (model overview)	Anthropic	1	https://platform.claude.com/docs/en/models/fable-5-2/overview	표기 없음	2026-12-11	채택	최신 목록 통 출고일
+12	d08	How up-to-date is Claude's training data?	Anthropic	1	https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data	표기 없음	2026-12-11	채택	지식 기준 교차 확인
+13	d12	Vision	Anthropic	1	https://platform.claude.com/docs/en/build-with-claude/vision	표기 없음	2026-12-11	채택	이미지 한도
+14	d13	PDF support	Anthropic	1	https://platform.claude.com/docs/en/build-with-claude/pdf-support	표기 없음	2026-12-11	채택	PDF 한도, 지원 모델
+15	d14	Multilingual support	Anthropic	1	https://platform.claude.com/docs/en/build-with-claude/multilingual-support	표기 없음	2026-12-11	채택	언어 15종, 한국어 99.1%
+16	d15	Rate limits	Anthropic	1	https://platform.claude.com/docs/en/api/rate-limits	표기 없음	2026-12-11	채택	Start 등급 한도
+17	d16	Batch processing	Anthropic	1	https://platform.claude.com/docs/en/build-with-claude/batch-processing	표기 없음	2026-12-11	채택	24시간 만료
+18	d17	Claude Opus 5.5 (changelog)	Anthropic	2	https://claude.com/changelog/claude-opus-5-5	2026-09-22	2026-12-11	채택	앱·Claude Code 출하
+19	d11	Claude Opus 5.5: Intelligence, Performance & Price Analysis	Artificial Analysis	3	https://artificialanalysis.ai/models/claude-opus-5-5	표기 없음(지표는 열람일 앞 5일 평균)	2026-12-11	채택	제3자 성적, 유출 속도, 첫 답 토큰
+-	d09	How large is the context window on paid Claude plans?	Anthropic	1	https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans	이번 주 갱신(날짜 없음)	2026-12-11	버림	다른 전표와 겹쳐 인용하지 않음

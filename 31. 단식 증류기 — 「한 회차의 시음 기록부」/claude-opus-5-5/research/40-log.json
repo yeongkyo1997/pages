@@ -1,0 +1,14 @@
+{
+ "survey": "2026-12-11",
+ "surveyBasis": "환경 안내문의 오늘 날짜",
+ "queries": 29,
+ "opened": 20,
+ "adopted": 19,
+ "discarded": 1,
+ "notes": 0,
+ "cellsQueried": 28,
+ "cellsFilled": 28,
+ "cellsEmpty": 0,
+ "itemsQueried": 16,
+ "grade12": 18
+}

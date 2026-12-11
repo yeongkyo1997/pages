@@ -1,0 +1,30 @@
+n	time_utc	item	cells	query
+1	2026-12-11T09:19Z	1	-	Claude Opus 5.5 model ID claude-opus-5-5
+2	2026-12-11T09:19Z	2,3	1	Anthropic introduces Claude Opus 5.5 announcement
+3	2026-12-11T09:19Z	6	6	Claude Opus 5.5 context window tokens
+4	2026-12-11T09:19Z	7	7	Claude Opus 5.5 max output tokens
+5	2026-12-11T09:19Z	11	8,9	Claude Opus 5.5 API pricing per million input output tokens
+6	2026-12-11T09:24Z	6	6	Opus 5.5 1M token context window long context documentation
+7	2026-12-11T09:24Z	7	7	claude-opus-5-5 128K output limit Message Batches 300K beta header
+8	2026-12-11T09:24Z	11	8,9,10	Anthropic pricing page Opus 5.5 base input tokens output tokens MTok
+9	2026-12-11T09:24Z	5	2	Claude Opus 5.5 knowledge cutoff training data cutoff
+10	2026-12-11T09:24Z	4	4,5,11,27	Claude models overview latest models comparison Fable 5.2 Opus 5.5 Sonnet 5.5 Haiku 5.5
+11	2026-12-11T09:24Z	16	3	Anthropic model deprecations retirement date Claude Opus 5.5 Opus 5
+12	2026-12-11T09:29Z	12,13,14	23,24,25	Claude Opus 5.5 system card
+13	2026-12-11T09:29Z	12	13,14,15	Artificial Analysis Claude Opus 5.5 output speed time to first token intelligence index
+14	2026-12-11T09:29Z	8	17,18	Claude vision image size limits maximum images per request PDF support page limit
+15	2026-12-11T09:29Z	15	21	Claude multilingual support languages Korean performance relative to English
+16	2026-12-11T09:29Z	-	16	Claude API rate limits tier requests per minute input tokens per minute Opus
+17	2026-12-11T09:29Z	-	28	Claude Message Batches API processing time 24 hours 50% discount
+18	2026-12-11T09:36Z	2,3	1	Anthropic Claude Opus 5.5 release date
+19	2026-12-11T09:36Z	1,10	20	claude-opus-5-5 model ID Amazon Bedrock Google Cloud Microsoft Foundry availability
+20	2026-12-11T09:36Z	4	4,5,27	Claude Sonnet 5.5 Haiku 5.5 release date
+21	2026-12-11T09:36Z	5,16	2,3	Opus 5.5 reliable knowledge cutoff and retirement date not sooner than
+22	2026-12-11T09:38Z	8,9	17,19	Claude Opus 5.5 input modalities supported features tools fast mode compaction
+23	2026-12-11T09:38Z	13,14	23	Claude Opus 5.5 limitations regressions safeguards usage policy system card
+24	2026-12-11T09:38Z	15	21	Global-MMLU Claude Opus 5.5 Korean multilingual support table
+25	2026-12-11T09:38Z	10	20	Opus 5.5 available in Claude apps Pro Max Team Enterprise plans
+26	2026-12-11T09:40Z	-	22	Claude tokenizer characters per token new tokenizer Opus 4.7 words per million tokens
+27	2026-12-11T09:40Z	11	26	Claude prompt caching 1-hour cache write price 5-minute cache duration Opus 5.5
+28	2026-12-11T09:40Z	12	12,13	Claude Opus 5.5 Terminal-Bench 4.0 Humanity's Last Exam benchmark scores
+29	2026-12-11T09:40Z	9	19	Claude tool use overview server tools web search web fetch code execution list
