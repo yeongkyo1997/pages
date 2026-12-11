@@ -241,7 +241,7 @@ function loop(now) {
   E.vN = clamp(E.vel / 2600, -1, 1);
   const maxY = Math.max(1, E.docH - H); E.P = clamp(y / maxY);
   updateRow();
-  if (E.rm) return;
+  if (E.rm) { rmDirty(); return; }
   // 계산
   let sig = '', best = null, bestA = 0;
   for (const sc of E.act) stepScene(sc, dt, H);

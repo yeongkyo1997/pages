@@ -298,3 +298,17 @@ html.rm .s9v, html.rm .s9n { opacity: 1; }
 .s10vers ol { margin: 0; padding-left: 1.4em; }
 .note mark { background: none; color: inherit; text-decoration: underline 2px; text-decoration-color: var(--cu-p); text-underline-offset: 3px; }
 .note .s10w { font-size: 13px; opacity: .85; }
+
+/* S-11 공비점 */
+.pl.s11i .lab.i { background: rgba(20, 16, 13, .84); }
+.s11v { background: var(--paper); color: var(--ink); padding: 8px 12px 6px; }
+.s11v p { margin: 0 0 6px; display: grid; grid-template-columns: 6.6em 1fr auto; gap: 4px 10px; align-items: baseline; }
+.s11v .s11k { font: 700 12px/1.3 var(--mono); color: var(--cu-p); }
+.s11v .s11t { font: 16px/1.45 var(--serif); }
+.s11v .lab { padding: 1px 6px 2px; }
+.s11v .lab b { font-size: 14px; }
+.s11v .s11w { display: block; font: 12px/1.35 var(--mono); opacity: .8; margin: 2px 0 0; }
+.s11v mark { background: none; color: inherit; text-decoration: underline 2px; text-underline-offset: 3px; }
+.s11v mark.gone { text-decoration-style: dotted; text-decoration-color: var(--cu-p); }
+.s11v mark.new { text-decoration-color: var(--cu); }
+.pl.s11lg .lab.r { background: rgba(20, 16, 13, .84); }
