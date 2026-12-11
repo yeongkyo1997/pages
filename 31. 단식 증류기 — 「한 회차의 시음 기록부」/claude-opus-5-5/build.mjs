@@ -118,8 +118,8 @@ function bands(r) {
   return `<div class="bands">${out.join('')}</div>`;
 }
 const GPOS = { 'S-10': 'style="top:3svh" data-fitw="0.3"', 'S-11': 'style="top:3svh" data-fitw="0.36"', 'S-01': 'style="right:auto;left:4vw;top:auto;bottom:16svh"', 'S-04': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.3"', 'S-05': 'style="top:40svh" data-fitw="0.3"', 'S-06': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.26"', 'S-07': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.22"', 'S-08': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.36"', 'S-09': 'style="top:3svh" data-fitw="0.3"', 'S-16': 'style="top:46svh"' };
-// 거대한 숫자 III은 덮개 유리 한가운데에 새긴다(유리와 함께 커지며 엷어지는 것은 장면의 gnXf)
-const GNX = { 'T-2': { cls: 'ctr' } };
+// 거대한 숫자 III은 덮개 유리 한가운데에 새기고, IV는 마구리 한가운데에 칠한다(유리·통과 함께 움직이는 것은 장면의 gnXf)
+const GNX = { 'T-2': { cls: 'ctr' }, 'T-3': { cls: 'ctr' } };
 function sectionHtml(r) {
   if (r.kind === 'glass' || r.kind === 'trans') {
     const g = r.gn, mv = r.mv ? MV[r.mv.key]() : null;

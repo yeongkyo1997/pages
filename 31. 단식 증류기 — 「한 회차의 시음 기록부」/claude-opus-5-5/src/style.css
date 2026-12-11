@@ -202,7 +202,8 @@ html.rm .lay, html.rm .gwrap { position: relative; inset: auto; }
 html.rm .gn, html.rm .gv, html.rm .gx { position: relative; inset: auto; display: block; color: var(--paper); padding: 0 3vw; font-size: clamp(56px, 14vw, 200px); }
 html.rm .gn.ctr { left: auto; top: auto; transform: none; }
 html.rm .gv { font-size: min(clamp(64px, 16vw, 260px), var(--fit, 999px)); color: var(--cu-s); }
-html.rm .g4 .gv { color: var(--amber); }
+html.rm .g4 .gv, html.rm .g4 .gn { color: var(--amber); }
+html.rm .pl.rmx { display: none; }
 html.rm .pl { position: static; display: inline-block; opacity: 1 !important; visibility: visible !important; transform: none !important; margin: 4px; max-width: none; }
 html.rm .lay { display: flex; flex-wrap: wrap; padding: 0 3vw; pointer-events: auto; }
 html.rm .hot { position: relative; opacity: 1 !important; visibility: visible !important; transform: none !important; margin: 4px; }
@@ -312,3 +313,8 @@ html.rm .s9v, html.rm .s9n { opacity: 1; }
 .s11v mark.gone { text-decoration-style: dotted; text-decoration-color: var(--cu-p); }
 .s11v mark.new { text-decoration-color: var(--cu); }
 .pl.s11lg .lab.r { background: rgba(20, 16, 13, .84); }
+
+/* S-12 물 타기 */
+.seg { display: flex; flex: none; }
+.seg .tg + .tg { border-left: 0; }
+.pl.s12i .lab.i, .pl.s12r .lab.r { background: rgba(20, 16, 13, .84); }

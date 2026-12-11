@@ -138,6 +138,7 @@
       c.fillStyle = gl; c.fillRect(x0, yw, x1 - x0, FLOOR - yw);
     }
     c.restore();
+    door(g);
     // 지붕 단면(기와 금과 서까래 끝)
     if (g.y0 < roofY(g.x0) + RT || g.y0 < roofY(g.x1) + RT) {
       c.beginPath(); c.moveTo(x0, roofY(x0)); c.lineTo(0, RIDGE); c.lineTo(x1, roofY(x1)); c.lineTo(x1, roofY(x1) + RT); c.lineTo(0, RIDGE + RT); c.lineTo(x0, roofY(x0) + RT); c.closePath();
@@ -154,6 +155,19 @@
       c.strokeStyle = rgba('soot', 0.6); lw(g, 1); c.beginPath(); for (let y = FLOOR + 0.03; y < yb; y += 0.03) { c.moveTo(x0, y); c.lineTo(x1, y); } c.stroke();
       rect(g, x0, FLOOR, x1 - x0, pw(g, 1.5), rgba('paper', 0.12));
     }
+  }
+
+  // 정류탑 옆 출입구(충전실로 통하는 문): 돌 문설주와 상인방, 안쪽은 어둠 위로 먼 등빛이 덮여 내린다
+  const DOOR = { x0: -0.3, x1: -0.19, y0: 0.285 };
+  function door(g) {
+    const { x0, x1, y0 } = DOOR; if (!inView(g, x0 - 0.02, y0 - 0.03, x1 + 0.02, FLOOR)) return;
+    const c = g.c, gr = c.createLinearGradient(0, y0, 0, FLOOR); gr.addColorStop(0, mix('soot', 'ink', 0.15)); gr.addColorStop(0.7, mix('soot', 'ink', 0.4)); gr.addColorStop(1, mix('ink', 'paper', 0.08));
+    rect(g, x0, y0, x1 - x0, FLOOR - y0, gr);
+    const lg = c.createRadialGradient((x0 + x1) / 2 + 0.02, FLOOR - 0.03, 0.005, (x0 + x1) / 2 + 0.02, FLOOR - 0.03, 0.09); lg.addColorStop(0, rgba('paper', 0.07)); lg.addColorStop(1, rgba('paper', 0));
+    c.fillStyle = lg; c.fillRect(x0, y0, x1 - x0, FLOOR - y0);
+    for (const [a, b] of [[x0 - 0.012, x0], [x1, x1 + 0.012]]) { rect(g, a, y0 - 0.012, b - a, FLOOR - y0 + 0.012, mix('soot', 'paper', 0.16)); for (let y = y0; y < FLOOR; y += 0.026) line(g, a, y, b, y, rgba('soot', 0.6), 1); }
+    rect(g, x0 - 0.016, y0 - 0.02, x1 - x0 + 0.032, 0.012, mix('soot', 'paper', 0.2)); rect(g, x0 - 0.016, y0 - 0.02, x1 - x0 + 0.032, 0.0015, rgba('paper', 0.18));
+    rect(g, x0, FLOOR - 0.004, x1 - x0, 0.004, mix('soot', 'paper', 0.22));
   }
 
   // ── 그림: 중경(탑, 접시 창, 점검 유리 안쪽의 접시와 버블 캡) ──
@@ -316,9 +330,9 @@
     if (rd > 0 && (DXw(XA) - rd - g.x0) * g.k < 96) wtext(g, '공비점 xa', DXw(XA), DYw(XA) + rd + px(5), f12, F.mono, rgba('amber', 0.95), 'center', 'top');
     else wtext(g, '공비점 xa', DXw(XA) - ro, DYw(XA) - ro, f12, F.mono, rgba('amber', 0.95), 'right', 'bottom');
   }
-  function glassAndDiagram(g, p, K, n) {
+  function glassAndDiagram(g, p, K, n, rd) {
     if (!inView(g, WX0, WY0, WX1, WY1)) return;
-    const c = g.c, mo = mOn(p), td = smr(0.76, 0.86, p); K.rd = td > 0.01 ? RD * (0.25 + 0.75 * td) : 0;
+    const c = g.c, mo = mOn(p), td = smr(0.76, 0.86, p); K.rd = rd != null ? rd : td > 0.01 ? RD * (0.25 + 0.75 * td) : 0;
     c.save(); c.beginPath(); c.rect(WX0, WY0, WX1 - WX0, WY1 - WY0); c.clip();
     rect(g, WX0, WY0, WX1 - WX0, WY1 - WY0, rgba('soot', 0.7 - 0.62 * mo + 0.1 * smr(0.6, 0.66, p) + 0.14 * smr(0.76, 0.84, p)));
     const sh = c.createLinearGradient(WX0, WY0, WX1, WY1); sh.addColorStop(0.18, rgba('paper', 0)); sh.addColorStop(0.3, rgba('paper', 0.06)); sh.addColorStop(0.4, rgba('paper', 0));
@@ -330,7 +344,12 @@
   const GR = [[-0.34, 0.16, '말', 1], [0.3, 0.22, '이', 1], [0.0, -0.3, '맞', 0.5]];
   function tokenDrop(g, p, K, n, th) {
     const t = smr(0.76, 0.86, p); if (t < 0.01) return;
-    const c = g.c, x = DXw(XA), y = DYw(XA), r = RD * (0.25 + 0.75 * t) * (0.94 + 0.06 * th);
+    const gf = [0, 1, 2].map((i) => inv(0.8 + 0.04 * i, i === 2 ? 0.9 : 0.84 + 0.04 * i, p));
+    dropBody(g, DXw(XA), DYw(XA), RD * (0.25 + 0.75 * t) * (0.94 + 0.06 * th), th, gf, 1, K, n);
+  }
+  // 방울의 몸: 그늘, 렌즈(아래 선도가 크게 비친다), 유리 구슬, 글자 알갱이(gf: 알갱이마다 찬 정도), 빛
+  function dropBody(g, x, y, r, th, gf, lensA, K, n) {
+    const c = g.c;
     if (!inView(g, x - r * 1.3, y - r * 1.3, x + r * 1.3, y + r * 1.3)) return;
     // 유리 위의 그늘
     const sg = c.createRadialGradient(x + r * 0.14, y + r * 0.2, r * 0.6, x + r * 0.14, y + r * 0.2, r * 1.15); sg.addColorStop(0, rgba('soot', 0.4)); sg.addColorStop(1, rgba('soot', 0));
@@ -338,9 +357,11 @@
     // 렌즈: 방울 아래의 선도가 크게 비친다
     c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip();
     c.fillStyle = rgba('soot', 0.35); c.fillRect(x - r, y - r, 2 * r, 2 * r);
-    c.translate(x, y); c.scale(1.45, 1.45); c.translate(-x, -y);
-    const g2 = Object.assign({}, g, { k: g.k * 1.45, px: g.px / 1.45, x0: x - (x - g.x0) / 1.45, x1: x + (g.x1 - x) / 1.45, y0: y - (y - g.y0) / 1.45, y1: y + (g.y1 - y) / 1.45 });
-    diagram(g2, K, n, true);
+    if (lensA > 0.01 && K) {
+      c.globalAlpha = lensA; c.translate(x, y); c.scale(1.45, 1.45); c.translate(-x, -y);
+      const g2 = Object.assign({}, g, { k: g.k * 1.45, px: g.px / 1.45, x0: x - (x - g.x0) / 1.45, x1: x + (g.x1 - x) / 1.45, y0: y - (y - g.y0) / 1.45, y1: y + (g.y1 - y) / 1.45 });
+      diagram(g2, K, n, true);
+    }
     c.restore();
     // 몸(가장자리가 짙고 가운데가 맑은 유리 구슬)
     const bg = c.createRadialGradient(x - r * 0.25, y - r * 0.3, r * 0.1, x, y, r);
@@ -350,9 +371,8 @@
     if (th > 0.01) { c.strokeStyle = rgba('amber', 0.5 * Math.min(1, th)); lw(g, 3); c.beginPath(); c.arc(x, y, r * 1.012, 0, TAU); c.stroke(); }
     // 글자 알갱이
     if (C22) {
-      const fill = (i) => inv(0.8 + 0.04 * i, i === 2 ? 0.9 : 0.84 + 0.04 * i, p);
       GR.forEach(([gx, gy, ch, part], i) => {
-        const f = fill(i); if (f <= 0) return;
+        const f = gf[i]; if (f <= 0) return;
         const e = sm(f), cx = x + gx * r, cy = lerp(y - r * 0.92, y + gy * r, e), gr = r * 0.25 * (0.45 + 0.55 * e);
         c.save(); c.globalAlpha = Math.min(1, f * 1.6);
         if (part < 1) { c.beginPath(); c.rect(cx - gr * 1.2, cy - gr * 1.2, gr * 1.2, gr * 2.4); c.clip(); }
@@ -454,6 +474,14 @@
     },
     // 거대한 숫자 11은 거리2로 내려가며 엷어진다(접시 창을 가리지 않게)
     gnXf(sc, b) { return b.el.classList.contains('gn') ? { m: 1, a: 1 - smr(0.17, 0.23, sc.pL.near), cx: 0, cy: 0 } : null; },
+    // 전환 ㄷ이 쓰는 것: 이 잔의 끝 화면(한 카메라로, 방울은 빼고 그릴 수 있다)과 토큰 한 방울
+    paint(g, o) {
+      const L = lay(o.sc), K = stepsOf(o.R || 6), n = K.N;
+      sky(g, L); house(g); g.world(); tower(g, L, n); interior(g, 1, n); frame(g);
+      glassAndDiagram(g, 1, K, n, o.rd != null ? o.rd : o.drop ? null : 0); if (o.drop) tokenDrop(g, 1, K, n, 1);
+    },
+    dropAt(g, x, y, r, lensA, R) { const K = stepsOf(R || 6); dropBody(g, x, y, r, 1, [1, 1, 1], lensA, K, K.N); },
+    XA: () => [DXw(XA), DYw(XA)], RD, FLOOR, DOOR,
     cuts: [0, 0.25, 0.5, 0.75, 1],
     cutCap: (i) => ['지붕 위로 솟은 정류탑', '접시가 하나씩 빛나고 선도 왼쪽 아래에서 계단이 시작된다', '버블 캡: 증기가 틈으로 빠져 액체를 뒤집는다', '계단이 공비점에 다가갈수록 작아져 거의 겹친다', '공비점의 토큰 한 방울과 글자 알갱이'][i]
   };

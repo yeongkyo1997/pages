@@ -213,7 +213,8 @@ html.rm .lay, html.rm .gwrap { position: relative; inset: auto; }
 html.rm .gn, html.rm .gv, html.rm .gx { position: relative; inset: auto; display: block; color: var(--paper); padding: 0 3vw; font-size: clamp(56px, 14vw, 200px); }
 html.rm .gn.ctr { left: auto; top: auto; transform: none; }
 html.rm .gv { font-size: min(clamp(64px, 16vw, 260px), var(--fit, 999px)); color: var(--cu-s); }
-html.rm .g4 .gv { color: var(--amber); }
+html.rm .g4 .gv, html.rm .g4 .gn { color: var(--amber); }
+html.rm .pl.rmx { display: none; }
 html.rm .pl { position: static; display: inline-block; opacity: 1 !important; visibility: visible !important; transform: none !important; margin: 4px; max-width: none; }
 html.rm .lay { display: flex; flex-wrap: wrap; padding: 0 3vw; pointer-events: auto; }
 html.rm .hot { position: relative; opacity: 1 !important; visibility: visible !important; transform: none !important; margin: 4px; }
@@ -324,6 +325,11 @@ html.rm .s9v, html.rm .s9n { opacity: 1; }
 .s11v mark.new { text-decoration-color: var(--cu); }
 .pl.s11lg .lab.r { background: rgba(20, 16, 13, .84); }
 
+/* S-12 물 타기 */
+.seg { display: flex; flex: none; }
+.seg .tg + .tg { border-left: 0; }
+.pl.s12i .lab.i, .pl.s12r .lab.r { background: rgba(20, 16, 13, .84); }
+
 </style>
 </head>
 <body>
@@ -369,7 +375,7 @@ html.rm .s9v, html.rm .s9n { opacity: 1; }
 <section class="sc pin glass g3" id="S-11" style="--hd:300;--hm:240" aria-labelledby="h-S-11">
 <div class="stage"><div class="gwrap"><h2 class="gn" id="h-S-11" data-mat="dew" data-fill="0,0.1"><span class="gt">11</span><span class="sr"> 공비점 — 더 줄일 수 없는 자리</span></h2><h3 class="gv" data-mat="dew" data-fill="0.8,0.9" data-num="verified" style="top:3svh" data-fitw="0.36"><b>2.5</b><small>글자 / 토큰</small><span class="sr"> 22번 방울당 글자</span></h3></div><div class="lay"></div></div><div class="bands"><div class="band" style="--bt-d:123.0;--bt-m:99.0"><div class="bh"><span class="deco" data-t="deco">정류탑 점검 유리 · <span class="len" data-num="counted">300</span>svh · 거리1–5 · 접사 2회</span><span class="brass" aria-hidden="true">S-11</span></div><p class="line self" data-t="body"><span class="mk-self"><svg class="tulip" viewBox="0 0 10 14" aria-hidden="true"><path d="M2 1c-1 3-1 5 1 7 1 1 1 2 1 3v1H2.5v1h5v-1H6v-1c0-1 0-2 1-3 2-2 2-4 1-7z" fill="none" stroke="currentColor" stroke-width="1"/></svg><span class="sr">「자가 품평」 </span></span>이 아래로 더 졸이면 조건이 증발해, 남은 문장이 원문에 없던 주장을 합니다.</p></div></div></section>
 <section class="sc pin trans g4 grpIV" id="T-3" style="--hd:240;--hm:190" aria-labelledby="h-T-3">
-<div class="stage"><div class="gwrap"><h2 class="gn" id="h-T-3" data-mat="stencil" data-fill="0.38,0.6" data-rec="1"><span class="gt">IV</span><span class="sr"> 전환 통 굴리기 — 묶음 III에서 IV로</span></h2></div><div class="lay"></div></div></section>
+<div class="stage"><div class="gwrap"><h2 class="gn ctr" id="h-T-3" data-mat="stencil" data-fill="0.42,0.57" data-rec="1"><span class="gt">IV</span><span class="sr"> 전환 통 굴리기 — 묶음 III에서 IV로</span></h2></div><div class="lay"></div></div></section>
 <section class="sc pin glass g4" id="S-12" style="--hd:280;--hm:220" aria-labelledby="h-S-12">
 <div class="stage"><div class="gwrap"><h2 class="gn" id="h-S-12" data-mat="stencil" data-fill="0,0.2"><span class="gt">12</span><span class="sr"> 물 타기 — 다시 늘리면</span></h2><h3 class="gv" data-mat="stencil" data-fill="0.6,0.72" data-num="derived" ><b>5</b><small>배</small><span class="sr"> 9번 ÷ 8번</span></h3></div><div class="lay"></div></div><div class="bands"><div class="band" style="--bt-d:117.0;--bt-m:100.0"><div class="bh"><span class="deco" data-t="deco">충전실 희석 실린더 · <span class="len" data-num="counted">280</span>svh · 거리1–5 · 접사 1회</span><span class="brass" aria-hidden="true">S-12</span></div><p class="line self" data-t="body"><span class="mk-self"><svg class="tulip" viewBox="0 0 10 14" aria-hidden="true"><path d="M2 1c-1 3-1 5 1 7 1 1 1 2 1 3v1H2.5v1h5v-1H6v-1c0-1 0-2 1-3 2-2 2-4 1-7z" fill="none" stroke="currentColor" stroke-width="1"/></svg><span class="sr">「자가 품평」 </span></span>짧은 글을 도로 늘리면 빈자리를 제 문장이 채웁니다. 원문을 되살린 것이 아닙니다.</p></div></div></section>
 <section class="sc flow pipe" id="P-12" style="--hd:70;--hm:80" aria-label="배관 구간: S-12에서 S-13로"><div class="stage"><div class="lay"></div></div></section>
@@ -638,10 +644,12 @@ function stepScene(sc, dt, H) {
   P.lx = fx; P.ly = fy;
 }
 
+// 감쇠 사인의 첫 마루가 표의 px(4–8)과 같도록 나눈다(첫 마루는 진폭의 약 0.71)
+const SHK = (() => { const t = Math.atan(38 / 9) / 38; return Math.exp(-9 * t) * Math.sin(38 * t); })();
 function shakeOf(sc) {
   const tau = E.t - sc.shake.t0;
   if (tau > 0.5 || tau < 0) return 0;
-  return sc.shake.a * Math.exp(-tau * 9) * Math.sin(tau * 38);
+  return sc.shake.a / SHK * Math.exp(-tau * 9) * Math.sin(tau * 38);
 }
 
 // 층별 화면 이동(시차)
@@ -1210,7 +1218,12 @@ function drawGiants(sc, ctx) {
     const xf = sc.def.gnXf ? sc.def.gnXf(sc, b) : null;   // 장면이 거대한 숫자를 캔버스의 물체와 함께 키우거나 엷게 할 때
     if (xf && xf.a <= 0.01) continue;
     ctx.setTransform(E.dpr, 0, 0, E.dpr, 0, 0);
-    if (xf) { ctx.save(); ctx.globalAlpha = xf.a; const cy = xf.cy + sc.sTop + sh; ctx.translate(xf.cx, cy); ctx.scale(xf.m, xf.m); ctx.translate(-xf.cx, -cy); }
+    if (xf) {
+      ctx.save(); ctx.globalAlpha = xf.a;
+      // px, py가 있으면 글자 상자의 가운데를 그 자리로 옮기고 r만큼 돌린다(통 마구리에 칠한 IV)
+      if (xf.px != null) { const ocx = b.x + b.w / 2, ocy = b.y + b.h / 2 + sc.sTop + sh; ctx.translate(xf.px, xf.py + sc.sTop + sh); if (xf.r) ctx.rotate(xf.r); ctx.scale(xf.m, xf.m); ctx.translate(-ocx, -ocy); }
+      else { const cy = xf.cy + sc.sTop + sh; ctx.translate(xf.cx, cy); ctx.scale(xf.m, xf.m); ctx.translate(-xf.cx, -cy); }
+    }
     ctx.drawImage(b.off, b.x, b.y + sc.sTop + sh, b.w, b.h);
     if (xf) ctx.restore();
   }
@@ -4708,6 +4721,7 @@ function drawGiants(sc, ctx) {
       c.fillStyle = gl; c.fillRect(x0, yw, x1 - x0, FLOOR - yw);
     }
     c.restore();
+    door(g);
     // 지붕 단면(기와 금과 서까래 끝)
     if (g.y0 < roofY(g.x0) + RT || g.y0 < roofY(g.x1) + RT) {
       c.beginPath(); c.moveTo(x0, roofY(x0)); c.lineTo(0, RIDGE); c.lineTo(x1, roofY(x1)); c.lineTo(x1, roofY(x1) + RT); c.lineTo(0, RIDGE + RT); c.lineTo(x0, roofY(x0) + RT); c.closePath();
@@ -4724,6 +4738,19 @@ function drawGiants(sc, ctx) {
       c.strokeStyle = rgba('soot', 0.6); lw(g, 1); c.beginPath(); for (let y = FLOOR + 0.03; y < yb; y += 0.03) { c.moveTo(x0, y); c.lineTo(x1, y); } c.stroke();
       rect(g, x0, FLOOR, x1 - x0, pw(g, 1.5), rgba('paper', 0.12));
     }
+  }
+
+  // 정류탑 옆 출입구(충전실로 통하는 문): 돌 문설주와 상인방, 안쪽은 어둠 위로 먼 등빛이 덮여 내린다
+  const DOOR = { x0: -0.3, x1: -0.19, y0: 0.285 };
+  function door(g) {
+    const { x0, x1, y0 } = DOOR; if (!inView(g, x0 - 0.02, y0 - 0.03, x1 + 0.02, FLOOR)) return;
+    const c = g.c, gr = c.createLinearGradient(0, y0, 0, FLOOR); gr.addColorStop(0, mix('soot', 'ink', 0.15)); gr.addColorStop(0.7, mix('soot', 'ink', 0.4)); gr.addColorStop(1, mix('ink', 'paper', 0.08));
+    rect(g, x0, y0, x1 - x0, FLOOR - y0, gr);
+    const lg = c.createRadialGradient((x0 + x1) / 2 + 0.02, FLOOR - 0.03, 0.005, (x0 + x1) / 2 + 0.02, FLOOR - 0.03, 0.09); lg.addColorStop(0, rgba('paper', 0.07)); lg.addColorStop(1, rgba('paper', 0));
+    c.fillStyle = lg; c.fillRect(x0, y0, x1 - x0, FLOOR - y0);
+    for (const [a, b] of [[x0 - 0.012, x0], [x1, x1 + 0.012]]) { rect(g, a, y0 - 0.012, b - a, FLOOR - y0 + 0.012, mix('soot', 'paper', 0.16)); for (let y = y0; y < FLOOR; y += 0.026) line(g, a, y, b, y, rgba('soot', 0.6), 1); }
+    rect(g, x0 - 0.016, y0 - 0.02, x1 - x0 + 0.032, 0.012, mix('soot', 'paper', 0.2)); rect(g, x0 - 0.016, y0 - 0.02, x1 - x0 + 0.032, 0.0015, rgba('paper', 0.18));
+    rect(g, x0, FLOOR - 0.004, x1 - x0, 0.004, mix('soot', 'paper', 0.22));
   }
 
   // ── 그림: 중경(탑, 접시 창, 점검 유리 안쪽의 접시와 버블 캡) ──
@@ -4886,9 +4913,9 @@ function drawGiants(sc, ctx) {
     if (rd > 0 && (DXw(XA) - rd - g.x0) * g.k < 96) wtext(g, '공비점 xa', DXw(XA), DYw(XA) + rd + px(5), f12, F.mono, rgba('amber', 0.95), 'center', 'top');
     else wtext(g, '공비점 xa', DXw(XA) - ro, DYw(XA) - ro, f12, F.mono, rgba('amber', 0.95), 'right', 'bottom');
   }
-  function glassAndDiagram(g, p, K, n) {
+  function glassAndDiagram(g, p, K, n, rd) {
     if (!inView(g, WX0, WY0, WX1, WY1)) return;
-    const c = g.c, mo = mOn(p), td = smr(0.76, 0.86, p); K.rd = td > 0.01 ? RD * (0.25 + 0.75 * td) : 0;
+    const c = g.c, mo = mOn(p), td = smr(0.76, 0.86, p); K.rd = rd != null ? rd : td > 0.01 ? RD * (0.25 + 0.75 * td) : 0;
     c.save(); c.beginPath(); c.rect(WX0, WY0, WX1 - WX0, WY1 - WY0); c.clip();
     rect(g, WX0, WY0, WX1 - WX0, WY1 - WY0, rgba('soot', 0.7 - 0.62 * mo + 0.1 * smr(0.6, 0.66, p) + 0.14 * smr(0.76, 0.84, p)));
     const sh = c.createLinearGradient(WX0, WY0, WX1, WY1); sh.addColorStop(0.18, rgba('paper', 0)); sh.addColorStop(0.3, rgba('paper', 0.06)); sh.addColorStop(0.4, rgba('paper', 0));
@@ -4900,7 +4927,12 @@ function drawGiants(sc, ctx) {
   const GR = [[-0.34, 0.16, '말', 1], [0.3, 0.22, '이', 1], [0.0, -0.3, '맞', 0.5]];
   function tokenDrop(g, p, K, n, th) {
     const t = smr(0.76, 0.86, p); if (t < 0.01) return;
-    const c = g.c, x = DXw(XA), y = DYw(XA), r = RD * (0.25 + 0.75 * t) * (0.94 + 0.06 * th);
+    const gf = [0, 1, 2].map((i) => inv(0.8 + 0.04 * i, i === 2 ? 0.9 : 0.84 + 0.04 * i, p));
+    dropBody(g, DXw(XA), DYw(XA), RD * (0.25 + 0.75 * t) * (0.94 + 0.06 * th), th, gf, 1, K, n);
+  }
+  // 방울의 몸: 그늘, 렌즈(아래 선도가 크게 비친다), 유리 구슬, 글자 알갱이(gf: 알갱이마다 찬 정도), 빛
+  function dropBody(g, x, y, r, th, gf, lensA, K, n) {
+    const c = g.c;
     if (!inView(g, x - r * 1.3, y - r * 1.3, x + r * 1.3, y + r * 1.3)) return;
     // 유리 위의 그늘
     const sg = c.createRadialGradient(x + r * 0.14, y + r * 0.2, r * 0.6, x + r * 0.14, y + r * 0.2, r * 1.15); sg.addColorStop(0, rgba('soot', 0.4)); sg.addColorStop(1, rgba('soot', 0));
@@ -4908,9 +4940,11 @@ function drawGiants(sc, ctx) {
     // 렌즈: 방울 아래의 선도가 크게 비친다
     c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip();
     c.fillStyle = rgba('soot', 0.35); c.fillRect(x - r, y - r, 2 * r, 2 * r);
-    c.translate(x, y); c.scale(1.45, 1.45); c.translate(-x, -y);
-    const g2 = Object.assign({}, g, { k: g.k * 1.45, px: g.px / 1.45, x0: x - (x - g.x0) / 1.45, x1: x + (g.x1 - x) / 1.45, y0: y - (y - g.y0) / 1.45, y1: y + (g.y1 - y) / 1.45 });
-    diagram(g2, K, n, true);
+    if (lensA > 0.01 && K) {
+      c.globalAlpha = lensA; c.translate(x, y); c.scale(1.45, 1.45); c.translate(-x, -y);
+      const g2 = Object.assign({}, g, { k: g.k * 1.45, px: g.px / 1.45, x0: x - (x - g.x0) / 1.45, x1: x + (g.x1 - x) / 1.45, y0: y - (y - g.y0) / 1.45, y1: y + (g.y1 - y) / 1.45 });
+      diagram(g2, K, n, true);
+    }
     c.restore();
     // 몸(가장자리가 짙고 가운데가 맑은 유리 구슬)
     const bg = c.createRadialGradient(x - r * 0.25, y - r * 0.3, r * 0.1, x, y, r);
@@ -4920,9 +4954,8 @@ function drawGiants(sc, ctx) {
     if (th > 0.01) { c.strokeStyle = rgba('amber', 0.5 * Math.min(1, th)); lw(g, 3); c.beginPath(); c.arc(x, y, r * 1.012, 0, TAU); c.stroke(); }
     // 글자 알갱이
     if (C22) {
-      const fill = (i) => inv(0.8 + 0.04 * i, i === 2 ? 0.9 : 0.84 + 0.04 * i, p);
       GR.forEach(([gx, gy, ch, part], i) => {
-        const f = fill(i); if (f <= 0) return;
+        const f = gf[i]; if (f <= 0) return;
         const e = sm(f), cx = x + gx * r, cy = lerp(y - r * 0.92, y + gy * r, e), gr = r * 0.25 * (0.45 + 0.55 * e);
         c.save(); c.globalAlpha = Math.min(1, f * 1.6);
         if (part < 1) { c.beginPath(); c.rect(cx - gr * 1.2, cy - gr * 1.2, gr * 1.2, gr * 2.4); c.clip(); }
@@ -5024,8 +5057,489 @@ function drawGiants(sc, ctx) {
     },
     // 거대한 숫자 11은 거리2로 내려가며 엷어진다(접시 창을 가리지 않게)
     gnXf(sc, b) { return b.el.classList.contains('gn') ? { m: 1, a: 1 - smr(0.17, 0.23, sc.pL.near), cx: 0, cy: 0 } : null; },
+    // 전환 ㄷ이 쓰는 것: 이 잔의 끝 화면(한 카메라로, 방울은 빼고 그릴 수 있다)과 토큰 한 방울
+    paint(g, o) {
+      const L = lay(o.sc), K = stepsOf(o.R || 6), n = K.N;
+      sky(g, L); house(g); g.world(); tower(g, L, n); interior(g, 1, n); frame(g);
+      glassAndDiagram(g, 1, K, n, o.rd != null ? o.rd : o.drop ? null : 0); if (o.drop) tokenDrop(g, 1, K, n, 1);
+    },
+    dropAt(g, x, y, r, lensA, R) { const K = stepsOf(R || 6); dropBody(g, x, y, r, 1, [1, 1, 1], lensA, K, K.N); },
+    XA: () => [DXw(XA), DYw(XA)], RD, FLOOR, DOOR,
     cuts: [0, 0.25, 0.5, 0.75, 1],
     cutCap: (i) => ['지붕 위로 솟은 정류탑', '접시가 하나씩 빛나고 선도 왼쪽 아래에서 계단이 시작된다', '버블 캡: 증기가 틈으로 빠져 액체를 뒤집는다', '계단이 공비점에 다가갈수록 작아져 거의 겹친다', '공비점의 토큰 한 방울과 글자 알갱이'][i]
+  };
+})();
+
+// ▸ sc/s12.js
+// ── S-12 물 타기: 다시 늘리면 ───────────────────────────────────────────
+// 월드(거리1): 충전실. 바닥 FL. 가운데 희석 실린더, 그 위 벽 받침의 구리 물 주전자, 뒤 벽의 가는 격자선 판.
+// 왼쪽 받침대에는 전환 ㄷ에서 굴러 와 고임목에 멈춘 통(마구리에 IV), 오른쪽 낮은 선반에 S-04에서 떠 둔 워시 병.
+// 실린더 바닥의 기준 층은 8번 한 칸(전환 ㄷ의 토큰 한 방울이 퍼진 것)이다. p는 더해진 물의 양이고(설명용),
+// 물은 같은 눈금으로 9번 높이까지 차서 p 0.72에 9번 ÷ 8번이 물기둥의 높이로 확정된다.
+(function () {
+  const FL = 0.42, CX = 0, CR = 0.036, GW = 0.003, YB = FL - 0.012, YM = YB - 0.132;           // 바닥, 실린더(안 반지름, 유리 두께, 안 바닥, 아가리)
+  const V8 = isFilled(8) ? CELL(8).v.usd : null, V9 = isFilled(9) ? CELL(9).v.usd : null;
+  const NR = V8 && V9 ? V9 / V8 : null, NV = NR || 5;                                            // 9번 ÷ 8번(빈 칸이면 다섯 칸의 점선 윤곽)
+  const DH = Math.min(0.022, (YB - YM - 0.016) / (NV + 0.3)), LV = (u) => YB - u * DH;           // 눈금 한 칸 = 8번 값
+  // 통: 마구리 반지름 RH, 받침대 윗면 YR, 마구리 가운데 (XK, YK). 먼 쪽은 OV만큼 비켜 RHO배 작게(비스듬히 내려다본 깊이)
+  const RH = 0.031, XK = -0.098, YR = YM + 0.0645, YK = YR - 0.030, OV = [0.03, -0.1], RHO = 1.15, RB = 1.16 * RH;
+  const JP = [0.046, YM - 0.052];                                                                 // 주전자 굴대
+  const BENCH = { x0: 0.06, x1: 0.22, y: FL - 0.06 }, BOT = { x: 0.118, h: 0.074, r: 0.02 };      // 낮은 선반과 워시 병
+  const BX0 = CX - 0.078, BX1 = CX + 0.078, BY0 = YM - 0.036, BY1 = FL - 0.03, GS = 0.0025;      // 격자선 판(가는 칸 GS)
+  const CT = 0.6, BJ = 0.0035;                                                                    // 흐림 문턱 조성, 기름 방울의 B(설명용)
+
+  // ── 모형(설명용) ──
+  const wOf = (p) => inv(0.12, 0.72, p);                                     // 부은 물
+  const hOf = (p, th) => 1 + (NV - 1) * wOf(p) + Math.max(0, th - 1) * 0.6;  // 물기둥 꼭대기(칸): 문턱에서 조금 넘쳤다 가라앉는다
+  const mixOf = (p) => sm(inv(0.14, 0.92, p));                               // 섞인 정도
+  const pourOf = (p) => smr(0.08, 0.14, p) * (1 - smr(0.7, 0.75, p));        // 주전자에서 흐르는 정도
+  // 조성 c(u) = 원액 몫: 섞이기 전엔 기준 층(1) 위에 물(0), 섞일수록 경계가 넓어지며 평균 1/h로 간다
+  function cAt(u, h, m) { const s = 0.07 + 0.6 * m; return lerp(1 - smr(1 - s, 1 + s, u), 1 / h, m); }
+  // 흐림: 원액 몫이 문턱 아래로 내려간 정도의 smoothstep(기름이 남아 있어야 흐려진다)
+  const cloudOf = (c, chill) => smr(0, 0.22, CT - c) * smr(0.03, 0.12, c) * (chill ? 0.1 : 1);
+  // 기름 방울이 맺히는 빈도 J = J0 × exp(−B / Δ²), Δ = 문턱 − c
+  const jOf = (c) => { const d = CT - c; return d <= 0 ? 0 : Math.exp(-BJ / (d * d)); };
+  function stOf(sc, p, o = {}) {
+    const st = (sc && sc.st) || {}, th = o.th != null ? o.th : 0;
+    return { p, th, h: hOf(p, th), m: mixOf(p), pour: pourOf(p), fast: !!st.fast, chill: !!st.chill, ref: o.ref != null ? o.ref : 1, ph: p * 40 };
+  }
+  // p 0.5의 흐림 선단 높이(접사가 겨누는 자리)
+  let FU = null;
+  function frontU() {
+    if (FU != null) return FU;
+    const h = hOf(0.5, 0), m = mixOf(0.5); FU = 1;
+    for (let u = 0.2; u < h; u += 0.005) if (cloudOf(cAt(u, h, m), false) >= 0.5) { FU = u; break; }
+    return FU;
+  }
+
+  // ── 자리와 카메라 ──
+  let LC = { key: '' };
+  function lay(sc) {
+    const live = !E.stillWH, VW = live ? E.W : E.stillWH[0], VH = live ? ((sc && sc.hs) || E.H) : E.stillWH[1], res = live ? botRes(sc) : 0;
+    const key = VW + 'x' + VH + 'x' + res; if (LC.key === key) return LC;
+    LC = { key, live, VW, VH, S: Math.min(VW, VH), res, port: VW < VH * 0.9, VHu: VH - res };
+    return LC;
+  }
+  // 월드 상자 b를 화면의 여백 m 안에 맞춘다
+  function fitBox(L, b, sMax, m) {
+    const aw = Math.max(40, L.VW - m.l - m.r), ah = Math.max(40, L.VHu - m.t - m.b), bw = b[2] - b[0], bh = b[3] - b[1];
+    const s = Math.max(1, Math.min(sMax, aw / (bw * L.S), ah / (bh * L.S))), k = s * L.S;
+    return { s, x: (b[0] + b[2]) / 2 + (L.VW / 2 - (m.l + aw / 2)) / k, y: (b[1] + b[3]) / 2 + (L.VH / 2 - (m.t + ah / 2)) / k };
+  }
+  const gnBot = (sc, L) => { const b = L.live && sc && sc.gnBox ? sc.gnBox.find((x) => x.el.classList.contains('gn')) : null; return b ? b.y + b.h : 0.03 * L.VH + 0.24 * Math.min(L.VW, 1660) * 0.8; };
+  const gvBot = (sc, L) => { const b = L.live && sc && sc.gnBox ? sc.gnBox.find((x) => x.el.classList.contains('gv')) : null; return b ? b.y + b.h : 0.5 * L.VH; };
+  // 거리2(통과 실린더) → 거리3(물줄기가 든 자리) → 거리5(흐림의 선단) → 거리2(눈금) → 거리1(충전실)
+  function camA(sc) { const L = lay(sc); return fitBox(L, [XK - 0.046, YM - 0.072, 0.088, FL + 0.008], 4, L.port ? { l: 10, r: 10, t: gnBot(sc, L) + 8, b: 10 } : { l: 24, r: Math.max(24, 0.25 * L.VW), t: 24, b: 16 }); }
+  function cam12(sc, p) {
+    const L = lay(sc), { VW, VH, VHu, port, live } = L, st = (sc && sc.st) || {};
+    const A = camA(sc);
+    const bandR = st.bandR || (0.03 * VW + Math.min(476, 0.46 * VW)), fH = (st.lf && st.lf.h) || 64;
+    const B = fitBox(L, [CX - CR - 0.008, LV(2.7), CX + CR + 0.008, LV(0.35)], 12, port ? { l: 8, r: 8, t: 12 + fH + 12, b: 12 } : { l: live ? bandR + 16 : 24, r: 24, t: 24, b: 24 });
+    const kM = 150 * L.S, mY = port && live ? 0.58 * VHu : VHu / 2;
+    const M = { s: 150, x: CX - 0.013, y: LV(frontU()) + (VH / 2 - mY) / kM };
+    const A2 = fitBox(L, [CX - CR - 0.032, YM - 0.024, CX + CR + 0.014, FL + 0.008], 4, port ? { l: 8, r: Math.round(0.44 * VW), t: Math.min(Math.round(0.5 * VHu), gvBot(sc, L) + 12), b: 12 } : { l: 24, r: Math.round(0.56 * VW), t: 24, b: 16 });
+    const D = fitBox(L, [XK - 0.2, YM - 0.12, 0.25, FL + 0.03], 1.3, port ? { l: 8, r: 8, t: Math.max(gnBot(sc, L), port ? gvBot(sc, L) : 0) + 8, b: 12 } : { l: 24, r: 24, t: 24, b: 24 });
+    if (sc && sc.st) sc.st.cams = { A, A2 };
+    const keys = [[0, A], [0.12, A], [0.22, B], [0.34, { s: B.s, x: B.x, y: B.y - 0.004 }], [0.44, M], [0.56, { s: 150, x: M.x + 0.0005, y: M.y - 0.0004 }],
+      [0.64, A2], [0.8, { s: A2.s, x: A2.x, y: A2.y - 0.001 }], [0.9, D], [1, D]];
+    return camAt(keys.map(([q, v]) => [q, distOf(v.s), v.x, v.y]), p);
+  }
+
+  // ── 통(화면 픽셀): 가까운 마구리 가운데 (x, y) 반지름 r, 먼 쪽이 모이는 점 (vx, vy)와 깊이 비 rho, 굴린 각 phi(0이면 마개 구멍이 위) ──
+  // 몸통은 단면 원을 먼 쪽부터 겹쳐 칠한다. 가까운 원이 먼 원의 안쪽을 덮으므로 널과 테는 테두리에 남는 만큼만 보인다.
+  const NSTAVE = 22, HOOP = [1, 3, 6, 12, 15, 17], MS = 18;
+  function cpt(P, t) { const s = 1 / (1 + (P.rho - 1) * t); return { cx: P.vx + (P.x - P.vx) * s, cy: P.vy + (P.y - P.vy) * s, r: P.r * s * (1 + 0.16 * (1 - (2 * t - 1) * (2 * t - 1))) }; }
+  function bungOf(P) {
+    const a = cpt(P, 0.5), th = P.phi - Math.PI / 2, x = a.cx + a.r * Math.cos(th), y = a.cy + a.r * Math.sin(th);
+    let vis = 1;
+    for (const t of [0, 0.1, 0.2, 0.3, 0.4, 0.46]) { const b = cpt(P, t); vis = Math.min(vis, clamp((Math.hypot(x - b.cx, y - b.cy) - b.r) / (0.05 * P.r) + 0.5)); }
+    return { x, y, vis, nx: Math.cos(th), ny: Math.sin(th), r: a.r };
+  }
+  function caskDraw(c, P, o = {}) {
+    if (P.r < 1) return;
+    const lwp = (v) => Math.max(0.6, P.r * v);
+    let q = cpt(P, 1); c.fillStyle = mix('ink', 'soot', 0.45); c.beginPath(); c.arc(q.cx, q.cy, q.r, 0, TAU); c.fill();
+    for (let i = MS; i >= 1; i--) {
+      const a = cpt(P, i / MS), b = cpt(P, (i - 1) / MS);
+      const gr = c.createLinearGradient(a.cx, a.cy - a.r, a.cx, a.cy + a.r);
+      gr.addColorStop(0, mix('cu', 'paper', 0.1)); gr.addColorStop(0.3, mix('cu', 'ink', 0.38)); gr.addColorStop(1, mix('ink', 'soot', 0.55));
+      c.fillStyle = gr; c.beginPath(); c.arc(a.cx, a.cy, a.r, 0, TAU); c.fill();
+      if (HOOP.includes(i)) { c.strokeStyle = mix('ink', 'soot', 0.3); c.lineWidth = lwp(0.06); c.beginPath(); c.arc(a.cx, a.cy, a.r - lwp(0.03), 0, TAU); c.stroke(); c.strokeStyle = rgba('paper', 0.14); c.lineWidth = lwp(0.008); c.beginPath(); c.arc(a.cx, a.cy, a.r - lwp(0.058), Math.PI * 1.05, Math.PI * 1.95); c.stroke(); }
+      if (i === MS / 2) {   // 마개 구멍(가운데 널)
+        const th = P.phi - Math.PI / 2, bx = a.cx + a.r * Math.cos(th) * 0.985, by = a.cy + a.r * Math.sin(th) * 0.985, br = a.r * 0.075;
+        c.save(); c.translate(bx, by); c.rotate(th + Math.PI / 2); c.fillStyle = mix('soot', 'ink', 0.2); c.beginPath(); c.ellipse(0, 0, br, br * 0.4, 0, 0, TAU); c.fill();
+        c.strokeStyle = mix('cu', 'paper', 0.25, 0.7); c.lineWidth = lwp(0.008); c.beginPath(); c.ellipse(0, 0, br * 1.25, br * 0.55, 0, Math.PI, TAU); c.stroke(); c.restore();
+      }
+      c.strokeStyle = rgba('soot', 0.6); c.lineWidth = lwp(0.006); c.beginPath();
+      for (let j = 0; j < NSTAVE; j++) { const th = P.phi + j * TAU / NSTAVE; c.moveTo(a.cx + a.r * Math.cos(th), a.cy + a.r * Math.sin(th)); c.lineTo(b.cx + b.r * Math.cos(th), b.cy + b.r * Math.sin(th)); }
+      c.stroke();
+    }
+    caskHeadP(c, P, o);
+  }
+  // 가까운 마구리: 널 끝(전), 홈, 마구리 판 다섯, 나뭇결, 못 자국, 칠한 IV
+  function caskHeadP(c, P, o) {
+    const { x, y, r, phi } = P, lwp = (v) => Math.max(0.6, r * v);
+    const rg = c.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.1, x, y, r);
+    rg.addColorStop(0, mix('cu', 'paper', 0.18)); rg.addColorStop(0.7, mix('cu', 'ink', 0.42)); rg.addColorStop(1, mix('ink', 'soot', 0.4));
+    c.fillStyle = rg; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
+    c.strokeStyle = mix('ink', 'soot', 0.35); c.lineWidth = lwp(0.05); c.beginPath(); c.arc(x, y, r * 0.955, 0, TAU); c.stroke();     // 전(널 끝)과 홈
+    c.strokeStyle = rgba('paper', 0.18); c.lineWidth = lwp(0.01); c.beginPath(); c.arc(x, y, r * 0.99, Math.PI * 1.05, Math.PI * 1.9); c.stroke();
+    c.save(); c.beginPath(); c.arc(x, y, r * 0.925, 0, TAU); c.clip();
+    c.translate(x, y); c.rotate(phi);
+    const hg = c.createLinearGradient(-r, -r, r, r); hg.addColorStop(0, mix('cu', 'paper', 0.08)); hg.addColorStop(1, mix('cu', 'ink', 0.5));
+    c.fillStyle = hg; c.fillRect(-r, -r, 2 * r, 2 * r);
+    // 판 이음과 나뭇결(판마다 결이 조금씩 다르다)
+    const bw = 2 * r / 5;
+    c.strokeStyle = rgba('soot', 0.75); c.lineWidth = lwp(0.012); c.beginPath(); for (let i = 1; i < 5; i++) { const bx = -r + i * bw; c.moveTo(bx, -r); c.lineTo(bx, r); } c.stroke();
+    if (r > 30) {
+      const rr = rng(77); c.strokeStyle = rgba('ink', 0.35); c.lineWidth = lwp(0.0035); c.beginPath();
+      const ng = r > 300 ? 9 : r > 90 ? 5 : 3;
+      for (let i = 0; i < 5; i++) for (let k = 0; k < ng; k++) { const gx = -r + i * bw + (k + 0.3 + rr() * 0.4) * bw / ng, wv = (rr() - 0.5) * bw * 0.12; c.moveTo(gx, -r); c.bezierCurveTo(gx + wv, -r * 0.3, gx - wv, r * 0.3, gx + wv * 0.5, r); }
+      c.stroke();
+      for (const [px, py] of [[-0.62, -0.5], [0.62, -0.5], [-0.62, 0.52], [0.62, 0.5]]) { c.fillStyle = rgba('soot', 0.6); c.beginPath(); c.arc(px * r, py * r, r * 0.018, 0, TAU); c.fill(); }
+    }
+    // 칠한 IV(전환 ㄷ의 스텐실 칠이 남은 것; 판 가운데, 통과 함께 돈다)
+    if (o.iv && o.iv.a > 0.01 && o.iv.px > 3) {
+      c.globalAlpha = o.iv.a; c.font = `700 ${o.iv.px.toFixed(1)}px ${F.sten}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = rgba('amber', 0.85); c.fillText('IV', 0, o.iv.px * 0.04); c.globalAlpha = 1;
+    }
+    c.restore();
+    // 마구리 가장자리의 그늘(널 끝이 판보다 앞으로 나와 있다)
+    const sg = c.createRadialGradient(x, y, r * 0.8, x, y, r * 0.93); sg.addColorStop(0, rgba('soot', 0)); sg.addColorStop(1, rgba('soot', 0.45));
+    c.fillStyle = sg; c.beginPath(); c.arc(x, y, r * 0.93, 0, TAU); c.fill();
+  }
+  // 월드에 놓인 통의 자세(화면 픽셀)
+  function poseW(g, wx, wy, rh, phi) { const a = g.toS(wx, wy), b = g.toS(wx + OV[0] * rh / RH, wy + OV[1] * rh / RH); return { x: a[0], y: a[1], r: rh * g.k, vx: b[0], vy: b[1], rho: RHO, phi }; }
+  const stagePx = (g) => g.c.setTransform(g.d, 0, 0, g.d, g.d * g.R.x, g.d * g.R.y);
+  // 거대한 숫자의 글자 크기(clamp(72px, 24vw, 400px))와 마구리 지름의 비: 전환 ㄷ에서 IV는 마구리 반지름이 화면 대각선의 0.65배일 때 제 크기다
+  const ivPx = (g, r) => Math.min(Math.max(72, 0.24 * g.W), 400) * r / (0.65 * Math.hypot(g.W, g.H));
+
+  // ── 그림: 원경(벽, 높은 창, 등) ──
+  function wall(g) {
+    const c = g.c, x0 = g.x0 - 0.02, x1 = g.x1 + 0.02, y0 = g.y0 - 0.02;
+    const gr = c.createLinearGradient(0, -0.3, 0, FL); gr.addColorStop(0, mix('soot', 'ink', 0.55)); gr.addColorStop(1, mix('ink', 'soot', 0.3));
+    c.fillStyle = gr; c.fillRect(x0, y0, x1 - x0, FL - y0);
+    if (g.s < 30) {
+      const r = rng(1212); for (let i = 0; i < 60; i++) { const x = -0.8 + r() * 1.6, y = -0.3 + r() * 0.7, w = 0.02 + r() * 0.08; if (inView(g, x - w, y - w, x + w, y + w)) { c.fillStyle = rgba('paper', 0.012 + r() * 0.02); c.beginPath(); c.ellipse(x, y, w, w * 0.6, r() * 3, 0, TAU); c.fill(); } }
+    }
+  }
+  // 징두리와 바닥(실린더가 서는 자리라 중경과 같은 카메라로 그린다)
+  function floor(g) {
+    const c = g.c, x0 = g.x0 - 0.02, x1 = g.x1 + 0.02;
+    const wy = FL - 0.15; rect(g, x0, wy, x1 - x0, FL - wy, mix('ink', 'cu', 0.12)); rect(g, x0, wy, x1 - x0, 0.004, mix('ink', 'paper', 0.12));
+    if (g.k * 0.03 > 3) { c.strokeStyle = rgba('soot', 0.55); lw(g, 1); c.beginPath(); for (let x = Math.ceil(x0 / 0.03) * 0.03; x < x1; x += 0.03) { c.moveTo(x, wy + 0.004); c.lineTo(x, FL); } c.stroke(); }
+    if (g.y1 > FL) {
+      rect(g, x0, FL, x1 - x0, g.y1 - FL + 0.02, mix('soot', 'ink', 0.32));
+      c.strokeStyle = rgba('soot', 0.7); lw(g, 1); c.beginPath(); for (let y = FL + 0.025; y < g.y1 + 0.02; y += 0.025) { c.moveTo(x0, y); c.lineTo(x1, y); } c.stroke();
+      rect(g, x0, FL, x1 - x0, pw(g, 1.5), rgba('paper', 0.12));
+    }
+  }
+  function windowLight(g) {
+    const c = g.c;
+    // 높은 창: 밤빛은 위에서 덮여 내리는 엷은 면
+    const wx0 = -0.47, wx1 = -0.33, wy0 = 0.0, wy1 = 0.17;
+    if (inView(g, wx0 - 0.05, wy0 - 0.05, wx1 + 0.05, wy1 + 0.4)) {
+      rect(g, wx0 - 0.01, wy0 - 0.01, wx1 - wx0 + 0.02, wy1 - wy0 + 0.02, mix('ink', 'soot', 0.2));
+      const wg = c.createLinearGradient(0, wy0, 0, wy1); wg.addColorStop(0, mix('ink', 'paper', 0.16)); wg.addColorStop(1, mix('ink', 'soot', 0.3)); rect(g, wx0, wy0, wx1 - wx0, wy1 - wy0, wg);
+      c.strokeStyle = mix('ink', 'soot', 0.5); lw(g, 3); c.beginPath(); c.moveTo((wx0 + wx1) / 2, wy0); c.lineTo((wx0 + wx1) / 2, wy1); c.moveTo(wx0, (wy0 + wy1) / 2); c.lineTo(wx1, (wy0 + wy1) / 2); c.stroke();
+      const lg = c.createLinearGradient(0, wy1, 0, wy1 + 0.4); lg.addColorStop(0, rgba('paper', 0.05)); lg.addColorStop(1, rgba('paper', 0));
+      c.fillStyle = lg; c.beginPath(); c.moveTo(wx0, wy1); c.lineTo(wx1, wy1); c.lineTo(wx1 + 0.18, wy1 + 0.4); c.lineTo(wx0 + 0.12, wy1 + 0.4); c.closePath(); c.fill();
+    }
+  }
+  // 등: 천장에서 내려온 갓, 빛은 아래로 퍼지는 원뿔 면
+  function lamp(g) {
+    const c = g.c, x = CX + 0.02, y = YM - 0.13;
+    if (!inView(g, x - 0.2, -0.5, x + 0.2, FL)) return;
+    line(g, x, -0.6, x, y - 0.012, rgba('soot', 0.9), 2);
+    const lg = c.createRadialGradient(x, y, 0.004, x, y + 0.08, 0.3); lg.addColorStop(0, rgba('paper', 0.06)); lg.addColorStop(1, rgba('paper', 0));
+    c.fillStyle = lg; c.beginPath(); c.moveTo(x - 0.018, y); c.lineTo(x + 0.018, y); c.lineTo(x + 0.2, FL); c.lineTo(x - 0.2, FL); c.closePath(); c.fill();
+    poly(g, [x - 0.02, y, x - 0.008, y - 0.014, x + 0.008, y - 0.014, x + 0.02, y], mix('ink', 'soot', 0.2));
+    circ(g, x, y + 0.002, 0.005, rgba('paper', 0.55));
+  }
+  // 격자선 판(실린더 뒤 벽): 가는 칸 GS, 굵은 칸 4GS
+  function board(g) {
+    if (!inView(g, BX0, BY0, BX1, BY1)) return;
+    const c = g.c;
+    rect(g, BX0 - 0.004, BY0 - 0.004, BX1 - BX0 + 0.008, BY1 - BY0 + 0.008, mix('ink', 'cu', 0.2)); rect(g, BX0, BY0, BX1 - BX0, BY1 - BY0, mix('soot', 'ink', 0.45));
+    gridLines(g, BX0, BY0, BX1, BY1, (x) => x, (y) => y);
+  }
+  // 격자: fx(x)·fy(y)는 판 위의 자리를 화면에 비친 자리로 옮긴다(실린더 안에서는 굴절)
+  function gridLines(g, x0, y0, x1, y1, fx, fy, a = 1) {
+    const c = g.c, j0 = Math.ceil((x0 - BX0) / GS), j1 = Math.floor((x1 - BX0) / GS), i0 = Math.ceil((y0 - BY0) / GS), i1 = Math.floor((y1 - BY0) / GS);
+    if (j1 - j0 > 400 || i1 - i0 > 400) return;
+    for (const major of [false, true]) {
+      c.strokeStyle = rgba('paper', (major ? 0.42 : 0.16) * a); lw(g, major ? 1.2 : 0.8); c.beginPath();
+      for (let j = j0; j <= j1; j++) { if ((j % 4 === 0) !== major) continue; const x = BX0 + j * GS; c.moveTo(fx(x), y0); c.lineTo(fx(x), y1); }
+      for (let i = i0; i <= i1; i++) { if ((i % 4 === 0) !== major) continue; const y = BY0 + i * GS; c.moveTo(x0, fy(y)); c.lineTo(x1, fy(y)); }
+      c.stroke();
+    }
+  }
+
+  // ── 그림: 중경(받침대와 통, 선반과 워시 병, 주전자, 실린더 안쪽) ──
+  function stillage(g, S, cask) {
+    const c = g.c, x0 = XK - 0.27, x1 = XK + 0.05;
+    // 뒤쪽 바닥의 통 둘(멀어서 작다; 칠 없는 마구리)
+    for (const [k, xk] of [[0, -0.46], [1, -0.385]]) { const rh = RH * 0.8; if (inView(g, xk - 0.05, FL - 0.07, xk + 0.05, FL)) { c.save(); stagePx(g); caskDraw(c, poseW(g, xk, FL - 0.005 - rh, rh, 0.4 + k * 1.3)); c.restore(); g.world(); } }
+    if (!inView(g, x0 - 0.05, YR - 0.1, x1 + 0.02, FL)) { if (cask) cask(g); return; }
+    for (const px of [x0 + 0.01, XK - 0.19, XK - 0.1, XK - 0.02, x1 - 0.008]) { rect(g, px - 0.005, YR, 0.01, FL - YR, mix('ink', 'cu', 0.25)); rect(g, px - 0.005, YR, 0.0016, FL - YR, rgba('paper', 0.1)); }
+    if (cask) cask(g);
+    // 받침대 앞 가로대(통의 아랫부분을 가린다)와 고임목
+    rect(g, x0, YR, x1 - x0, 0.012, mix('ink', 'cu', 0.32)); rect(g, x0, YR, x1 - x0, 0.0018, mix('cu', 'paper', 0.2, 0.5));
+    poly(g, [XK + 0.017, YR, XK + 0.034, YR - 0.013, XK + 0.04, YR - 0.013, XK + 0.04, YR], mix('cu', 'ink', 0.3));
+    line(g, XK + 0.034, YR - 0.013, XK + 0.017, YR, rgba('paper', 0.25), 1);
+  }
+  function parkedCask(g, S) {
+    const c = g.c, P = poseW(g, XK, YK, RH, 0);
+    c.save(); stagePx(g); caskDraw(c, P, { iv: { a: S.iv == null ? 1 : S.iv, px: ivPx(g, P.r) } }); c.restore(); g.world();
+  }
+  function bench(g) {
+    const c = g.c, { x0, x1, y } = BENCH;
+    if (!inView(g, x0 - 0.01, y - 0.1, x1 + 0.01, FL)) return;
+    rect(g, x0 + 0.008, y, 0.008, FL - y, mix('ink', 'cu', 0.25)); rect(g, x1 - 0.016, y, 0.008, FL - y, mix('ink', 'cu', 0.25));
+    rect(g, x0, y - 0.008, x1 - x0, 0.008, mix('ink', 'cu', 0.35)); rect(g, x0, y - 0.008, x1 - x0, 0.0014, mix('cu', 'paper', 0.2, 0.5));
+    // 워시 병: 둥근 몸, 목, 탁한 갈색(구리와 먹), 바닥의 효모 앙금, 위의 거품 고리, 꼬리표
+    const bx = BOT.x, by = y - 0.008, r = BOT.r, h = BOT.h, nk = 0.006;
+    const path = () => { c.beginPath(); c.moveTo(bx - nk, by - h); c.lineTo(bx - nk, by - h + 0.024); c.bezierCurveTo(bx - r * 1.1, by - h + 0.03, bx - r * 1.05, by, bx - r * 0.6, by); c.lineTo(bx + r * 0.6, by); c.bezierCurveTo(bx + r * 1.05, by, bx + r * 1.1, by - h + 0.03, bx + nk, by - h + 0.024); c.lineTo(bx + nk, by - h); c.closePath(); };
+    c.save(); path(); c.clip();
+    const lyq = by - h + 0.03, wg = c.createLinearGradient(0, lyq, 0, by); wg.addColorStop(0, mix('cu', 'ink', 0.4, 0.92)); wg.addColorStop(0.7, mix('cu', 'ink', 0.6, 0.95)); wg.addColorStop(1, mix('ink', 'soot', 0.4));
+    c.fillStyle = wg; c.fillRect(bx - r * 1.2, lyq, r * 2.4, by - lyq);
+    const rr = rng(404); for (let i = 0; i < 26; i++) circ(g, bx + (rr() - 0.5) * r * 1.6, by - 0.002 - rr() * 0.009, 0.0007 + rr() * 0.0012, mix('ink', 'paper', 0.25, 0.7));
+    rect(g, bx - r * 1.2, lyq, r * 2.4, 0.0025, mix('paper', 'cu', 0.3, 0.55));
+    c.restore();
+    path(); c.strokeStyle = rgba('paper', 0.55); lw(g, 1.2); c.stroke();
+    c.strokeStyle = rgba('paper', 0.3); lw(g, 2); c.beginPath(); c.moveTo(bx - r * 0.55, by - 0.008); c.quadraticCurveTo(bx - r * 0.85, by - h * 0.35, bx - r * 0.5, by - h + 0.032); c.stroke();
+    rect(g, bx - nk - 0.001, by - h - 0.006, 2 * nk + 0.002, 0.007, mix('ink', 'cu', 0.4));
+    // 꼬리표
+    const tx = bx + r * 0.75, ty = by - h * 0.62; line(g, bx + nk, by - h + 0.012, tx, ty, rgba('paper', 0.4), 1);
+    poly(g, [tx, ty - 0.004, tx + 0.026, ty - 0.004, tx + 0.026, ty + 0.007, tx, ty + 0.007], mix('paper', 'ink', 0.12));
+    wtext(g, 'S-04 워시', tx + 0.013, ty + 0.0016, 0.0036, F.mono, PAL.ink, 'center', 'middle', '700');
+  }
+  // 주전자: 벽 받침의 굴대에 걸려 기울어 붓는다
+  const jugAng = (p) => lerp(-0.05, -0.82, smr(0.06, 0.13, p) * (1 - smr(0.7, 0.76, p)));
+  const spoutOf = (a) => [JP[0] + (-0.044) * Math.cos(a) - 0.004 * Math.sin(a), JP[1] + (-0.044) * Math.sin(a) + 0.004 * Math.cos(a)];
+  function jug(g, S) {
+    const c = g.c, a = jugAng(S.p);
+    if (!inView(g, JP[0] - 0.08, JP[1] - 0.08, JP[0] + 0.08, JP[1] + 0.08)) return;
+    // 받침: 벽에서 나온 팔과 굴대
+    rect(g, JP[0] + 0.036, JP[1] - 0.06, 0.006, 0.09, mix('ink', 'cu', 0.3));
+    c.lineCap = 'round'; line(g, JP[0] + 0.039, JP[1] - 0.012, JP[0], JP[1], mix('ink', 'cu', 0.4), 3); c.lineCap = 'butt';
+    c.save(); c.translate(JP[0], JP[1]); c.rotate(a);
+    c.beginPath(); c.moveTo(-0.034, 0.002); c.lineTo(-0.044, -0.002); c.lineTo(-0.04, 0.006); c.lineTo(-0.028, 0.012); c.lineTo(-0.03, 0.052); c.quadraticCurveTo(-0.03, 0.056, -0.026, 0.056); c.lineTo(0.0, 0.056); c.quadraticCurveTo(0.004, 0.056, 0.004, 0.052); c.lineTo(0.002, 0.004); c.closePath();
+    c.fillStyle = cuGrad(g, -0.03, 0.004, 0.05); c.fill(); c.strokeStyle = rgba('soot', 0.6); lw(g, 1); c.stroke();
+    c.strokeStyle = mix('cu', 'soot', 0.3); lw(g, 3); c.beginPath(); c.moveTo(0.003, 0.012); c.bezierCurveTo(0.022, 0.012, 0.022, 0.044, 0.003, 0.046); c.stroke();
+    rect(g, -0.031, 0.004, 0.035, 0.003, mix('cu', 'paper', 0.25)); rect(g, -0.031, 0.05, 0.035, 0.003, mix('cu', 'soot', 0.45));
+    c.restore();
+    circ(g, JP[0], JP[1], 0.0026, mix('ink', 'paper', 0.3));
+  }
+  // 실린더 안쪽: 비친 판(어둡게), 원액과 물의 몸
+  function cylBack(g, S) {
+    if (!inView(g, CX - CR - GW, YM - 0.01, CX + CR + GW, FL)) return;
+    rect(g, CX - CR, YM, 2 * CR, YB - YM, mix('soot', 'ink', 0.5));
+  }
+
+  // ── 그림: 근경(굴절된 격자와 슐리렌, 흐림, 기름 방울, 물줄기, 유리 앞면, 새긴 눈금) ──
+  // 판 위의 자리 xb가 실린더 안에서 비치는 자리(액체 속은 1/0.62배, 빈 유리는 1/0.93배로 커 보인다)와 슐리렌의 밀림
+  function shiftAt(x, u, S) {
+    const dc = Math.abs(cAt(u + 0.05, S.h, S.m) - cAt(u - 0.05, S.h, S.m)) * 10, f = S.fast ? 1.8 : 1;
+    const dep = S.h - u, zx = (x - XSX) / (0.006 + 0.004 * dep), plume = dep > 0 ? Math.exp(-zx * zx) * Math.exp(-dep / 1.1) * S.pour : 0;
+    const amp = (0.0011 * dc + 0.004 * plume) * f;
+    return amp < 1e-6 ? 0 : amp * (fbm(x * 260 + 3.1, u * 2.4 - S.ph * 0.35, 2) - 0.5) * 2;
+  }
+  const XSX = CX + 0.014;
+  function inside(g, S) {
+    const c = g.c, yTop = LV(S.h * S.ref) + 0, hasLiq = S.ref > 0;
+    if (!inView(g, CX - CR, YM, CX + CR, YB)) return;
+    c.save(); c.beginPath(); c.rect(CX - CR, YM, 2 * CR, YB - YM); c.clip();
+    const vx0 = Math.max(CX - CR, g.x0), vx1 = Math.min(CX + CR, g.x1), vy0 = Math.max(YM, g.y0), vy1 = Math.min(YB, g.y1);
+    // 빈 유리(액면 위): 조금 커진 곧은 격자
+    if (vy0 < yTop) { const L = 0.93; gridLines(g, vx0, vy0, vx1, Math.min(yTop, vy1), (x) => CX + (x - CX) / L, (y) => y, 0.9); }
+    // 액체 속: 더 커진 격자, 조성 기울기와 물줄기 자리에서 휜다
+    if (hasLiq && vy1 > yTop) {
+      const L = 0.62, ya = Math.max(yTop, vy0), yb = vy1, cl = (u) => cloudOf(cAt(u, S.h, S.m), S.chill);
+      const n = Math.max(8, Math.min(140, Math.round((yb - ya) * g.k / 5)));
+      const j0 = Math.ceil((CX - CR * L - BX0) / GS), j1 = Math.floor((CX + CR * L - BX0) / GS);
+      for (const major of [false, true]) {
+        c.strokeStyle = rgba('paper', major ? 0.5 : 0.2); lw(g, major ? 1.3 : 0.9); c.beginPath();
+        for (let j = j0; j <= j1; j++) {
+          if ((j % 4 === 0) !== major) continue;
+          const xb = BX0 + j * GS, xa = CX + (xb - CX) / L; if (xa < vx0 - 0.004 || xa > vx1 + 0.004) continue;
+          for (let i = 0; i <= n; i++) { const y = lerp(ya, yb, i / n), u = (YB - y) / DH, x = xa + shiftAt(xa, u, S); i ? c.lineTo(x, y) : c.moveTo(x, y); }
+        }
+        const i0 = Math.ceil((ya - BY0) / GS), i1 = Math.floor((yb - BY0) / GS), m = Math.max(6, Math.min(80, Math.round((vx1 - vx0) * g.k / 6)));
+        if (i1 - i0 < 300) for (let i = i0; i <= i1; i++) {
+          if ((i % 4 === 0) !== major) continue;
+          const y = BY0 + i * GS, u = (YB - y) / DH;
+          for (let q = 0; q <= m; q++) { const x = lerp(vx0, vx1, q / m), dy = shiftAt(x + 0.03, u + 0.3, S) * 0.45; q ? c.lineTo(x, y + dy) : c.moveTo(x, y + dy); }
+        }
+        c.stroke();
+      }
+      // 흐림: 원액 몫이 문턱 아래인 높이마다 라벨지 농도(유리 가장자리일수록 짙다)
+      const N = 40, gr = c.createLinearGradient(0, LV(S.h * S.ref), 0, YB);
+      let any = 0;
+      for (let i = 0; i <= N; i++) { const t = i / N, y = lerp(LV(S.h * S.ref), YB, t), u = (YB - y) / DH, a = cl(u) * 0.62; any = Math.max(any, a); gr.addColorStop(t, rgba('paper', a)); }
+      if (any > 0.005) { c.fillStyle = gr; c.fillRect(CX - CR, ya, 2 * CR, yb - ya); const eg = c.createLinearGradient(CX - CR, 0, CX + CR, 0); eg.addColorStop(0, rgba('soot', 0.28 * any)); eg.addColorStop(0.2, rgba('soot', 0)); eg.addColorStop(0.8, rgba('soot', 0)); eg.addColorStop(1, rgba('soot', 0.3 * any)); c.fillStyle = eg; c.fillRect(CX - CR, ya, 2 * CR, yb - ya); }
+      oilDrops(g, S, ya, yb);
+      // 원액과 물의 경계에서 비치는 가는 빛(섞이기 전)
+      if (S.m < 0.3 && S.h > 1.02) { const y = LV(1); line(g, CX - CR, y, CX + CR, y, rgba('paper', 0.35 * (1 - S.m / 0.3)), 1); }
+    }
+    c.restore();
+  }
+  // 기름 방울: 칸마다 하나의 후보, 맺힐 확률 J(c). 접사에서만 보인다
+  function oilDrops(g, S, ya, yb) {
+    if (g.k < 30000) return;
+    const cs = Math.max(0.00009, 7 / g.k);
+    const c = g.c, x0 = Math.max(CX - CR, g.x0), x1 = Math.min(CX + CR, g.x1), i0 = Math.floor((x0 - CX) / cs), i1 = Math.ceil((x1 - CX) / cs), j0 = Math.floor((YB - yb) / cs), j1 = Math.ceil((YB - ya) / cs);
+    if ((i1 - i0) * (j1 - j0) > 40000) return;
+    const k = S.chill ? 0.1 : 1, drift = S.ph * 0.00004;
+    for (let j = j0; j <= j1; j++) {
+      const yc = YB - (j + 0.5) * cs, u = (YB - yc) / DH, cc = cAt(u, S.h, S.m), J = jOf(cc) * smr(0.03, 0.12, cc) * k; if (J < 0.01) continue;
+      for (let i = i0; i <= i1; i++) {
+        const h1 = hash2(i * 7 + 3, j * 13 + 5); if (h1 > J * 0.8) continue;
+        const h2 = hash2(i + 91, j + 17), h3 = hash2(i * 3 + 1, j * 5 + 2), x = CX + (i + h2) * cs, y = yc + (h3 - 0.5) * cs - drift * (0.5 + h2);
+        const r = cs * (0.12 + 0.3 * h3 * h3) * (0.7 + 2.2 * Math.min(0.25, CT - cc));
+        c.fillStyle = rgba('paper', 0.5); c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
+        c.strokeStyle = rgba('soot', 0.45); lw(g, 1); c.stroke();
+        circ(g, x - r * 0.35, y - r * 0.35, r * 0.28, rgba('paper', 0.85));
+      }
+    }
+  }
+  function streamOf(g, S) {
+    const pr = S.pour; if (pr < 0.01) return;
+    const c = g.c, sp = spoutOf(jugAng(S.p)), yT = LV(S.h), f = S.fast ? 1.6 : 1, wd = 0.0017 * f * Math.min(1, pr * 1.5);
+    stream(g, sp[0], sp[1], XSX, yT, wd, rgba('paper', 0.3));
+    stream(g, sp[0], sp[1], XSX, yT, wd * 0.35, rgba('paper', 0.75));
+    // 든 자리의 물결 고리
+    const ph = S.ph % 1; for (let i = 0; i < 2; i++) { const t = (ph + i * 0.5) % 1; c.strokeStyle = rgba('paper', 0.45 * (1 - t) * pr); lw(g, 1); c.beginPath(); c.ellipse(XSX, yT, 0.002 + 0.012 * t, (0.002 + 0.012 * t) * 0.18, 0, 0, TAU); c.stroke(); }
+  }
+  // 유리 앞면: 액면의 타원, 벽의 반사 띠, 두꺼운 바닥, 아가리 테(맑음은 색이 아니라 반사와 굴절로)
+  function glassFront(g, S) {
+    const c = g.c, x0 = CX - CR, x1 = CX + CR;
+    if (!inView(g, x0 - GW, YM - 0.01, x1 + GW, FL)) return;
+    // 바닥 유리
+    rect(g, x0 - GW, YB, 2 * (CR + GW), FL - YB, rgba('paper', 0.1));
+    for (let i = 1; i < 4; i++) line(g, x0, YB + (FL - YB) * i / 4, x1, YB + (FL - YB) * i / 4, rgba('paper', 0.12 + 0.05 * i), 1);
+    // 벽
+    rect(g, x0 - GW, YM, GW, YB - YM, rgba('paper', 0.12)); rect(g, x1, YM, GW, YB - YM, rgba('paper', 0.08));
+    line(g, x0 - GW, YM, x0 - GW, FL, rgba('paper', 0.6), 1.3); line(g, x1 + GW, YM, x1 + GW, FL, rgba('paper', 0.45), 1.3);
+    const sg = c.createLinearGradient(x0, 0, x1, 0); sg.addColorStop(0.1, rgba('paper', 0)); sg.addColorStop(0.17, rgba('paper', 0.2)); sg.addColorStop(0.24, rgba('paper', 0)); sg.addColorStop(0.82, rgba('paper', 0)); sg.addColorStop(0.88, rgba('paper', 0.1)); sg.addColorStop(0.93, rgba('paper', 0));
+    c.fillStyle = sg; c.fillRect(x0, YM + 0.004, 2 * CR, YB - YM - 0.004);
+    // 액면(물기둥 꼭대기): 앞 테두리가 밝은 얇은 타원, 이송 반대쪽으로 기운다
+    if (S.ref > 0.001) {
+      const y = LV(S.h * S.ref), tilt = -g.vel * 0.105, ry = CR * 0.16;
+      c.strokeStyle = rgba('paper', 0.75); lw(g, 1.4); c.beginPath(); c.ellipse(CX, y, CR, ry, tilt, 0, Math.PI); c.stroke();
+      c.strokeStyle = rgba('paper', 0.3); lw(g, 1); c.beginPath(); c.ellipse(CX, y, CR, ry, tilt, Math.PI, TAU); c.stroke();
+      afterLines(g, x0, x1, y, YB - YM);
+    }
+    // 아가리 테
+    c.strokeStyle = rgba('paper', 0.7); lw(g, 2); c.beginPath(); c.ellipse(CX, YM, CR + GW, CR * 0.16, 0, 0, TAU); c.stroke();
+  }
+  // 새긴 눈금: 0에서 시작, 한 칸 = 8번 값. 1칸에 '읽는 값 1', 맨 위 칸에 9번
+  function scale(g, S) {
+    const c = g.c, x = CX - CR + 0.002, f = Math.min(0.0052, 11 / g.k);
+    if (!inView(g, x - 0.02, LV(NV) - 0.01, x + 0.03, YB + 0.01)) return;
+    const col = rgba('paper', 0.85);
+    c.strokeStyle = col; lw(g, 1.2); c.beginPath();
+    for (let i = 0; i <= NV * 2; i++) { const y = LV(i / 2), L = i % 2 ? 0.006 : 0.012; c.moveTo(x, y); c.lineTo(x + L, y); }
+    c.stroke();
+    for (let i = 0; i <= NV; i++) wtext(g, String(i), x + 0.014, LV(i) + 0.0004, f, F.mono, col, 'left', 'middle', '700');
+    wtext(g, '읽는 값 1', x + 0.014 + f * 1.4, LV(1) + 0.0004, f * 0.9, F.mono, col, 'left', 'middle');
+    wtext(g, NR ? '9번' : '9번 —', x + 0.014 + f * 1.4, LV(NV) + 0.0004, f * 0.9, F.mono, col, 'left', 'middle');
+    if (!NR) { c.setLineDash([pw(g, 5), pw(g, 4)]); srect(g, CX - CR + 0.003, LV(NV), 2 * CR - 0.006, LV(1) - LV(NV), rgba('paper', 0.6), 1.2); c.setLineDash([]); }
+  }
+  // 냉각 여과: 아가리 위의 거름 판과 걸린 가닥(S-05의 가닥 일부가 함께 걸러졌다)
+  function filterPad(g, S) {
+    if (!S.chill) return;
+    const c = g.c, y = YM - 0.008;
+    rect(g, CX - CR - 0.006, y - 0.004, 2 * CR + 0.012, 0.004, mix('paper', 'ink', 0.35));
+    const r = rng(505); c.strokeStyle = PAL.cu; lw(g, 1.4); c.beginPath();
+    for (let i = 0; i < 7; i++) { const x = CX - CR + r() * 2 * CR, w = 0.006 + r() * 0.01; c.moveTo(x, y - 0.0045); c.bezierCurveTo(x + w * 0.3, y - 0.008, x + w * 0.7, y - 0.002, x + w, y - 0.006); }
+    c.stroke();
+  }
+  function haze(g) {
+    const c = g.c; c.save(); g.screen();
+    const sg = c.createLinearGradient(0, 0, 0, g.H * 0.14); sg.addColorStop(0, rgba('soot', 0.35)); sg.addColorStop(1, rgba('soot', 0));
+    c.fillStyle = sg; c.fillRect(0, 0, g.W, g.H * 0.14); c.restore(); g.world();
+  }
+  // 바닥에 떨어져 퍼지는 방울(전환 ㄷ의 끝: ref 0 → 1)은 inside()가 기준 층의 높이로 그린다
+
+  // 층별 그림(전환 ㄷ도 같은 순서로 부른다)
+  function drawFar(g, S) { wall(g); windowLight(g); floor(g); lamp(g); board(g); }
+  function drawMid(g, S, o = {}) { stillage(g, S, o.caskFn || (o.cask === 'none' ? null : (gg) => parkedCask(gg, S))); bench(g); cylBack(g, S); jug(g, S); }
+  function drawNear(g, S) { inside(g, S); streamOf(g, S); glassFront(g, S); scale(g, S); filterPad(g, S); }
+
+  // ── 라벨 ──
+  const remeasure = (l) => { if (l && l.el.isConnected) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; } };
+  // 눈금 라벨 세 장(9번 · 눈금 규칙 · 8번): 실린더 오른쪽에 제 눈금 높이로 두되, 겹치면 아래로, 바닥을 넘으면 위로 민다
+  const US = [NV, (1 + NV) / 2 - 0.5, 1];
+  function stackOf(sc) {
+    const st = sc.st, ls = [st.l9, st.lr, st.l8], R = { w: E.W, h: sc.pin ? sc.hs : sc.h };
+    const cam = camFor(sc, sc.pL.mid), k = cam.s * Math.min(R.w, sc.pin ? R.h : E.H);
+    const x = R.w / 2 + (CX + CR + GW - cam.x) * k + 14, ys = [];
+    let end = -1e9;
+    for (let i = 0; i < 3; i++) {
+      const l = ls[i]; if (l.vis && !l.vis(sc.pL.mid, sc)) { ys.push(null); continue; }
+      const y = Math.max(R.h / 2 + (LV(US[i]) - cam.y) * k - (l.h || 30) / 2, end + 6); ys.push(y); end = y + (l.h || 30);
+    }
+    const over = end - (R.h - botRes(sc) - 6);
+    if (over > 0) for (let i = 0; i < 3; i++) if (ys[i] != null) ys[i] -= over;
+    return { x, ys };
+  }
+  function stackLab(sc, l, i) { l.sx = () => stackOf(sc).x; l.sy = () => { const y = stackOf(sc).ys[i]; return y == null ? -1e4 : y; }; }
+
+  SC['S-12'] = {
+    init(sc) {
+      const st = sc.st; st.fast = false; st.chill = false;
+      st.lt = addLab(sc, '<span class="lab plate">희석 실린더<small>맑은 새 원액 한 칸 위로 물을 붓는다</small></span>', { vis: (p) => p < 0.13 });
+      st.lf = addLab(sc, ilab('굴절률 n = 1.333 + 0.031 × c (c = 원액 몫)<br>뒤 격자를 dn/dy에 비례해 밀어 그린다'), { cls: 'wide s12i', vis: (p) => p > 0.15 && p < 0.39 });
+      st.lm = addLab(sc, '<span class="lab plate">우윳빛 흐림의 선단<small>원액 몫이 문턱 아래로 내려간 자리에서 녹아 있던 기름이 방울로 나온다</small></span>' + ilab('흐림 = smoothstep(문턱 − c) · 방울 J = J0 × exp(−B / Δ²)'), { cls: 'wide s12i', vis: (p) => p > 0.41 && p < 0.59 });
+      st.lr = addLab(sc, rlab(NR ? `눈금 한 칸 = 8번 ${V8} USD / 100만 토큰 · 0에서` : '눈금 한 칸 = 8번 값(빈 칸) · 0에서'), { cls: 'wide s12r', vis: (p) => p > 0.6 && p < 0.88 });
+      st.l8 = addLab(sc, V8 ? vlab(8, `읽는 값 ${V8} USD`, { sub: '8번 원료값 · 100만 토큰당 · 바닥 한 칸' }) : ulab('읽는 값', '8번 빈 병'), { vis: (p) => p > 0.6 && p < 0.88 });
+      st.l9 = addLab(sc, V9 ? vlab(9, `쓰는 값 ${V9} USD`, { sub: '9번 원액값 · 100만 토큰당 · 물기둥 꼭대기' }) : ulab('쓰는 값', '9번 빈 병'), { vis: (p) => p > 0.71 && p < 0.88 });
+      st.lc = addLab(sc, '<span class="lab plate s12c">걸러짐<small>S-05 가닥 \'고유 명사와 숫자\' 일부가 함께 걸렸다</small></span>', { vis: (p, s) => s.st.chill && p > 0.06 });
+      st.lc.f = () => [-(st.lc.w || 200) / 2, -(st.lc.h || 40) - 10];
+      stackLab(sc, st.l9, 0); stackLab(sc, st.lr, 1); stackLab(sc, st.l8, 2);
+      const seg = el('div', 'seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '물 붓는 빠르기'); ctlBox(sc).appendChild(seg);
+      const pick = (fast) => { st.fast = fast; slow.set(!fast); quick.set(fast); };
+      const slow = ctlToggle(sc, '느리게', true, () => pick(false), { host: seg }), quick = ctlToggle(sc, '빠르게', false, () => pick(true), { host: seg });
+      // 동작 줄임에서는 라벨이 모두 펼쳐지므로, 거르지 않은 동안 '걸러짐' 판은 목록에서 뺀다
+      st.lc.el.classList.add('rmx');
+      st.tc = ctlToggle(sc, '냉각 여과', false, (on) => { st.chill = on; st.lc.el.classList.toggle('rmx', !on); });
+    },
+    update(sc, p) {
+      const st = sc.st, L = lay(sc), VH = sc.hs || E.H, key = E.W + 'x' + VH;
+      if (st.bk !== key && !E.rm) { st.bk = key; const b = $('.band', sc.el); if (b) st.bandR = b.getBoundingClientRect().right; }
+      // 첫 판: 실린더 오른쪽 가운데, 폰에서는 실린더 발치 아래. 식: 위 왼쪽. 접사 판: 넓은 화면은 아래 왼쪽(띠가 위를 지난다), 세로 화면은 위
+      if (L.port && E.mob) { st.lt.ax = CX; st.lt.ay = FL; st.lt.f = () => [-(st.lt.w || 160) / 2, 10]; }
+      else { st.lt.ax = CX + CR + GW; st.lt.ay = LV(2.2); st.lt.f = () => [14, -(st.lt.h || 40) / 2]; }
+      st.lf.sx = () => 12; st.lf.sy = () => 12;
+      const VHu = VH - botRes(sc);
+      st.lm.sx = () => 12; st.lm.sy = () => (L.port ? 12 : VHu - (st.lm.h || 80) - 12);
+      st.lc.ax = CX; st.lc.ay = YM - 0.014;
+      // 세로 화면: 눈금 라벨은 실린더 오른쪽 좁은 칸에 맞춘다
+      const mw = L.port && L.live ? Math.floor(0.44 * L.VW) - 12 : 0;
+      if (st.mw !== mw) { st.mw = mw; for (const l of [st.l8, st.l9, st.lr]) { l.el.style.maxWidth = mw ? mw + 'px' : ''; remeasure(l); } }
+    },
+    cam(sc, p) { return cam12(sc, p); },
+    far(g, p, sc) {
+      const gm = g.still ? g : mkG(sc, 'mid', g.c);
+      wall(g); windowLight(g); floor(gm); lamp(gm); board(gm);
+    },
+    mid(g, p, sc) { drawMid(g, stOf(sc, p, { th: g.th('water') })); },
+    near(g, p, sc) {
+      const gm = g.still ? g : mkG(sc, 'mid', g.c), S = stOf(sc, g.still ? p : sc.pL.mid, { th: g.th('water') });
+      drawNear(gm, S); gm.world(); haze(gm);
+    },
+    // 거대한 숫자 12는 거리3과 접사 동안 엷어진다(물줄기와 선단을 가리지 않게)
+    gnXf(sc, b) { return b.el.classList.contains('gn') ? { m: 1, a: 1 - 0.7 * (smr(0.16, 0.22, sc.pL.near) - smr(0.58, 0.64, sc.pL.near)), cx: 0, cy: 0 } : null; },
+    // 전환 ㄷ이 쓰는 것: p=0의 충전실(기준 층은 ref만큼 퍼진 방울, 통은 세울지 말지), 통 그리기, 마개 구멍, 자리 값
+    paint(g, o = {}) {
+      const S = stOf(o.sc, 0, { ref: o.ref, th: 0 }); S.chill = false; S.iv = o.iv;
+      drawFar(g, S); drawMid(g, S, o); drawNear(g, S);
+    },
+    caskDraw, bungOf, poseW, stagePx, ivPx, cpt,
+    geo: { FL, CX, CR, YM, YB, XK, YK, YR, RH, RB, OV, RHO, LV },
+    cuts: [0, 0.25, 0.5, 0.75, 1],
+    cutCap: (i) => ['맑은 실린더 너머 곧은 격자', '물줄기가 든 자리의 슐리렌', '우윳빛 흐림의 선단', '물기둥 꼭대기가 9번 높이에', '흐린 실린더와 워시 병'][i]
   };
 })();
 
@@ -5333,6 +5847,151 @@ function drawGiants(sc, ctx) {
     },
     cuts: [0, 0.25, 0.5, 0.75, 1],
     cutCap: (i) => ['홈에서 깎여 나온 구리 띠 둘', '덮개가 내려와 화면을 덮음', '유리에 새겨지는 III', '검정관의 걸쇠가 닫힘', '유리 너머 회전 주둥이'][i]
+  };
+})();
+
+// ▸ sc/t03.js
+// ── 전환 ㄷ 통 굴리기: 묶음 III에서 IV로 ─────────────────────────────
+// 앞 절반은 S-11의 월드다. 정류탑 옆 출입구 앞으로 빈 오크통이 굴러 와 서고, 공비점의 토큰 한 방울이 마개 구멍 가장자리로 옮겨 앉는다.
+// 카메라가 마구리로 다가가 마구리(지름 = 화면 대각선의 1.3배)가 화면을 덮는 동안(p 0.42-0.58) 스텐실 판으로 IV를 칠하고, 그 뒤에서 월드가 S-12의 충전실로 바뀐다.
+// 뒤 절반: 통이 받침대 위를 한 바퀴 굴러 고임목에 멈추고(p 0.8 문턱), 그 충격으로 방울이 실린더에 떨어져 바닥에 퍼지며 S-12의 기준 층이 된다.
+// 모든 것을 근경 한 캔버스에 그린다: 두 월드와 통과 방울이 한 카메라로 맞물린다.
+(function () {
+  const RH1 = 0.022;                                    // S-11 월드의 통 마구리 반지름
+  const s11 = () => E.byId['S-11'], s12 = () => E.byId['S-12'];
+  const roll = () => TAU * SC['S-12'].geo.RB;           // 한 바퀴 굴러가는 거리
+  const dims = (sc) => { const st = !!E.stillWH, W = st ? E.stillWH[0] : E.W, H = st ? E.stillWH[1] : (sc.hs || E.H); return { W, H, S: Math.min(W, H), diag: Math.hypot(W, H), res: st ? 0 : botRes(sc) }; };
+  const K = ([q, v]) => [q, distOf(v.s), v.x, v.y];
+
+  // S-11 월드의 통: 0.12-0.22에 왼쪽 밖에서 굴러 와 출입구 앞에 선다(마개 구멍이 위)
+  function cask11(p) {
+    const D = SC['S-11'].DOOR, xs = (D.x0 + D.x1) / 2, e = sm(inv(0.12, 0.22, p)), x = xs - 0.16 * (1 - e);
+    return { x, y: SC['S-11'].FLOOR - 0.006, rh: RH1, phi: (x - xs) / (1.16 * RH1) };
+  }
+  // S-12 월드의 통: 0.58-0.8에 받침대 위를 한 바퀴 굴러 고임목에 멈춘다(문턱에서 조금 되튄다)
+  function cask12(p, th) {
+    const G = SC['S-12'].geo, e = sm(inv(0.58, 0.8, p)), x = G.XK - roll() * (1 - e) - Math.max(0, th - 1) * 0.02;
+    return { x, y: G.YK, rh: G.RH, phi: (x - G.XK) / G.RB };
+  }
+
+  // 카메라: S-11 끝(거리5, 방울) → 출입구(거리2) → 마구리 정면(거리4) | 충전실의 마구리 정면 → S-12 p=0(거리2)
+  function camT(sc, p) {
+    const { W, H, S, diag, res } = dims(sc), d11 = SC['S-11'], d12 = SC['S-12'], G = d12.geo, r2 = 0.65 * diag;
+    if (p < 0.5) {
+      const D = d11.DOOR, k1 = cask11(1);
+      const bx0 = D.x0 - 0.06, bx1 = -0.02, by0 = D.y0 - 0.05, by1 = d11.FLOOR + 0.035, s1 = Math.min(4, (W - 24) / ((bx1 - bx0) * S), (H - res - 24) / ((by1 - by0) * S));
+      const C1 = { s: s1, x: (bx0 + bx1) / 2, y: (by0 + by1) / 2 + res / 2 / (s1 * S) };
+      const C2 = { s: r2 / (RH1 * S), x: k1.x, y: k1.y };
+      return camAt([[0, d11.cam(s11(), 1)], [0.06, d11.cam(s11(), 1)], [0.22, C1], [0.3, { s: s1 * 1.06, x: C1.x - 0.004, y: C1.y }], [0.42, C2], [0.5, C2]].map(K), p);
+    }
+    const C3 = d12.cam(s12(), 0), C2 = { s: r2 / (G.RH * S), x: G.XK - roll(), y: G.YK };
+    const sm2 = Math.sqrt(C2.s * C3.s), km = cask12(0.68, 0), Cm = { s: sm2, x: km.x + 0.15 * W / (sm2 * S), y: G.YK - 0.004 };
+    return camAt([[0.5, C2], [0.58, C2], [0.68, Cm], [0.8, C3], [1, C3]].map(K), p);
+  }
+  // 그리지 않고 자리만 셈하는 맥락(거대한 숫자를 마구리에 맞출 때)
+  function gLite(sc, p) {
+    const { W, H, S } = dims(sc), cam = camT(sc, p), k = cam.s * S, par = E.stillWH ? { x: 0, y: 0 } : parOf(sc, 'near'), ox = W / 2 - cam.x * k + par.x, oy = H / 2 - cam.y * k + par.y;
+    return { k, W, H, R: { x: 0, y: 0 }, toS: (x, y) => [ox + x * k, oy + y * k] };
+  }
+  function poseAt(g, p, th) { const k = p < 0.5 ? cask11(p) : cask12(p, th); return SC['S-12'].poseW(g, k.x, k.y, k.rh, k.phi); }
+
+  // 토큰 한 방울: 공비점 → 마개 구멍 가장자리 → (통과 함께 돈다) → 고임목의 충격으로 실린더 아가리 → 바닥에서 퍼진다
+  function theDrop(g, p, th, sc) {
+    const d11 = SC['S-11'], d12 = SC['S-12'], R = (s11().st && s11().st.R) || 6;
+    const rOn = (P) => clamp(0.16 * P.r, 6, 26);
+    const onBung = (P) => { const B = d12.bungOf(P), rd = rOn(P), bw = B.r * 0.05; return { x: B.x + B.nx * rd * 0.82 - B.ny * bw, y: B.y + B.ny * rd * 0.82 + B.nx * bw, r: rd, a: B.vis }; };
+    let X, Y, r, a = 1, lens = 0;
+    if (p < 0.5) {
+      const xa = d11.XA(), s0 = g.toS(xa[0], xa[1]), r0 = d11.RD * g.k;
+      if (p < 0.1) { X = s0[0]; Y = s0[1]; r = r0; lens = 1; }
+      else {
+        // 날아가는 동안 카메라가 물러나므로, 출입구 화면(p 0.24)에서 마개 구멍이 설 자리를 겨눈다
+        const T = onBung(poseAt(p < 0.24 ? gLite(sc, 0.24) : g, p < 0.24 ? 0.24 : p, 0)), e = sm(inv(0.1, 0.24, p));
+        X = lerp(s0[0], T.x, e); Y = lerp(s0[1], T.y, e) - Math.sin(Math.PI * e) * 0.1 * g.H; r = Math.exp(lerp(Math.log(r0), Math.log(T.r), e));
+        lens = 1 - smr(0.1, 0.14, p); a = e < 0.98 ? 1 : T.a;
+      }
+    } else if (p < 0.8) { const T = onBung(poseAt(g, p, 0)); X = T.x; Y = T.y; r = T.r; a = T.a; }
+    else {
+      // 월드 좌표: 마개 구멍 위에서 튀어 올라 아가리로, 바닥까지 떨어져 퍼진다
+      const G = d12.geo, Pw = { x: G.XK, y: G.YK, r: G.RH, vx: G.XK + G.OV[0], vy: G.YK + G.OV[1], rho: G.RHO, phi: 0 };
+      const rw = rOn(d12.poseW(g, G.XK, G.YK, G.RH, 0)) / g.k, B = d12.bungOf(Pw), b0 = [B.x, B.y - rw * 0.82];
+      let wx, wy, rr = rw;
+      if (p < 0.88) { const e = inv(0.8, 0.88, p); wx = lerp(b0[0], G.CX + 0.004, e); wy = lerp(b0[1], G.YM + 0.004, e) - Math.sin(Math.PI * e) * 0.035; }
+      else if (p < 0.93) { const e = inv(0.88, 0.93, p); wx = G.CX + 0.004; wy = lerp(G.YM + 0.004, G.YB - rw * 0.9, e * e); }
+      else { const e = sm(inv(0.93, 1, p)); wx = G.CX; wy = G.YB - rw * 0.9 * (1 - e); rr = rw * (1 - e); }
+      [X, Y] = g.toS(wx, wy); r = rr * g.k;
+    }
+    if (a < 0.02 || r < 0.6) return;
+    const c = g.c; c.save(); c.globalAlpha = a;
+    d11.dropAt(g, (X + g.R.x - g.ox) / g.k, (Y + g.R.y - g.oy) / g.k, r / g.k, lens, R);
+    c.restore(); g.world();
+  }
+
+  // 스텐실 판: 얇은 쇠판에 IV 구멍(거대한 숫자의 모양 그대로), 오른쪽에서 밀려 들어와(0.36-0.42) 칠하는 동안 서 있다가 위로 들린다(0.57-0.61)
+  const PL = { cv: null, x: null };
+  function plate(g, p, sc) {
+    const eIn = sm(inv(0.36, 0.42, p)), eOut = sm(inv(0.57, 0.61, p)); if (eIn <= 0 || eOut >= 1) return;
+    const W = g.W, H = g.H, b = !g.still && sc.gnBox ? sc.gnBox.find((x) => x.el.classList.contains('gn')) : null;
+    const fs = Math.min(Math.max(72, 0.24 * W), 400), bw = b ? b.w : fs * 1.3, bh = b ? b.h : fs, bcx = b ? b.x + bw / 2 : W / 2, bcy = b ? b.y + bh / 2 : H / 2;
+    const pw = Math.round(bw * 1.5 + 40), ph = Math.round(bh * 1.7 + 30), x0 = bcx - pw / 2 + (1 - eIn) * (W / 2 + pw), y0 = bcy - ph / 2 - eOut * (H / 2 + ph);
+    const d = g.d, cw = Math.ceil(pw * d), chh = Math.ceil(ph * d);
+    if (!PL.cv) { PL.cv = document.createElement('canvas'); PL.x = PL.cv.getContext('2d'); }
+    if (PL.cv.width !== cw || PL.cv.height !== chh) { PL.cv.width = cw; PL.cv.height = chh; }
+    const x = PL.x; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, pw, ph);
+    const gr = x.createLinearGradient(0, 0, pw, ph); gr.addColorStop(0, mix('ink', 'paper', 0.32)); gr.addColorStop(0.45, mix('ink', 'paper', 0.17)); gr.addColorStop(1, mix('ink', 'soot', 0.3));
+    x.fillStyle = gr; x.fillRect(0, 0, pw, ph);
+    x.strokeStyle = rgba('paper', 0.35); x.lineWidth = 2; x.strokeRect(6, 6, pw - 12, ph - 12);
+    x.strokeStyle = rgba('soot', 0.5); x.lineWidth = 1; x.strokeRect(10, 10, pw - 20, ph - 20);
+    // 지난 칠이 앉은 자국(판 가장자리와 구멍 둘레)
+    const r = rng(3303); for (let i = 0; i < 70; i++) { const a = r() * TAU, rr = (0.3 + r() * 0.45) * Math.min(pw, ph), px = pw / 2 + Math.cos(a) * rr * (pw / ph), py = ph / 2 + Math.sin(a) * rr; x.fillStyle = rgba('amber', 0.05 + r() * 0.12); x.beginPath(); x.arc(px, py, 2 + r() * 9, 0, TAU); x.fill(); }
+    for (const [hx, hy] of [[22, 22], [pw - 22, 22]]) { x.fillStyle = mix('soot', 'ink', 0.3); x.beginPath(); x.arc(hx, hy, 7, 0, TAU); x.fill(); x.strokeStyle = rgba('paper', 0.3); x.lineWidth = 1.5; x.stroke(); }
+    // 구멍
+    x.globalCompositeOperation = 'destination-out';
+    if (b && b.mask) x.drawImage(b.mask, (pw - bw) / 2, (ph - bh) / 2, bw, bh);
+    else { x.font = `700 ${fs}px ${F.sten}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#000'; x.fillText('IV', pw / 2, ph / 2 + fs * 0.04); }
+    x.globalCompositeOperation = 'source-over';
+    const c = g.c; c.save(); SC['S-12'].stagePx(g);
+    c.fillStyle = rgba('soot', 0.4); c.fillRect(x0 + 10, y0 + 14, pw, ph);   // 판 그늘
+    c.drawImage(PL.cv, x0, y0, pw, ph);
+    // 칠을 뿜는 앞: 거대한 숫자의 칠이 쓸고 가는 자리(0.42-0.57)
+    const t = inv(0.42, 0.57, p);
+    if (t > 0 && t < 1 && eOut <= 0) {
+      const fx = bcx - bw / 2 + (t * 1.25 - 0.12) * bw, fy = bcy, mr = 0.42 * bh;
+      const mg = c.createRadialGradient(fx, fy, 0, fx, fy, mr); mg.addColorStop(0, rgba('amber', 0.32)); mg.addColorStop(1, rgba('amber', 0));
+      c.fillStyle = mg; c.beginPath(); c.arc(fx, fy, mr, 0, TAU); c.fill();
+      // 뿜개: 위에서 비스듬히 내려온 구리 주둥이
+      c.save(); c.translate(fx + 0.12 * bh, fy - 0.62 * bh); c.rotate(0.5);
+      c.fillStyle = mix('cu', 'soot', 0.2); c.fillRect(-0.05 * bh, -0.5 * bh, 0.1 * bh, 0.42 * bh);
+      c.beginPath(); c.moveTo(-0.05 * bh, -0.08 * bh); c.lineTo(0.05 * bh, -0.08 * bh); c.lineTo(0.02 * bh, 0); c.lineTo(-0.02 * bh, 0); c.closePath(); c.fillStyle = mix('cu', 'paper', 0.2); c.fill();
+      c.restore();
+    }
+    c.restore(); g.world();
+  }
+
+  SC['T-3'] = {
+    cam(sc, p) { return camT(sc, p); },
+    near(g, p, sc) {
+      const d11 = SC['S-11'], d12 = SC['S-12'], c = g.c, th = g.th('chock'), still = !!g.still;
+      if (!d11 || !d12 || !d11.paint || !d12.paint) return;
+      if (p < 0.5) {
+        const sc11 = s11(); d11.paint(g, { sc: sc11, R: (sc11.st && sc11.st.R) || 6, drop: false, rd: p < 0.12 ? d11.RD : 0 }); g.world();
+        if (p > 0.11) { const P = poseAt(g, p, 0); c.save(); d12.stagePx(g); d12.caskDraw(c, P, { iv: { a: still && p >= 0.42 ? 1 : 0, px: d12.ivPx(g, P.r) } }); c.restore(); g.world(); }
+      } else {
+        const ivA = still ? 1 : smr(0.8, 0.84, p);
+        d12.paint(g, { sc: s12(), ref: sm(inv(0.93, 1, p)), caskFn: (gg) => { const P = poseAt(gg, p, th); gg.c.save(); d12.stagePx(gg); d12.caskDraw(gg.c, P, { iv: { a: ivA, px: d12.ivPx(gg, P.r) } }); gg.c.restore(); gg.world(); } });
+        g.world();
+      }
+      theDrop(g, p, th, sc);
+      plate(g, p, sc);
+    },
+    // 거대한 숫자 IV는 마구리에 칠해져 통과 함께 움직이고 돈다(칠은 되감아도 남는다). 통이 서면 캔버스의 칠로 넘긴다
+    gnXf(sc, b) {
+      if (!b.el.classList.contains('gn')) return null;
+      const p = sc.pL.near, g = gLite(sc, p), P = poseAt(g, p, sc.thv.chock || 0), { diag } = dims(sc);
+      return { m: P.r / (0.65 * diag), a: 1 - smr(0.8, 0.84, p), px: P.x, py: P.y, r: P.phi, cx: 0, cy: 0 };
+    },
+    cuts: [0, 0.25, 0.5, 0.75, 1],
+    cutCap: (i) => ['공비점의 토큰 한 방울', '출입구 앞의 빈 통, 마개 구멍의 방울', '마구리를 덮은 스텐실 판과 IV', '구르는 통과 열리는 충전실', '희석 실린더 바닥의 기준 층'][i]
   };
 })();
 

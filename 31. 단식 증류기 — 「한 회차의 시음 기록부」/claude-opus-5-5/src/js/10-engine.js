@@ -108,10 +108,12 @@ function stepScene(sc, dt, H) {
   P.lx = fx; P.ly = fy;
 }
 
+// 감쇠 사인의 첫 마루가 표의 px(4–8)과 같도록 나눈다(첫 마루는 진폭의 약 0.71)
+const SHK = (() => { const t = Math.atan(38 / 9) / 38; return Math.exp(-9 * t) * Math.sin(38 * t); })();
 function shakeOf(sc) {
   const tau = E.t - sc.shake.t0;
   if (tau > 0.5 || tau < 0) return 0;
-  return sc.shake.a * Math.exp(-tau * 9) * Math.sin(tau * 38);
+  return sc.shake.a / SHK * Math.exp(-tau * 9) * Math.sin(tau * 38);
 }
 
 // 층별 화면 이동(시차)

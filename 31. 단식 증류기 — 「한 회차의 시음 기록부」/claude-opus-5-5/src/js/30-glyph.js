@@ -97,7 +97,12 @@ function drawGiants(sc, ctx) {
     const xf = sc.def.gnXf ? sc.def.gnXf(sc, b) : null;   // 장면이 거대한 숫자를 캔버스의 물체와 함께 키우거나 엷게 할 때
     if (xf && xf.a <= 0.01) continue;
     ctx.setTransform(E.dpr, 0, 0, E.dpr, 0, 0);
-    if (xf) { ctx.save(); ctx.globalAlpha = xf.a; const cy = xf.cy + sc.sTop + sh; ctx.translate(xf.cx, cy); ctx.scale(xf.m, xf.m); ctx.translate(-xf.cx, -cy); }
+    if (xf) {
+      ctx.save(); ctx.globalAlpha = xf.a;
+      // px, py가 있으면 글자 상자의 가운데를 그 자리로 옮기고 r만큼 돌린다(통 마구리에 칠한 IV)
+      if (xf.px != null) { const ocx = b.x + b.w / 2, ocy = b.y + b.h / 2 + sc.sTop + sh; ctx.translate(xf.px, xf.py + sc.sTop + sh); if (xf.r) ctx.rotate(xf.r); ctx.scale(xf.m, xf.m); ctx.translate(-ocx, -ocy); }
+      else { const cy = xf.cy + sc.sTop + sh; ctx.translate(xf.cx, cy); ctx.scale(xf.m, xf.m); ctx.translate(-xf.cx, -cy); }
+    }
     ctx.drawImage(b.off, b.x, b.y + sc.sTop + sh, b.w, b.h);
     if (xf) ctx.restore();
   }
