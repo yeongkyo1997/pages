@@ -1,0 +1,514 @@
+{
+  "accessed": "2026-12-11",
+  "cells": [
+    {
+      "n": 1,
+      "name": "첫 관측일",
+      "orig": "공개일",
+      "unit": "날짜",
+      "value": "2026-10-07",
+      "judge": "성표 대조",
+      "src": [
+        1,
+        10
+      ],
+      "observed": true,
+      "measurer": "개발사 발표",
+      "iso": "2026-10-07",
+      "num": null,
+      "note": "S1 본문 Released October 7, 2026. S10 발표일 2026-10-07 (에이전트 보고 기준)"
+    },
+    {
+      "n": 2,
+      "name": "빛의 출발 시각",
+      "orig": "지식 기준 시점",
+      "unit": "연월",
+      "value": "2026년 6월",
+      "judge": "성표 대조",
+      "src": [
+        1
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": "2026-06-01",
+      "num": null,
+      "note": "S1 Reliable knowledge cutoff Jun 2026. 날짜 계산은 달 첫날 2026-06-01 기준"
+    },
+    {
+      "n": 3,
+      "name": "성표 말소일",
+      "orig": "지원 종료(예정)일",
+      "unit": "날짜",
+      "value": "2027-10-07 이후 (하한)",
+      "judge": "성표 대조",
+      "src": [
+        1,
+        5
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": "2027-10-07",
+      "num": null,
+      "note": "S1 Not sooner than October 7, 2027. S5 claude-haiku-5-5 행 동일. 확정일이 아니라 하한"
+    },
+    {
+      "n": 4,
+      "name": "앞 별의 첫 관측일",
+      "orig": "직전 세대의 공개일",
+      "unit": "날짜",
+      "value": "2025-10-15",
+      "judge": "성표 대조",
+      "src": [
+        3
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": "2025-10-15",
+      "num": null,
+      "note": "S3 Released October 15, 2025 (Haiku 4.5)"
+    },
+    {
+      "n": 5,
+      "name": "성단 등재 수",
+      "orig": "같은 계열 공식 목록의 모델 수",
+      "unit": "개",
+      "value": "11",
+      "judge": "성표 대조",
+      "src": [
+        9
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": 11,
+      "note": "S9 5계열과 5.x 행 11개. 제한 공개 Mythos 3, 일반 공개 8"
+    },
+    {
+      "n": 6,
+      "name": "시야 넓이",
+      "orig": "컨텍스트 창",
+      "unit": "토큰",
+      "value": "1,000,000",
+      "judge": "성표 대조",
+      "src": [
+        1
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": 1000000,
+      "note": "S1 Context window: 1M tokens"
+    },
+    {
+      "n": 7,
+      "name": "건판 한 장의 길이",
+      "orig": "최대 출력 길이",
+      "unit": "토큰",
+      "value": "128,000",
+      "judge": "성표 대조",
+      "src": [
+        1
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": 128000,
+      "note": "S1 Max output: 128K tokens. S1 주석에 따르면 배치 API 최대 출력 300K 목록에 Haiku 5.5 포함"
+    },
+    {
+      "n": 8,
+      "name": "입사 사용료",
+      "orig": "입력 가격",
+      "unit": "달러 / 100만 토큰",
+      "value": "$0.10",
+      "judge": "성표 대조",
+      "src": [
+        2
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": 0.1,
+      "note": "S2 10만 토큰 이하 요청. 10만 토큰 초과 요청은 $0.50"
+    },
+    {
+      "n": 9,
+      "name": "기록 사용료",
+      "orig": "출력 가격",
+      "unit": "달러 / 100만 토큰",
+      "value": "$0.50",
+      "judge": "성표 대조",
+      "src": [
+        2
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": 0.5,
+      "note": "S2 10만 토큰 이하 요청. 10만 토큰 초과 요청은 $2.50"
+    },
+    {
+      "n": 10,
+      "name": "할인 사용료",
+      "orig": "할인 가격과 할인율",
+      "unit": "달러, %",
+      "value": "캐시 읽기 $0.01 · 할인율 90% · 일괄 처리 50%",
+      "judge": "성표 대조",
+      "src": [
+        2
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": {
+        "cache_read": 0.01,
+        "batch_pct": 50
+      },
+      "note": "S2 캐시 읽기 $0.01과 배치 API 50% 할인 문장. 할인율 90%는 파생: 1 − 0.01 ÷ 0.10"
+    },
+    {
+      "n": 11,
+      "name": "앞 별의 제원",
+      "orig": "직전 세대의 컨텍스트 창, 최대 출력, 가격",
+      "unit": "토큰, 달러",
+      "value": "200,000 · 64,000 · $1 / $5",
+      "judge": "성표 대조",
+      "src": [
+        3
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": [
+        200000,
+        64000,
+        1,
+        5
+      ],
+      "note": "S3 Context 200K, Max output 64K, 입력 $1, 출력 $5 (MTok)"
+    },
+    {
+      "n": 12,
+      "name": "문헌 측정값 · 개발사 발표",
+      "orig": "개발사 발표 평가 결과 (세 건 이상)",
+      "unit": "시험 점수 (%)",
+      "value": "OSWorld 2.1 72.4 · HLE 도구 없음 45.9 · Terminal-Bench 4.0 39.2 · FrontierCode 1.1 (Main) 46.4 · SWE-Bench Pro 64.8",
+      "judge": "성표 대조",
+      "src": [
+        11,
+        10
+      ],
+      "observed": true,
+      "measurer": "개발사 발표 (시스템 카드 표 8.1.A)",
+      "iso": null,
+      "num": {
+        "osworld": 72.4,
+        "hle_no_tools": 45.9,
+        "terminal_bench": 39.2,
+        "frontiercode_main": 46.4,
+        "swe_bench_pro": 64.8
+      },
+      "note": "표준 구성: 적응형 사고 최대 노력, 기본 샘플링, 다섯 번 평균. Terminal-Bench 4.0 39.2%는 안전장치를 켠 상태이며 660번 시험 중 12번이 안전장치에 멈춤 (§8.4). FrontierCode 46.4는 max 노력"
+    },
+    {
+      "n": 13,
+      "name": "문헌 측정값 · 제3자 측정",
+      "orig": "제3자 측정 평가 결과 (한 건 이상)",
+      "unit": "점수 (Elo)",
+      "value": "GDPval-AA v2.1 1,620 · AA-Briefcase v1.1 1,578",
+      "judge": "성표 대조",
+      "src": [
+        11
+      ],
+      "observed": true,
+      "measurer": "제3자 측정 (Artificial Analysis 독립 실행)",
+      "iso": null,
+      "num": {
+        "gdpval_aa": 1620,
+        "aa_briefcase": 1578
+      },
+      "note": "S11 §8.10.2 Evaluations were run independently by Artificial Analysis."
+    },
+    {
+      "n": 14,
+      "name": "감광 속도",
+      "orig": "출력 속도 (제3자 측정)",
+      "unit": "토큰 / 초",
+      "value": "256.47",
+      "judge": "성표 대조",
+      "src": [
+        8
+      ],
+      "observed": true,
+      "measurer": "제3자 측정 (Artificial Analysis)",
+      "iso": null,
+      "num": 256.47,
+      "note": "AA 저장본 HTML 내장 데이터 headline.outputSpeed 256.472065360495(토큰/초). 같은 headline 묶음의 첫 답변 토큰 지연 167.74초(칸 15)와 같은 행으로 읽음. Max 표기와 슬러그 medium 충돌은 칸 15와 같다. 이전 판정(수치 없음)은 정정함."
+    },
+    {
+      "n": 15,
+      "name": "셔터 지연",
+      "orig": "첫 토큰까지 지연 (제3자 측정)",
+      "unit": "초",
+      "value": "167.74",
+      "judge": "성표 대조",
+      "src": [
+        8
+      ],
+      "observed": true,
+      "measurer": "제3자 측정 (Artificial Analysis)",
+      "iso": null,
+      "num": 167.74,
+      "note": "Max 표기 행. Time to first answer token received, in seconds, after API request sent. 추론 시간 포함. 효과 표기 Highest, API Default. 주소 slug는 medium이라 표기 충돌"
+    },
+    {
+      "n": 16,
+      "name": "망원경 시간 배정",
+      "orig": "요청 한도 (분당 요청과 토큰 수)",
+      "unit": "회, 토큰",
+      "value": "4,000 · 2,000,000 · 400,000 (Start 등급)",
+      "judge": "성표 대조",
+      "src": [
+        6
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": [
+        4000,
+        2000000,
+        400000
+      ],
+      "note": "S6 Start 등급 Haiku 5.5 행 (RPM, ITPM, OTPM). Build 10,000 · 5,000,000 · 1,000,000. Scale 13,000 · 10,000,000 · 2,000,000"
+    },
+    {
+      "n": 17,
+      "name": "감광 파장대의 수",
+      "orig": "입력·출력 형식의 수",
+      "unit": "개",
+      "value": "3",
+      "judge": "성표 대조",
+      "src": [
+        9
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": 3,
+      "note": "S9 All current models support text and image input, text output. 입력 2종, 출력 1종"
+    },
+    {
+      "n": 18,
+      "name": "건판 규격",
+      "orig": "이미지·파일 입력 한도",
+      "unit": "장, 픽셀, MB",
+      "value": "600장 · 8,000 px · 128 MB",
+      "judge": "성표 대조",
+      "src": [
+        12
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": [
+        600,
+        8000,
+        128
+      ],
+      "note": "S12 요청당 600장 (200K 맥락 모델은 100장), 8000×8000 px, 20장 초과 요청은 3,000 px 이하, 요청 128 MB (1차 API), 장당 10 MB (Claude API)"
+    },
+    {
+      "n": 19,
+      "name": "부착 기기의 수",
+      "orig": "도구·기능 수",
+      "unit": "개",
+      "value": "5",
+      "judge": "성표 대조",
+      "src": [
+        9,
+        17,
+        1
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": 5,
+      "note": "도구 사용 (S9), 브라우저 사용 도구 New (S17), 컴퓨터 사용 도구 computer_toolset_20260801 (S17), 적응형 사고와 노력 조절 (S1)"
+    },
+    {
+      "n": 20,
+      "name": "관측 가능한 곳의 수",
+      "orig": "제공 경로의 수",
+      "unit": "곳",
+      "value": "7",
+      "judge": "성표 대조",
+      "src": [
+        1
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": 7,
+      "note": "S1 플랫폼 표 7행: Claude API, Amazon Bedrock, Amazon Bedrock (bedrock-runtime), Claude Models on Google Cloud (Google managed), Microsoft Foundry, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed)"
+    },
+    {
+      "n": 21,
+      "name": "기록 언어의 수",
+      "orig": "지원 언어 수",
+      "unit": "개",
+      "value": null,
+      "judge": "관측되지 않음",
+      "src": [
+        7
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": null,
+      "note": "S7 지원 언어 개수 미기재. 'most world languages that use standard Unicode characters'라는 문장만 있음. 42개는 평가 집합의 크기"
+    },
+    {
+      "n": 22,
+      "name": "낱알 환산",
+      "orig": "토큰과 글자의 환산 비율",
+      "unit": "글자 / 토큰",
+      "value": "2.5",
+      "judge": "성표 대조",
+      "src": [
+        1
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": 2.5,
+      "note": "S1 주석 1M tokens is roughly 555k words or 2.5M Unicode characters on the current tokenizer"
+    },
+    {
+      "n": 23,
+      "name": "관측 규정 측정값",
+      "orig": "안전·정직성 평가 수치",
+      "unit": "%",
+      "value": "선거 무결성 단일 턴 무해 응답 100% · 양성 요청 과잉 거부 0.33%",
+      "judge": "성표 대조",
+      "src": [
+        11
+      ],
+      "observed": true,
+      "measurer": "개발사 발표 (시스템 카드 §4)",
+      "iso": null,
+      "num": [
+        100,
+        0.33
+      ],
+      "note": "S11 45쪽 부근. Haiku 4.5는 무해 응답 99.83%, 과잉 거부 0%. 차이는 오차 범위 안이라고 적혀 있음"
+    },
+    {
+      "n": 24,
+      "name": "봉인된 값의 수",
+      "orig": "공개하지 않은 수치의 개수",
+      "unit": "개",
+      "value": "3",
+      "judge": "관측되지 않음",
+      "src": [
+        9,
+        11
+      ],
+      "observed": false,
+      "derived": true,
+      "measurer": "페이지 계산",
+      "iso": null,
+      "num": 3,
+      "note": "공개하지 않은 수치: 칸 21(지원 언어 수) 1 + 대장 밖 2(파라미터 수, 학습 자료의 세부 수치). 칸 14는 제3자 측정으로 확인되어 제외."
+    },
+    {
+      "n": 25,
+      "name": "등재 번호의 날짜",
+      "orig": "버전 식별자에 박힌 날짜",
+      "unit": "날짜",
+      "value": "없음 (날짜 없는 고정 스냅샷 ID)",
+      "judge": "성표 대조",
+      "src": [
+        9
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": null,
+      "note": "S9 Every Claude model ID is a pinned snapshot, including the dateless IDs used from the 4.6 generation on."
+    },
+    {
+      "n": 26,
+      "name": "성단의 첫 관측일 목록",
+      "orig": "계열 모델들의 공개일",
+      "unit": "날짜",
+      "value": "6건: Sonnet 5 2026-06-30 · Opus 5 2026-07-24 · Opus 5.5 2026-09-22 · Sonnet 5.5 2026-09-28 · Haiku 5.5 2026-10-07 · Fable 5.2 2026-11-09",
+      "judge": "성표 대조",
+      "src": [
+        15,
+        14,
+        13,
+        4,
+        1,
+        16
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": 6,
+      "note": "나머지 5건 (Mythos 5, Mythos 5.1, Mythos 5.2, Fable 5, Fable 5.1)의 공개일은 관측되지 않음"
+    },
+    {
+      "n": 27,
+      "name": "성단의 출발 시각 목록",
+      "orig": "계열 모델들의 지식 기준 시점",
+      "unit": "연월",
+      "value": "6건: Sonnet 5 2026-01 · Opus 5 2026-05 · Opus 5.5 2026-06 · Sonnet 5.5 2026-06 · Haiku 5.5 2026-06 · Fable 5.2 2026-06",
+      "judge": "성표 대조",
+      "src": [
+        15,
+        14,
+        13,
+        4,
+        1,
+        16
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": 6,
+      "note": "각 모델 개요의 신뢰 지식 기준 (Reliable knowledge cutoff). 나머지 5건은 관측되지 않음"
+    },
+    {
+      "n": 28,
+      "name": "말소까지의 공시 기간",
+      "orig": "지원 종료까지 공시된 기간",
+      "unit": "일 이상",
+      "value": "60일 이상",
+      "judge": "성표 대조",
+      "src": [
+        5
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": null,
+      "num": 60,
+      "note": "S5 For publicly released models, Anthropic gives at least 60 days’ notice before retirement."
+    },
+    {
+      "n": 29,
+      "name": "출발 시각의 둘째 표기",
+      "orig": "지식 기준 시점의 다른 하나 (학습 자료 기준)",
+      "unit": "연월",
+      "value": "2026년 6월 (학습 자료 기준)",
+      "judge": "성표 대조",
+      "src": [
+        1
+      ],
+      "observed": true,
+      "measurer": "개발사 문서",
+      "iso": "2026-06-01",
+      "num": null,
+      "note": "S1 Training data cutoff Jun 2026. 신뢰 기준과 같아 두 표기 사이의 띠 폭은 0개월"
+    }
+  ]
+}

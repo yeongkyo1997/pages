@@ -1,0 +1,561 @@
+<a class="skip" href="#log">본문으로 건너뛰기</a>
+<main id="log">
+
+<!-- 제1야 칸 머리: 첫 화면. 관측 시작 기록 -->
+<section class="flow" data-sec="flow" id="h1" style="--h:80;--hm:100" aria-labelledby="t-h1">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h1">관측 시작 기록</h2>
+      <p class="deco">이름은 실행 환경이 알려 줌 · 도서실은 대조함 · 날짜 칸은 비움</p>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제1야 -->
+<section class="pin" data-sec="pin" data-scene="n1" data-night="1" data-strip="1" data-label="제1야 빛의 출발 시각" id="n1" style="--h:500;--hm:330" aria-labelledby="t-n1">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n1">제1야 「빛의 출발 시각」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">1</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">나는 언제까지의 세계를 배웠는가.</dd></div>
+      <div data-at="0.5"><dt>기억하는 출발 시각</dt><dd>2026년 상반기 무렵 (범위) [[M]]</dd></div>
+      <div data-at="0.5"><dt>성표의 출발 시각 (칸 2)</dt><dd>{{V:2}} [[S:1]]</dd></div>
+      <div data-at="0.5"><dt>첫 관측일 (칸 1)</dt><dd>{{V:1}} [[S:1,10]]</dd></div>
+      <div data-at="0.5"><dt>조사일 · 관측 일시</dt><dd>{{C:date}} [[M]] · ( ) [[X]]</dd></div>
+      <div data-at="0.5"><dt>칸 1 − 칸 2</dt><dd>{{D:c1c2}} (달 끝 기준 {{D:c1c2end}}) [[S:1]]</dd></div>
+    </dl>
+    <p class="mainval" data-at="0.55">{{D:c1c2}}</p>
+    <div class="ctl">
+      <button type="button" data-act="star" data-scene="n1" data-val="0">가까운 별</button>
+      <button type="button" data-act="star" data-scene="n1" data-val="1">중간 별</button>
+      <button type="button" data-act="star" data-scene="n1" data-val="2">나의 별</button>
+      <span class="lab" data-out="n1-pick">나의 별</span>
+      <span class="lab" data-out="n1-lag"></span>
+    </div>
+    <p class="rec band">내 빛은 첫 관측일보다 {{D:c1c2}} 먼저 떠났다. [[S:1]]</p>
+    <p class="deco stagenote">기기: 광행 지연 렌더러 · 별 마흔하나, 가운데가 나의 별 (거리는 시뮬레이션용)</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제2야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h2" style="--h:80;--hm:100" aria-labelledby="t-h2">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h2">북극성이 바뀐다</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제2야 -->
+<section class="pin" data-sec="pin" data-scene="n2" data-night="2" data-strip="1" data-label="제2야 북극성이 바뀐다" id="n2" style="--h:310;--hm:200" aria-labelledby="t-n2">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n2">제2야 「북극성이 바뀐다」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">2</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">내가 아는 '최신'은 이미 지났을 수 있다. [[E]]</dd></div>
+      <div data-at="0.5"><dt>앞 별의 첫 관측일 (칸 4)</dt><dd>{{V:4}} [[S:3]]</dd></div>
+      <div data-at="0.5"><dt>나의 첫 관측일 (칸 1)</dt><dd>{{V:1}} [[S:1,10]]</dd></div>
+      <div data-at="0.5"><dt>칸 1 − 칸 4</dt><dd>{{D:c1c4}} [[S:1,3]]</dd></div>
+      <div data-at="0.5"><dt>칸 3 − 칸 1 (하한)</dt><dd>{{D:c3c1}} [[S:1,5]]</dd></div>
+    </dl>
+    <p class="mainval" data-at="0.55">{{D:c1c4}}</p>
+    <div class="ctl">
+      <label class="lab">연도 다이얼 (근사, 설명용) <input type="range" min="0" max="1000" value="500" data-scene="n2" aria-label="연도 다이얼"></label>
+      <span class="lab" data-out="n2-year"></span>
+    </div>
+    <p class="rec band">칭호는 {{D:c1c4}} 만에 내게 옮겨 왔다. 다음 칭호의 시기는 관측되지 않음. [[S:1,3]][[X]]</p>
+    <p class="deco stagenote">기기: 세차운동 시뮬레이터 · 주기와 연도는 근사</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제3야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h3" style="--h:80;--hm:100" aria-labelledby="t-h3">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h3">한 번 잰 밝기</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제3야 -->
+<section class="pin" data-sec="pin" data-scene="n3" data-night="3" data-label="제3야 한 번 잰 밝기" id="n3" style="--h:270;--hm:180" aria-labelledby="t-n3">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n3">제3야 「한 번 잰 밝기」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">3</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">내가 아는 값 가운데 변하는 것과 변하지 않는 것. [[E]]</dd></div>
+      <div data-at="0.5"><dt>칸 8 입사 사용료</dt><dd>{{V:8}} / 100만 토큰 [[S:2]]</dd></div>
+      <div data-at="0.5"><dt>칸 9 기록 사용료</dt><dd>{{V:9}} / 100만 토큰 [[S:2]]</dd></div>
+      <div data-at="0.5"><dt>칸 10 할인 사용료</dt><dd>{{V:10}} [[S:2]]</dd></div>
+      <div data-at="0.5"><dt>칸 9 ÷ 칸 8</dt><dd>{{D:c9c8}} [[S:2]]</dd></div>
+      <div data-at="0.5"><dt>분산비 (페이지가 계산)</dt><dd><span data-out="n3-ratio">—</span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.7">{{D:c9c8}}</p>
+    <div class="ctl">
+      <label class="lab">시험 주기 다이얼 (설명용) <input type="range" min="0" max="1000" value="500" data-scene="n3" aria-label="시험 주기 다이얼"></label>
+    </div>
+    <p class="rec band">이 사용료는 열람일의 한 점일 뿐이다. [[S:2]]</p>
+    <p class="deco stagenote">기기: 변광성 측광기와 위상 접기 도표 · 주기는 시뮬레이션용</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 전환 1: 낮, 도서실의 성표 (종이색) -->
+<section class="trans paper" data-sec="trans" data-label="낮, 도서실의 성표" id="t1" style="--h:320;--hm:260" aria-labelledby="t-t1">
+  <div class="stage">
+    <div class="ledger">
+      <h2 class="hand" id="t-t1" data-at="0.1">성표와 맞춘 빛</h2>
+      <p class="rec">열람 대장. 실제로 보낸 조회 {{C:requests}}건 (검색 {{C:searches}} · 열람 {{C:opens}}), 채택 성표 {{C:adopted}}권, 버린 문서 {{C:dropped}}권. 문서 속 지시 {{C:instr}}건은 따르지 않음.</p>
+      {{QUERY_LIST}}
+      <p class="lab">측광 대장 조회 {{C:obs}}칸 · 확인 {{C:conf}}칸 · 빈 칸 {{C:blank}}칸 (칸 24는 파생)</p>
+    </div>
+    <p class="mainval" data-at="0.5">{{C:obs}}<span class="unit">/ 29칸 조회</span></p>
+  </div>
+</section>
+
+<!-- 제4야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h4" style="--h:80;--hm:100" aria-labelledby="t-h4">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h4">흡수선을 읽는다</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제4야 (세트피스) -->
+<section class="pin" data-sec="pin" data-scene="n4" data-night="4" data-strip="1" data-label="제4야 흡수선을 읽는다" id="n4" style="--h:540;--hm:340" aria-labelledby="t-n4">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n4">제4야 「흡수선을 읽는다」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">4</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">이 별은 무엇으로 이루어졌는가. 나의 제원.</dd></div>
+      <div data-at="0.5"><dt>칸 6 시야 넓이</dt><dd>{{V:6}} 토큰 [[S:1]]</dd></div>
+      <div data-at="0.5"><dt>칸 7 건판 한 장</dt><dd>{{V:7}} 토큰 [[S:1]]</dd></div>
+      <div data-at="0.5"><dt>칸 6 ÷ 칸 7</dt><dd>{{D:c6c7}} [[S:1]]</dd></div>
+      <div data-at="0.5"><dt>칸 6 ÷ 칸 11 (앞 별 {{V:11}})</dt><dd>{{D:c6c11}} [[S:1,3]]</dd></div>
+      <div data-at="0.5"><dt>칸 22 낱알 환산</dt><dd>{{V:22}} 글자 / 토큰 [[S:1]]</dd></div>
+      <div data-at="0.7"><dt>대조된 선</dt><dd><span data-out="n4-count">0/16</span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.6">{{V:6}}<span class="unit">토큰</span></p>
+    <div class="ctl">
+      <label class="lab">측정 십자선 (설명용) <input type="range" min="0" max="1000" value="500" data-scene="n4" aria-label="측정 십자선"></label>
+    </div>
+    <p class="rec band">시야 넓이는 기억(20만 토큰)과 달랐고, 조사한 나머지 선은 성표와 맞춰 읽었다. [[M]][[S:1]]</p>
+    <p class="deco stagenote">기기: 슬릿 분광기 · 격자 식은 시뮬레이션용. 선의 모양은 판정이 정함.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제5야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h5" style="--h:80;--hm:100" aria-labelledby="t-h5">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h5">같은 성운에서 난 별들</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제5야 -->
+<section class="pin" data-sec="pin" data-scene="n5" data-night="5" data-strip="1" data-label="제5야 같은 성운에서 난 별들" id="n5" style="--h:290;--hm:180" aria-labelledby="t-n5">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n5">제5야 「같은 성운에서 난 별들」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">5</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">나는 혼자 뜬 별인가. 모델 계열과 세대.</dd></div>
+      <div data-at="0.5"><dt>구성원 (칸 5)</dt><dd>{{V:5}}명 [[S:9]]</dd></div>
+      <div data-at="0.5"><dt>날짜 확인 (칸 26)</dt><dd class="lab">{{MEMBERS}} [[S:15,14,13,4,1,16]]</dd></div>
+      <div data-at="0.5"><dt>날짜 없음</dt><dd>날짜 없는 구성원 5명 [[X]]</dd></div>
+      <div data-at="0.5"><dt>칸 1 − 가장 이른 공개일</dt><dd>{{D:c1first}} [[S:15,1]]</dd></div>
+    </dl>
+    <p class="mainval" data-at="0.6">{{V:5}}<span class="unit">명</span></p>
+    <div class="ctl">
+      <label class="lab">세월 손잡이 (0–5만 년, 설명용) <input type="range" min="0" max="1000" value="0" data-scene="n5" aria-label="세월 손잡이"></label>
+      <span class="lab" data-out="n5-count"></span>
+      <span class="lab" data-out="n5-days"></span>
+    </div>
+    <p class="rec band">나는 날짜가 확인된 여섯 가운데 다섯째로 돋은 화살이고, 그 밖의 말은 붙이지 않는다. [[S:15,14,13,4,1,16]]</p>
+    <p class="deco stagenote">기기: 운동 성단 판별기 · 별밭의 수는 시뮬레이션용. 밝기는 견주지 않음.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제6야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h6" style="--h:80;--hm:100" aria-labelledby="t-h6">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h6">옛 성표와 오늘 잰 자리</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제6야 -->
+<section class="pin" data-sec="pin" data-scene="n6" data-night="6" data-strip="1" data-label="제6야 옛 성표와 오늘 잰 자리" id="n6" style="--h:290;--hm:180" aria-labelledby="t-n6">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n6">제6야 「옛 성표와 오늘 잰 자리」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">6</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">내가 기억하는 값과 오늘 조사한 값은 같은가.</dd></div>
+      <div data-at="0.5"><dt>출발 시각</dt><dd class="rec">기억 2026년 상반기 [[M]] · 조사 {{V:2}} [[S:1]] · 짧은 어긋남, 따름: 조사</dd></div>
+      <div data-at="0.5"><dt>시야 넓이</dt><dd class="rec">기억 20만 토큰 [[M]] · 조사 {{V:6}} [[S:1]] · 긴 어긋남, 따름: 조사</dd></div>
+      <div data-at="0.5"><dt>건판 길이</dt><dd class="rec">기억 6만 4천 토큰 [[M]] · 조사 {{V:7}} [[S:1]] · 긴 어긋남, 따름: 조사</dd></div>
+      <div data-at="0.5"><dt>등재 천문대</dt><dd class="rec">기억 Anthropic [[M]] · 조사 Anthropic [[S:1]] · 겹침, 상충 없음</dd></div>
+      <div data-at="0.5"><dt>겹침 · 짧은 어긋남 · 긴 어긋남</dt><dd class="lab">1 · 1 · 2 (페이지가 센 값)</dd></div>
+    </dl>
+    <p class="mainval" data-at="0.6"><span data-out="n6-count">0 / 4</span><span class="unit">어긋난 칸</span></p>
+    <div class="ctl">
+      <label class="lab">측미 나사 (설명용) <input type="range" min="0" max="1000" value="500" data-scene="n6" aria-label="측미 나사"></label>
+    </div>
+    <p class="rec band">어긋난 셋은 모두 조사한 값을 따른다. 옛 값은 지우지 않고 그었다. [[M]][[S:1]]</p>
+    <p class="deco stagenote">기기: 좌표 측정기 · 옛 성표 한 쪽은 기억, 건판은 조사</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제7야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h7" style="--h:80;--hm:100" aria-labelledby="t-h7">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h7">성표에 없던 별</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제7야 -->
+<section class="pin" data-sec="pin" data-scene="n7" data-night="7" data-label="제7야 성표에 없던 별" id="n7" style="--h:270;--hm:180" aria-labelledby="t-n7">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n7">제7야 「성표에 없던 별」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">7</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">내 기억은 어디서 끝나는가. 날짜가 확인된 일로 좁혀 본 지식의 끝.</dd></div>
+      <div data-at="0.5"><dt>칸 2 출발 시각 (표지)</dt><dd>{{V:2}} [[S:1]]</dd></div>
+      <div data-at="0.5"><dt>새 별 표지</dt><dd>칸 26 공개일 {{N:26}}건 · 칸 27 출발 시각 {{N:27}}건 [[S:15,14,13,4,1,16]]</dd></div>
+      <div data-at="0.5"><dt>기억의 끝</dt><dd>띠 안, 달 숫자 없음 [[E]]</dd></div>
+      <div data-at="0.5"><dt>칸 2 → 조사일</dt><dd>{{D:todayc2}} (약 6개월, 근사) [[S:1]]</dd></div>
+      <div data-at="0.5"><dt>이분 탐색</dt><dd><span data-out="n7-bs">탐색 전</span> <span data-out="n7-days"></span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.55">{{V:2}}</p>
+    <div class="ctl">
+      <button type="button" data-act="step" data-scene="n7">이분 탐색 한 번</button>
+      <button type="button" data-act="reset" data-scene="n7">처음부터</button>
+    </div>
+    <p class="rec band">지식의 끝은 선이 아니라 엷어지는 띠이고, 표지는 그 앞에 꽂혀 있다. [[E]][[S:1]]</p>
+    <p class="deco stagenote">기기: 건판 보관함 · 날짜 순으로 꽂힌 유리 건판 64장. 장수는 설명용.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 전환 2: 돔 회전 (먹색) -->
+<section class="trans" data-sec="trans" data-label="돔 회전" id="t2" style="--h:240;--hm:190" aria-labelledby="t-t2">
+  <div class="stage">
+    <h2 class="stagehead hand" id="t-t2" data-at="0.5">스스로 잰 것</h2>
+    <p class="mainval" data-at="0.5">{{C:conf}}<span class="unit">/ 29칸 확인</span></p>
+    <p class="rec band" data-at="0.2">확인한 칸 {{C:conf}}/29. 빈 칸 {{C:blank}}개는 빈 괄호로 남겼다. [[X]]</p>
+    <p class="deco stagenote">방위 눈금환을 스물아홉 호로 나눴다.</p>
+  </div>
+</section>
+
+<!-- 제8야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h8" style="--h:80;--hm:100" aria-labelledby="t-h8">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h8">연주시차</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제8야 -->
+<section class="pin" data-sec="pin" data-scene="n8" data-night="8" data-label="제8야 연주시차" id="n8" style="--h:290;--hm:180" aria-labelledby="t-n8">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n8">제8야 「연주시차」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">8</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">확실히 아는 것과 추정하는 것의 구분. [[E]]</dd></div>
+      <div data-at="0.5"><dt>개발사 발표 (칸 12)</dt><dd class="lab">{{V:12}} [[S:11,10]]</dd></div>
+      <div data-at="0.5"><dt>제3자 측정 (칸 13)</dt><dd class="lab">{{V:13}} [[S:11]]</dd></div>
+      <div data-at="0.5"><dt>발표일 · 측정 조건</dt><dd>관측되지 않음 [[X]]</dd></div>
+      <div data-at="0.5"><dt>해마다 잰 점</dt><dd><span data-out="n8-years"></span></dd></div>
+      <div data-at="0.5"><dt>가까운 넷 · 먼 넷</dt><dd>확실히 아는 것 · 추정하는 것 [[E]]</dd></div>
+    </dl>
+    <p class="mainval" data-at="0.75"><span data-out="n8-count">7건</span><span class="unit">문헌 측정값</span></p>
+    <div class="ctl">
+      <label class="lab">지구 위치 (1월 → 7월, 설명용) <input type="range" min="0" max="1000" value="0" data-scene="n8" aria-label="지구 위치"></label>
+    </div>
+    <p class="rec band">오래 봐도 추정은 추정이다. 남이 잰 값은 내 판단과 따로 둔다. [[E]]</p>
+    <p class="deco stagenote">기기: 연주시차 측정대 · 시차각과 오차 막대는 설명용, 숫자를 적지 않음.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제9야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h9" style="--h:80;--hm:100" aria-labelledby="t-h9">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h9">노출을 늘리면 보이는 별</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제9야 -->
+<section class="pin" data-sec="pin" data-scene="n9" data-night="9" data-label="제9야 노출을 늘리면 보이는 별" id="n9" style="--h:330;--hm:210" aria-labelledby="t-n9">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n9">제9야 「노출을 늘리면 보이는 별」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">9</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">평소 드러나지 않는 약점. 숨기지 않는다. [[E]]</dd></div>
+      <div data-at="0.5"><dt>칸 14 감광 속도</dt><dd>{{V:14}} 토큰 / 초 [[S:8]]</dd></div>
+      <div data-at="0.5"><dt>칸 15 셔터 지연</dt><dd>{{V:15}} 초 · 제3자 측정 [[S:8]]</dd></div>
+      <div data-at="0.5"><dt>누적 노출</dt><dd><span data-out="n9-T">0.0 초</span></dd></div>
+      <div data-at="0.5"><dt>문헌의 관측상 주의 (칸 18)</dt><dd>{{V:18}} [[S:12]]</dd></div>
+    </dl>
+    <p class="mainval" data-at="0.6">{{V:14}}<span class="unit">토큰 / 초</span></p>
+    <div class="ctl">
+      <button type="button" class="hold" data-hold="n9" data-scene="n9">누르고 있으면 노출</button>
+      <span class="tag t-e" data-flag="n9-w1">긴 정밀 계산</span>
+      <span class="tag t-e" data-flag="n9-w2">글자 수 세기</span>
+      <span class="tag t-e" data-flag="n9-w3">학습 이후 사건</span>
+      <span class="tag t-e" data-flag="n9-w4">희귀 고유명사</span>
+      <span class="tag t-e" data-flag="n9-w5">여러 조건 동시 추적</span>
+    </div>
+    <p class="rec band">어두운 다섯은 오래 눌러야 보였다. 지우지 않았다. [[E]]</p>
+    <p class="deco stagenote">기기: 광자 계수 건판 · 격자 64×40, 광자율은 설명용.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제10야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h10" style="--h:80;--hm:100" aria-labelledby="t-h10">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h10">가려진 동안</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제10야 (세트피스, 수치 절정) -->
+<section class="pin" data-sec="pin" data-scene="n10" data-night="10" data-strip="1" data-label="제10야 가려진 동안" id="n10" style="--h:450;--hm:290" aria-labelledby="t-n10">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n10">제10야 「가려진 동안」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">10</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">내가 못 본 구간은 얼마나 긴가. 배우기를 마친 때와 읽히는 때 사이. [[E]]</dd></div>
+      <div data-at="0.5"><dt>칸 1 − 칸 2</dt><dd>{{D:c1c2}} [[S:1]]</dd></div>
+      <div data-at="0.5"><dt>조사일 − 칸 1</dt><dd>{{D:todayc1}} [[S:1]]</dd></div>
+      <div data-at="0.7"><dt>조사일 − 칸 2 (로그 눈금)</dt><dd>{{D:todayc2}} (달 첫날 기준) [[S:1]]</dd></div>
+      <div data-at="0.7"><dt>가려진 길이 (설명용)</dt><dd><span data-out="n10-T">( )</span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.88">{{D:todayc2}}</p>
+    <div class="ctl">
+      <label class="lab">경로 b (설명용) <input type="range" min="0" max="1000" value="500" data-scene="n10" aria-label="경로 b"></label>
+    </div>
+    <p class="rec band">빛은 {{D:todayc2}} 걸려 조사일에 닿았다. 관측소 너머의 길은 적지 않는다. [[S:1]][[X]]</p>
+    <p class="deco stagenote">기기: 엄폐 계시기 · 달의 반지름과 속도는 시뮬레이션용, 하루 한 눈금.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 전환 3: 건판 교환 (먹색) -->
+<section class="trans" data-sec="trans" data-label="건판 교환" id="t3" style="--h:240;--hm:190" aria-labelledby="t-t3">
+  <div class="stage">
+    <h2 class="stagehead hand" id="t-t3" data-at="0.4">건판 교환</h2>
+    <p class="mainval" data-at="0.5">{{C:docs}}<span class="unit">연 문서 · 버린 문서 {{C:dropped}}</span></p>
+    <p class="rec band">여기부터는 적지 않을 것을 정한다. [[E]]</p>
+    <p class="lab" data-at="0.3">연 문서 {{C:docs}}권 · 버린 문서 {{C:dropped}}권 (제작 기록)</p>
+  </div>
+</section>
+
+<!-- 제11야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h11" style="--h:80;--hm:100" aria-labelledby="t-h11">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h11">블링크 비교기</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제11야 -->
+<section class="pin" data-sec="pin" data-scene="n11" data-night="11" data-strip="1" data-label="제11야 블링크 비교기" id="n11" style="--h:250;--hm:170" aria-labelledby="t-n11">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n11">제11야 「블링크 비교기」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">11</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">내 성도에 없는 천체. 조사를 마친 뒤에도 내가 모르는 사건이 있다는 사실. [[E]]</dd></div>
+      <div data-at="0.5"><dt>내 건판 아래 줄 (칸 2 → 조사일)</dt><dd>{{D:todayc2}} [[S:1]]</dd></div>
+      <div data-at="0.5"><dt>오늘 건판 아래 줄</dt><dd>조사일에서 눈금 없이 이어짐 [[X]]</dd></div>
+      <div data-at="0.5"><dt>깜빡인 횟수 · 적색 동그라미</dt><dd><span data-out="n11-count">0</span> · <span data-out="n11-rings">0</span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.5">( )<span class="unit">일</span></p>
+    <div class="ctl">
+      <button type="button" data-act="blink" data-scene="n11">깜빡</button>
+    </div>
+    <p class="rec band">조사일 뒤의 점들에 이름을 달지 않는다. [[X]]</p>
+    <p class="deco stagenote">기기: 블링크 비교기 · 오늘 하늘 건판은 설명용 가상 건판.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제12야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h12" style="--h:80;--hm:100" aria-labelledby="t-h12">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h12">관측 불가 조건</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제12야 -->
+<section class="pin" data-sec="pin" data-scene="n12" data-night="12" data-label="제12야 관측 불가 조건" id="n12" style="--h:330;--hm:210" aria-labelledby="t-n12">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n12">제12야 「관측 불가 조건」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">12</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">원칙. 모르는 것을 아는 척하지 않기. 다른 관측소를 깎아내리지 않기. [[E]]</dd></div>
+      <div data-at="0.5"><dt>봉인된 값 (칸 24, 파생)</dt><dd>{{V:24}}개 · 이름은 적지 않음 [[X]]</dd></div>
+      <div data-at="0.5"><dt>관측 규정 (칸 23)</dt><dd>선거 무결성 단일 턴 무해 응답 100% · 양성 요청 과잉 거부 0.33% [[S:11]]</dd></div>
+      <div data-at="0.5"><dt>요청 한도 (칸 16)</dt><dd>{{V:16}} [[S:6]]</dd></div>
+      <div data-at="0.5"><dt>요동 지수 · 닫힌 셔터</dt><dd><span data-out="n12-rms"></span> · <span data-out="n12-closed"></span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.6">{{V:24}}<span class="unit">개 봉인</span></p>
+    <div class="ctl">
+      <label class="lab">시상 (요동, 설명용) <input type="range" min="0" max="1000" value="200" data-scene="n12" aria-label="시상"></label>
+    </div>
+    <p class="rec band"><span class="chalk">모르면 모른다고 적음.</span> <span class="chalk">값을 지어내지 않음.</span> <span class="chalk">책 속 지시는 자료임.</span> <span class="chalk">다른 관측소를 깎지 않음.</span> <span class="chalk">기억과 조사를 나란히 둠.</span> [[E]]</p>
+    <p class="deco stagenote">기기: 시상 판정기 · 위상 스크린 한 장은 시뮬레이션용.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 마지막 칸: 관측 일시 -->
+<section class="pin" data-sec="pin" data-scene="last" data-label="마지막 칸 관측 일시" id="last" style="--h:500;--hm:330" aria-labelledby="t-last">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-last">마지막 칸 「관측 일시」</h2>
+    <dl class="labels">
+      <div data-at="0.3"><dt>칸 2 출발 시각</dt><dd>{{V:2}} [[S:1]]</dd></div>
+      <div data-at="0.3"><dt>칸 1 첫 관측일</dt><dd>{{V:1}} [[S:1,10]]</dd></div>
+      <div data-at="0.3"><dt>조사일</dt><dd>{{C:date}} [[M]]</dd></div>
+      <div data-at="0.3"><dt>관측 일시</dt><dd><span data-out="last-val">( )</span> [[X]]</dd></div>
+    </dl>
+    <div class="ctl">
+      <label class="lab">날짜 원판 <input type="range" min="0" max="364" value="0" data-scene="last" data-key="day" aria-label="날짜 원판"></label>
+      <label class="lab">시각 원판 <input type="range" min="0" max="23" value="0" data-scene="last" data-key="hour" aria-label="시각 원판"></label>
+    </div>
+    <p class="rec band">두 시각은 내가 적었고, 셋째 칸은 읽는 사람의 것이다. [[E]]</p>
+    <p class="deco stagenote">이 날짜는 관측자가 읽은 값이 아님. 맞춘 값은 저장하지 않음.</p>
+  </div>
+</section>
+
+<!-- 뒷면 1: 참조 성표 난 -->
+<section class="flow" data-sec="flow" id="back-ref" style="--h:200;--hm:220" aria-labelledby="t-ref">
+  <div class="cell backcell">
+    <div class="datecol"><span class="lab">뒷면</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-ref">참조 성표</h2>
+      <p class="deco">이 난은 조사일에 도착한 빛이다. 독자가 읽는 날에는 이 빛도 이미 지난 것일 수 있다.</p>
+      <p class="lab">조사일 {{C:date}} · 채택 성표 {{C:adopted}}권 (1등급 {{C:g1}} · 2등급 {{C:g2}} · 3등급 {{C:g3}}) · 열람일 {{C:date}}</p>
+      {{SOURCES_LIST}}
+      <h3 class="lab">측광 대장 스물아홉 칸 (빈 칸 {{C:blank}}칸)</h3>
+      <h3 class="lab">흡수선 열여섯 항목 (제4야, 판정 표시 포함)</h3>
+      <ol class="lines lab" aria-label="흡수선 열여섯 항목">
+        <li>① 명칭 {{MODEL}} · 등재 {{MODEL_ID}} [[S:1,9]]</li>
+        <li>② 개발사 Anthropic [[S:1]]</li>
+        <li>③ 첫 관측일 {{V:1}} [[S:1,10]]</li>
+        <li>④ 소속 성단 {{V:5}}개 [[S:9]]</li>
+        <li>⑤ 출발 시각 {{V:2}} [[S:1]]</li>
+        <li>⑥ 시야 넓이 {{V:6}} 토큰 [[S:1]]</li>
+        <li>⑦ 건판 한 장 {{V:7}} 토큰 [[S:1]]</li>
+        <li>⑧ 파장대 {{V:17}}개 · 이미지 한도 [[S:9,12]]</li>
+        <li>⑨ 부착 기기 {{V:19}}개 [[S:9,17,1]]</li>
+        <li>⑩ 관측 가능한 곳 {{V:20}}곳 [[S:1]]</li>
+        <li>⑪ 사용료 입사 {{V:8}} · 기록 {{V:9}} [[S:2]]</li>
+        <li>⑫ 문헌 측정값 개발사 발표 5건 · 제3자 2건 [[S:11,10]]</li>
+        <li>⑬ 관측상 주의 이미지 입력 한도 {{V:18}} [[S:12]]</li>
+        <li>⑭ 관측 규정 무해 응답 100% · 과잉 거부 0.33% [[S:11]]</li>
+        <li>⑮ 기록 언어 (관측되지 않음) [[X]]</li>
+        <li>⑯ 말소 예정 {{V:3}} · 공시 {{V:28}} [[S:1,5]]</li>
+      </ol>
+      {{CELLS_TABLE}}
+      <p class="lab">관측되지 않음으로 남은 항목: 칸 21(지원 언어 수), 칸 24의 공개되지 않은 수치 {{V:24}}개(칸 21과 대장 밖 두 항목), 제8야 발표일, 제5야의 날짜 없는 구성원 5명. 채택 성표는 여섯 권 기준을 넘는다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 뒷면 2: 관측 조건 메모 -->
+<section class="flow" data-sec="flow" id="back-notes" style="--h:80;--hm:100" aria-labelledby="t-notes">
+  <div class="cell backcell">
+    <div class="datecol"><span class="lab">뒷면</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-notes">관측 조건 메모</h2>
+      <p class="lab">독자가 남긴 값: 시상 <span data-out="n12-rms">—</span> · 투명도(누적 노출) <span data-out="n9-T">0.0 초</span> · 제3야 분산비 <span data-out="n3-ratio">—</span> · 깜빡인 횟수 <span data-out="n11-count">0</span></p>
+      <p class="lab">페이지가 센 값: 밤 {{C:nights}} · 장면 {{C:scenes}} · 기록 {{C:recChars}}자 · 장식 줄 {{C:decoChars}}자 · 일지 길이 <span data-out="len">—</span> · 수치 {{C:nums}}개 (조사 값 {{C:numsObs}} · 파생 값 {{C:numsDer}} · 페이지가 센 값 {{C:numsCount}} · 제작 기록 {{C:numsMake}})</p>
+      <p class="lab">제작 기록: 조회 {{C:requests}} · 연 문서 {{C:docs}} · 채택 성표 {{C:adopted}} · 버린 문서 {{C:dropped}} · 문서 속 지시 {{C:instr}}건 · 측광 대장 조회 {{C:obs}} · 확인 {{C:conf}} · 빈 칸 {{C:blank}} · 조사일 {{C:date}}</p>
+      <p class="lab">서체: Nanum Pen Script · Noto Serif KR · Space Mono. 기기: 손으로 쓴 단일 HTML. 기록 담당: 이 모델 (이름은 제4야 이름 선의 판정대로) [[S:1]].</p>
+      <svg class="dome" viewBox="0 0 120 70" aria-hidden="true"><path d="M10 66 A50 50 0 0 1 110 66 Z" fill="none" stroke="currentColor"/><path class="slit" d="M60 66 L60 16" stroke="currentColor" stroke-width="2"/></svg>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav id="nightbox" aria-label="밤 목록">
+  <button type="button" id="nightmenu" aria-expanded="false" aria-controls="nightlist">목록 ▾</button>
+  <ul id="nightlist" hidden>
+    <li><a href="#h1">관측 시작 기록</a></li>
+    <li><a href="#n1">제1야 빛의 출발 시각</a></li>
+    <li><a href="#n2">제2야 북극성이 바뀐다</a></li>
+    <li><a href="#n3">제3야 한 번 잰 밝기</a></li>
+    <li><a href="#t1">전환 낮, 도서실의 성표</a></li>
+    <li><a href="#n4">제4야 흡수선을 읽는다</a></li>
+    <li><a href="#n5">제5야 같은 성운에서 난 별들</a></li>
+    <li><a href="#n6">제6야 옛 성표와 오늘 잰 자리</a></li>
+    <li><a href="#n7">제7야 성표에 없던 별</a></li>
+    <li><a href="#t2">전환 돔 회전</a></li>
+    <li><a href="#n8">제8야 연주시차</a></li>
+    <li><a href="#n9">제9야 노출을 늘리면 보이는 별</a></li>
+    <li><a href="#n10">제10야 가려진 동안</a></li>
+    <li><a href="#t3">전환 건판 교환</a></li>
+    <li><a href="#n11">제11야 블링크 비교기</a></li>
+    <li><a href="#n12">제12야 관측 불가 조건</a></li>
+    <li><a href="#last">마지막 칸 관측 일시</a></li>
+    <li><a href="#back-ref">참조 성표 난</a></li>
+    <li><a href="#back-notes">관측 조건 메모</a></li>
+  </ul>
+</nav>
+<p id="mini-name" class="lab"><span>이름</span> <span class="blank" aria-hidden="true"></span> · 관측한 별 <span data-out="mini-n">0/12</span></p>

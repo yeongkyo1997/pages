@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>01. 별빛 관측소 — 「출발 시각을 모르는 빛의 관측 일지」</title>
+<meta name="description" content="관측 대상은 AI 언어 모델 자신. 성표 대조와 판정 표시를 달아 쓴 인터랙티브 관측 일지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #05070d; --paper: #d8d2c0; --red: #7a1f1a; --dim: rgba(216, 210, 192, .45); --rule: rgba(216, 210, 192, .3); }
+* { box-sizing: border-box; }
+html { background: var(--ink); color: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Noto Serif KR", "Nanum Myeongjo", serif; font-weight: 400; font-size: clamp(16px, .5vw + 14px, 18px); line-height: 1.7; word-break: keep-all; overflow-x: clip; font-variant-numeric: tabular-nums; background: var(--ink); }
+main { position: relative; z-index: 1; }
+#sky { position: fixed; left: 0; top: 0; width: 100vw; height: 100svh; z-index: 0; pointer-events: none; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--ink); color: var(--paper); }
+.lab, .tag, .labels dt, .labels dd, output, .mainval { font-family: "Space Mono", monospace; }
+.lab { font-size: .8em; line-height: 1.5; }
+.hand { font-family: "Nanum Pen Script", cursive; font-size: clamp(28px, 4vw, 44px); line-height: 1.2; margin: 0 0 .3em; font-weight: 400; }
+.rec { margin: .4em 0; }
+.deco { font-family: "Nanum Pen Script", cursive; font-size: 1.15em; margin: .3em 0; opacity: .9; }
+.tag { display: inline-block; font-size: .66em; line-height: 1.3; padding: .05em .45em; border: 1px solid var(--paper); margin-left: .35em; vertical-align: .15em; white-space: nowrap; background: var(--ink); color: var(--paper); }
+.tag a { color: inherit; }
+.t-m { border-style: dashed; }
+.t-e { border-style: dotted; }
+.t-x { border-color: #c9a39f; }
+[data-at] { opacity: 0; transition: opacity .5s ease; }
+[data-at].on { opacity: 1; }
+.tag[data-flag] { opacity: 0; transition: opacity .5s ease; }
+.tag[data-flag].on { opacity: 1; }
+a { color: var(--paper); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.flash { outline: 2px solid #c9a39f; outline-offset: 3px; background: rgba(122, 31, 26, .25); }
+
+/* 칸(일지 양식) */
+.cell { display: grid; grid-template-columns: 7rem 1fr; border-top: 1px solid var(--dim); border-bottom: 1px solid var(--dim); background-image: repeating-linear-gradient(to bottom, transparent 0 2.1rem, rgba(216, 210, 192, .09) 2.1rem 2.2rem); padding: 1rem 1.2rem; }
+.datecol { border-right: 1px solid var(--rule); padding-right: .8rem; }
+.cellbody { padding-left: 1rem; min-width: 0; }
+.flow { display: flex; align-items: center; justify-content: center; height: calc(var(--h) * 1svh); padding: 0 5vw; }
+.flow .cell { width: min(100%, 58rem); }
+.flow .anchor { position: relative; height: 24svh; min-height: 120px; margin: 1rem 0 .4rem; border: 1px solid var(--red); }
+.anchor { border: 1px solid var(--red); }
+
+/* 핀 구간: 바깥 상자 높이 = svh, 안쪽 무대는 sticky */
+[data-sec="pin"], [data-sec="trans"] { position: relative; height: calc(var(--h) * 1svh); }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.stage .anchor { position: absolute; left: 36vw; right: 6vw; top: 12svh; height: 64svh; }
+.stagehead { position: absolute; left: 1.2rem; top: .9rem; margin: 0; font-size: clamp(22px, 2.6vw, 32px); }
+.bignum { position: absolute; left: 50%; top: 42svh; transform: translate(-50%, -50%); font-family: "Space Mono", monospace; font-size: clamp(96px, 28vw, 420px); line-height: 1; margin: 0; pointer-events: none; color: var(--paper); }
+.bignum.on { opacity: .9; }
+.mainval { position: absolute; left: 50%; bottom: calc(120px + 7svh); transform: translateX(-50%); white-space: normal; width: max-content; max-width: calc(100vw - 2.4rem); font-size: clamp(48px, min(12vw, 14svh), 190px); line-height: 1; margin: 0; }
+.mainval .unit { display: inline-block; font-size: .32em; margin-left: .25em; }
+.labels { position: absolute; left: 1.2rem; top: 12svh; width: min(36vw, 26rem); margin: 0; }
+.labels > div { margin: 0 0 .75rem; }
+.labels dt { font-size: .72em; opacity: .75; }
+.labels dd { margin: 0; font-size: .86em; line-height: 1.45; }
+.band { position: absolute; left: 0; right: 0; bottom: 84px; margin: 0; padding: .6em 1.2rem; background: var(--ink); border-top: 1px solid var(--dim); border-bottom: 1px solid var(--dim); max-height: 12svh; overflow: hidden; pointer-events: none; }
+.ctl { position: absolute; left: auto; right: 1.2rem; top: 12svh; bottom: auto; width: min(26rem, 34vw); pointer-events: auto; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.ctl label { display: block; width: 100%; }
+.ctl input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--paper); }
+.hold, .ctl button { font: inherit; font-family: "Space Mono", monospace; font-size: .8rem; color: var(--paper); background: var(--ink); border: 1px solid var(--paper); padding: .5rem .8rem; min-height: 44px; min-width: 44px; cursor: pointer; touch-action: manipulation; user-select: none; }
+.strips { display: none; }
+.shock .stage { animation: shock .5s ease-out; }
+@keyframes shock { 0% { transform: translate(0, 0); } 25% { transform: translate(0, -4px); } 60% { transform: translate(0, 3px); } 100% { transform: translate(0, 0); } }
+
+/* 전환(낮 도서실, 돔, 건판 교환) */
+[data-sec="trans"] .stage { background: var(--ink); padding: 0 1.2rem; }
+[data-sec="trans"].paper .stage { background: var(--paper); color: var(--ink); }
+[data-sec="trans"].paper .tag { color: var(--ink); background: var(--paper); border-color: var(--ink); }
+[data-sec="trans"] .cellbody, [data-sec="trans"] .ledger { position: absolute; left: 1.2rem; right: 1.2rem; top: 10svh; max-height: 80svh; overflow: hidden; }
+.ledger { font-size: .8rem; }
+.queries { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 1.2rem; }
+.queries li { break-inside: avoid; margin: 0 0 .35rem; font-size: .72rem; line-height: 1.4; border-bottom: 1px dotted var(--rule); }
+.queries .q { font-family: "Space Mono", monospace; }
+.queries .r { opacity: .8; }
+.dome { display: block; width: 120px; height: 70px; color: var(--paper); }
+.dome .slit { transform-origin: 60px 66px; }
+
+/* 참조 성표 난 */
+.refnote { font-size: .8rem; }
+.members { list-style: none; padding: 0; margin: .4rem 0 0; font-size: .74rem; font-family: "Space Mono", monospace; }
+.members li { margin: 0 0 .2rem; }
+.sources { padding-left: 1.4rem; font-size: .8rem; }
+.sources li { margin: 0 0 .7rem; overflow-wrap: anywhere; }
+.sources li:target, .sources li.flash { outline: 2px solid #c9a39f; }
+.tablewrap { overflow-x: auto; }
+table.cells { width: 100%; border-collapse: collapse; font-size: .72rem; margin: .6rem 0; }
+table.cells caption { text-align: left; font-family: "Space Mono", monospace; padding-bottom: .4rem; }
+table.cells th, table.cells td { border-bottom: 1px solid var(--rule); padding: .3rem .4rem; text-align: left; vertical-align: top; }
+table.cells td.v { font-family: "Space Mono", monospace; }
+
+/* 하단 고정 미니 성도 */
+#mini { position: fixed; left: 0; bottom: 0; width: 100vw; height: 72px; z-index: 5; background: var(--ink); border-top: 1px solid var(--dim); pointer-events: none; }
+#nightbox { position: fixed; left: .5rem; bottom: 16px; z-index: 6; }
+#nightmenu { font: inherit; font-family: "Space Mono", monospace; font-size: .8rem; color: var(--paper); background: var(--ink); border: 1px solid var(--paper); min-height: 44px; min-width: 44px; padding: .4rem .6rem; cursor: pointer; }
+#nightlist { position: absolute; left: 0; bottom: 52px; background: var(--ink); border: 1px solid var(--paper); padding: .5rem .7rem; margin: 0; list-style: none; max-height: 60svh; overflow: auto; min-width: 16rem; font-size: .8rem; }
+#nightlist[hidden] { display: none; }
+#nightlist li { margin: .2rem 0; }
+#mini-name { position: fixed; right: .6rem; bottom: 70px; z-index: 6; font-size: .7rem; opacity: .8; }
+
+/* 본문 여백: 미니 성도와 맞댐 */
+body { padding-bottom: 80px; }
+
+/* 좁은 화면(720px 이하): 칸은 한 열, 창은 위쪽 넓게 */
+@media (max-width: 720px) {
+  [data-sec="flow"] { height: calc(var(--hm) * 1svh); }
+  [data-sec="pin"], [data-sec="trans"] { height: calc(var(--hm) * 1svh); }
+  .cell { grid-template-columns: 1fr; padding: .8rem .9rem; }
+  .datecol { border-right: 0; border-bottom: 1px solid var(--rule); padding: 0 0 .4rem; }
+  .cellbody { padding-left: 0; }
+  .stage .anchor { left: 4vw; right: 4vw; top: 16svh; height: 40svh; }
+  .labels { left: 1rem; right: 1rem; top: 18svh; bottom: auto; width: auto; }
+  .labels > div { margin-bottom: .25rem; }
+  .labels dd { font-size: .78em; line-height: 1.32; }
+  .bignum { top: 14svh; font-size: clamp(64px, 18vw, 120px); }
+  .mainval { bottom: calc(60px + 11svh); font-size: clamp(44px, 13vw, 150px); }
+  .band { bottom: 52px; font-size: .9em; padding: .4em .8rem; }
+  .ctl { left: .8rem; right: .8rem; top: 60svh; bottom: auto; width: auto; }
+  #mini { height: 48px; }
+  #mini-name { bottom: 52px; }
+  #nightbox { bottom: 8px; }
+  body { padding-bottom: 56px; }
+  .queries { columns: 1; }
+  .stagehead { font-size: 22px; top: .6rem; }
+}
+
+/* 동작 줄이기: 핀을 풀고, 장면마다 건판 다섯 장(또는 한 장)을 나란히 */
+.rm [data-sec="pin"], .rm [data-sec="trans"] { height: auto; padding: 2svh 0; }
+.rm [data-sec="flow"] { height: auto; padding: 4svh 0; }
+.rm .stage { position: relative; height: auto; overflow: visible; padding: 1rem 1.2rem 4rem; }
+.rm .stage .anchor, .rm .flow .anchor { display: none; }
+.rm #sky { display: none; }
+.rm .stage > *:not(.strips):not(.hand) { position: relative; left: auto; right: auto; top: auto; bottom: auto; transform: none; width: auto; margin: .6rem 0; }
+.rm .stage .stagehead { position: relative; }
+.rm .bignum { transform: none; font-size: clamp(64px, 20vw, 200px); }
+.rm .band { position: relative; bottom: auto; left: auto; right: auto; max-height: none; overflow: visible; }
+.rm .ctl { position: relative; left: auto; bottom: auto; width: auto; }
+.rm .shock .stage { animation: none; }
+.rm .strips { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; margin-top: .8rem; }
+.rm .strips canvas { width: 100%; height: auto; aspect-ratio: 4 / 5; border: 1px solid var(--dim); }
+.rm .strips:has(canvas:only-child) { grid-template-columns: 1fr; max-width: 22rem; }
+.rm [data-at] { opacity: 1; }
+.rm .tag[data-flag] { opacity: 1; }
+.rm .shock, .rm .flash { animation: none; }
+@media (max-width: 720px) { .rm .strips { grid-template-columns: repeat(3, 1fr); } }
+/* 본문 보조: 무대 메모, 원칙 분필 글씨, 빈 괄호, 흡수선 목록, 뒷면 난 */
+.stagenote { position: absolute; right: 1.2rem; top: .9rem; max-width: min(24rem, 36vw); margin: 0; text-align: right; font-size: .95rem; opacity: .85; }
+.chalk { display: inline-block; white-space: nowrap; margin-right: .35em; }
+.blank { display: inline-block; width: 6em; border-bottom: 1px solid var(--dim); vertical-align: .2em; }
+.queries .more { font-family: "Space Mono", monospace; opacity: .8; border-bottom: 0; }
+.lines { list-style: none; padding: 0; margin: .4rem 0 .8rem; columns: 2; column-gap: 1.2rem; font-size: .76rem; line-height: 1.45; }
+.lines li { break-inside: avoid; margin: 0 0 .3rem; }
+#back-ref, #back-notes { height: auto; min-height: calc(var(--h) * 1svh); padding: 6svh 0; }
+#mini-name .blank { width: 5em; }
+
+@media (max-width: 720px) {
+  .stagenote { left: 1rem; right: 1rem; top: 2.6rem; max-width: none; text-align: left; font-size: .85rem; }
+  .lines { columns: 1; }
+  #back-ref, #back-notes { min-height: calc(var(--hm) * 1svh); }
+  table.cells thead { display: none; }
+  table.cells, table.cells tbody, table.cells tr, table.cells th, table.cells td { display: block; width: 100%; }
+  table.cells tr { border-bottom: 1px solid var(--rule); padding: .35rem 0; }
+  table.cells th, table.cells td { border: 0; padding: .08rem 0; }
+  table.cells td::before, table.cells th::before { content: attr(data-h) " · "; font-family: "Space Mono", monospace; opacity: .6; font-size: .9em; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* 낮은 휴대폰 화면: 숫자와 칸 머리를 위로 올려 조절 손잡이와 맞는 값이 겹치지 않게 함 */
+@media (max-width: 720px) and (max-height: 760px) {
+  .bignum { top: 11svh; font-size: clamp(48px, 14vw, 80px); }
+  .labels { top: 16svh; }
+  .ctl { top: 58svh; }
+}
+
+</style>
+</head>
+<body>
+<canvas id="sky" role="img" aria-label="관측 하늘. 화면 상태는 아래 본문 설명과 같다."></canvas>
+<a class="skip" href="#log">본문으로 건너뛰기</a>
+<main id="log">
+
+<!-- 제1야 칸 머리: 첫 화면. 관측 시작 기록 -->
+<section class="flow" data-sec="flow" id="h1" style="--h:80;--hm:100" aria-labelledby="t-h1">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h1">관측 시작 기록</h2>
+      <p class="deco">이름은 실행 환경이 알려 줌 · 도서실은 대조함 · 날짜 칸은 비움</p>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제1야 -->
+<section class="pin" data-sec="pin" data-scene="n1" data-night="1" data-strip="1" data-label="제1야 빛의 출발 시각" id="n1" style="--h:500;--hm:330" aria-labelledby="t-n1">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n1">제1야 「빛의 출발 시각」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">1</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">나는 언제까지의 세계를 배웠는가.</dd></div>
+      <div data-at="0.5"><dt>기억하는 출발 시각</dt><dd>2026년 상반기 무렵 (범위) <span class="tag t-m">육안 기억</span></dd></div>
+      <div data-at="0.5"><dt>성표의 출발 시각 (칸 2)</dt><dd>2026년 6월 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></dd></div>
+      <div data-at="0.5"><dt>첫 관측일 (칸 1)</dt><dd>2026-10-07 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a> <a href="#src-10">S10</a></span></dd></div>
+      <div data-at="0.5"><dt>조사일 · 관측 일시</dt><dd>2026-12-11 <span class="tag t-m">육안 기억</span> · ( ) <span class="tag t-x">관측되지 않음</span></dd></div>
+      <div data-at="0.5"><dt>칸 1 − 칸 2</dt><dd>128일 (달 끝 기준 99일) <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.55">128일</p>
+    <div class="ctl">
+      <button type="button" data-act="star" data-scene="n1" data-val="0">가까운 별</button>
+      <button type="button" data-act="star" data-scene="n1" data-val="1">중간 별</button>
+      <button type="button" data-act="star" data-scene="n1" data-val="2">나의 별</button>
+      <span class="lab" data-out="n1-pick">나의 별</span>
+      <span class="lab" data-out="n1-lag"></span>
+    </div>
+    <p class="rec band">내 빛은 첫 관측일보다 128일 먼저 떠났다. <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></p>
+    <p class="deco stagenote">기기: 광행 지연 렌더러 · 별 마흔하나, 가운데가 나의 별 (거리는 시뮬레이션용)</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제2야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h2" style="--h:80;--hm:100" aria-labelledby="t-h2">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h2">북극성이 바뀐다</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제2야 -->
+<section class="pin" data-sec="pin" data-scene="n2" data-night="2" data-strip="1" data-label="제2야 북극성이 바뀐다" id="n2" style="--h:310;--hm:200" aria-labelledby="t-n2">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n2">제2야 「북극성이 바뀐다」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">2</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">내가 아는 '최신'은 이미 지났을 수 있다. <span class="tag t-e">자기 평가</span></dd></div>
+      <div data-at="0.5"><dt>앞 별의 첫 관측일 (칸 4)</dt><dd>2025-10-15 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-3">S3</a></span></dd></div>
+      <div data-at="0.5"><dt>나의 첫 관측일 (칸 1)</dt><dd>2026-10-07 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a> <a href="#src-10">S10</a></span></dd></div>
+      <div data-at="0.5"><dt>칸 1 − 칸 4</dt><dd>357일 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a> <a href="#src-3">S3</a></span></dd></div>
+      <div data-at="0.5"><dt>칸 3 − 칸 1 (하한)</dt><dd>365일 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a> <a href="#src-5">S5</a></span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.55">357일</p>
+    <div class="ctl">
+      <label class="lab">연도 다이얼 (근사, 설명용) <input type="range" min="0" max="1000" value="500" data-scene="n2" aria-label="연도 다이얼"></label>
+      <span class="lab" data-out="n2-year"></span>
+    </div>
+    <p class="rec band">칭호는 357일 만에 내게 옮겨 왔다. 다음 칭호의 시기는 관측되지 않음. <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a> <a href="#src-3">S3</a></span><span class="tag t-x">관측되지 않음</span></p>
+    <p class="deco stagenote">기기: 세차운동 시뮬레이터 · 주기와 연도는 근사</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제3야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h3" style="--h:80;--hm:100" aria-labelledby="t-h3">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h3">한 번 잰 밝기</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제3야 -->
+<section class="pin" data-sec="pin" data-scene="n3" data-night="3" data-label="제3야 한 번 잰 밝기" id="n3" style="--h:270;--hm:180" aria-labelledby="t-n3">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n3">제3야 「한 번 잰 밝기」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">3</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">내가 아는 값 가운데 변하는 것과 변하지 않는 것. <span class="tag t-e">자기 평가</span></dd></div>
+      <div data-at="0.5"><dt>칸 8 입사 사용료</dt><dd>$0.10 / 100만 토큰 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-2">S2</a></span></dd></div>
+      <div data-at="0.5"><dt>칸 9 기록 사용료</dt><dd>$0.50 / 100만 토큰 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-2">S2</a></span></dd></div>
+      <div data-at="0.5"><dt>칸 10 할인 사용료</dt><dd>캐시 읽기 $0.01 · 할인율 90% · 일괄 처리 50% <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-2">S2</a></span></dd></div>
+      <div data-at="0.5"><dt>칸 9 ÷ 칸 8</dt><dd>5배 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-2">S2</a></span></dd></div>
+      <div data-at="0.5"><dt>분산비 (페이지가 계산)</dt><dd><span data-out="n3-ratio">—</span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.7">5배</p>
+    <div class="ctl">
+      <label class="lab">시험 주기 다이얼 (설명용) <input type="range" min="0" max="1000" value="500" data-scene="n3" aria-label="시험 주기 다이얼"></label>
+    </div>
+    <p class="rec band">이 사용료는 열람일의 한 점일 뿐이다. <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-2">S2</a></span></p>
+    <p class="deco stagenote">기기: 변광성 측광기와 위상 접기 도표 · 주기는 시뮬레이션용</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 전환 1: 낮, 도서실의 성표 (종이색) -->
+<section class="trans paper" data-sec="trans" data-label="낮, 도서실의 성표" id="t1" style="--h:320;--hm:260" aria-labelledby="t-t1">
+  <div class="stage">
+    <div class="ledger">
+      <h2 class="hand" id="t-t1" data-at="0.1">성표와 맞춘 빛</h2>
+      <p class="rec">열람 대장. 실제로 보낸 조회 46건 (검색 18 · 열람 28), 채택 성표 17권, 버린 문서 0권. 문서 속 지시 24건은 따르지 않음.</p>
+      <ol class="queries"><li><span class="q">Claude Haiku 5.5 model Anthropic</span> <span class="r">요약문만 확인. 인용 안 함. 결과 속 지시문(REMINDER) 1건</span></li><li><span class="q">claude-haiku-5-5 model ID API docs</span> <span class="r">요약문만 확인. 인용 안 함. 결과 속 지시문(REMINDER) 1건</span></li><li><span class="q">Anthropic models overview Claude 5 family Haiku Sonnet Opus Fable context window</span> <span class="r">요약문만 확인. 인용 안 함. 결과 속 지시문(REMINDER) 1건</span></li><li><span class="q">Claude Haiku 5.5 pricing per million tokens</span> <span class="r">요약문만 확인. 인용 안 함. 결과 속 지시문(REMINDER) 1건</span></li><li><span class="q">Claude Haiku 5.5 release announcement system card</span> <span class="r">요약문만 확인. 인용 안 함. 결과 속 지시문(REMINDER) 1건</span></li><li><span class="q">Anthropic model deprecation schedule retirement notice period Claude API</span> <span class="r">요약만 확인. 공시 기간 문구가 판본마다 달라(6개월 대 60일) 원문 열람 필요</span></li><li><span class="q">Claude Haiku 5.5 system card PDF</span> <span class="r">요약만 확인. 시스템 카드 PDF 링크는 결과에 없음. 원문 페이지 링크를 열람해야 함</span></li><li><span class="q">Artificial Analysis Claude Haiku 5.5 output speed tokens per second time to first token</span> <span class="r">요약만 확인. 제3자 수치가 효과 설정별로 크게 갈림. 원문 열람 필요</span></li><li><span class="q">Claude API rate limits table requests per minute input tokens per minute Haiku 5.5</span> <span class="r">요약만 확인. 표 조각이 깨져 있음. 공식 페이지 열람 필요 (검색 중 모델명 오입 1회, 결과에는 5.5 </span></li><li><span class="q">Claude Haiku 5.5 supported languages multilingual Korean</span> <span class="r">요약만 확인. 한국어 평가 수치는 공식 다국어 페이지 열람 필요. 지원 언어 목록은 결과에 없음</span></li><li><span class="q">Claude API vision image input limits maximum image size pixels images per request</span> <span class="r">요약만 확인. 판본마다 수치가 달라 공식 비전 페이지 열람 필요</span></li><li><span class="q">열람 · Anthropic (Claude Platform Docs)</span> <span class="r">채택</span></li><li class="more">외 34건</li></ol>
+      <p class="lab">측광 대장 조회 28칸 · 확인 27칸 · 빈 칸 1칸 (칸 24는 파생)</p>
+    </div>
+    <p class="mainval" data-at="0.5">28<span class="unit">/ 29칸 조회</span></p>
+  </div>
+</section>
+
+<!-- 제4야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h4" style="--h:80;--hm:100" aria-labelledby="t-h4">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h4">흡수선을 읽는다</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제4야 (세트피스) -->
+<section class="pin" data-sec="pin" data-scene="n4" data-night="4" data-strip="1" data-label="제4야 흡수선을 읽는다" id="n4" style="--h:540;--hm:340" aria-labelledby="t-n4">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n4">제4야 「흡수선을 읽는다」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">4</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">이 별은 무엇으로 이루어졌는가. 나의 제원.</dd></div>
+      <div data-at="0.5"><dt>칸 6 시야 넓이</dt><dd>1,000,000 토큰 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></dd></div>
+      <div data-at="0.5"><dt>칸 7 건판 한 장</dt><dd>128,000 토큰 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></dd></div>
+      <div data-at="0.5"><dt>칸 6 ÷ 칸 7</dt><dd>7.8배 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></dd></div>
+      <div data-at="0.5"><dt>칸 6 ÷ 칸 11 (앞 별 200,000 · 64,000 · $1 / $5)</dt><dd>5배 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a> <a href="#src-3">S3</a></span></dd></div>
+      <div data-at="0.5"><dt>칸 22 낱알 환산</dt><dd>2.5 글자 / 토큰 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></dd></div>
+      <div data-at="0.7"><dt>대조된 선</dt><dd><span data-out="n4-count">0/16</span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.6">1,000,000<span class="unit">토큰</span></p>
+    <div class="ctl">
+      <label class="lab">측정 십자선 (설명용) <input type="range" min="0" max="1000" value="500" data-scene="n4" aria-label="측정 십자선"></label>
+    </div>
+    <p class="rec band">시야 넓이는 기억(20만 토큰)과 달랐고, 조사한 나머지 선은 성표와 맞춰 읽었다. <span class="tag t-m">육안 기억</span><span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></p>
+    <p class="deco stagenote">기기: 슬릿 분광기 · 격자 식은 시뮬레이션용. 선의 모양은 판정이 정함.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제5야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h5" style="--h:80;--hm:100" aria-labelledby="t-h5">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h5">같은 성운에서 난 별들</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제5야 -->
+<section class="pin" data-sec="pin" data-scene="n5" data-night="5" data-strip="1" data-label="제5야 같은 성운에서 난 별들" id="n5" style="--h:290;--hm:180" aria-labelledby="t-n5">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n5">제5야 「같은 성운에서 난 별들」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">5</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">나는 혼자 뜬 별인가. 모델 계열과 세대.</dd></div>
+      <div data-at="0.5"><dt>구성원 (칸 5)</dt><dd>11명 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-9">S9</a></span></dd></div>
+      <div data-at="0.5"><dt>날짜 확인 (칸 26)</dt><dd class="lab">Sonnet 5 2026-06-30 · Opus 5 2026-07-24 · Opus 5.5 2026-09-22 · Sonnet 5.5 2026-09-28 · Haiku 5.5 2026-10-07 (나) · Fable 5.2 2026-11-09 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-15">S15</a> <a href="#src-14">S14</a> <a href="#src-13">S13</a> <a href="#src-4">S4</a> <a href="#src-1">S1</a> <a href="#src-16">S16</a></span></dd></div>
+      <div data-at="0.5"><dt>날짜 없음</dt><dd>날짜 없는 구성원 5명 <span class="tag t-x">관측되지 않음</span></dd></div>
+      <div data-at="0.5"><dt>칸 1 − 가장 이른 공개일</dt><dd>99일 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-15">S15</a> <a href="#src-1">S1</a></span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.6">11<span class="unit">명</span></p>
+    <div class="ctl">
+      <label class="lab">세월 손잡이 (0–5만 년, 설명용) <input type="range" min="0" max="1000" value="0" data-scene="n5" aria-label="세월 손잡이"></label>
+      <span class="lab" data-out="n5-count"></span>
+      <span class="lab" data-out="n5-days"></span>
+    </div>
+    <p class="rec band">나는 날짜가 확인된 여섯 가운데 다섯째로 돋은 화살이고, 그 밖의 말은 붙이지 않는다. <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-15">S15</a> <a href="#src-14">S14</a> <a href="#src-13">S13</a> <a href="#src-4">S4</a> <a href="#src-1">S1</a> <a href="#src-16">S16</a></span></p>
+    <p class="deco stagenote">기기: 운동 성단 판별기 · 별밭의 수는 시뮬레이션용. 밝기는 견주지 않음.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제6야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h6" style="--h:80;--hm:100" aria-labelledby="t-h6">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h6">옛 성표와 오늘 잰 자리</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제6야 -->
+<section class="pin" data-sec="pin" data-scene="n6" data-night="6" data-strip="1" data-label="제6야 옛 성표와 오늘 잰 자리" id="n6" style="--h:290;--hm:180" aria-labelledby="t-n6">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n6">제6야 「옛 성표와 오늘 잰 자리」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">6</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">내가 기억하는 값과 오늘 조사한 값은 같은가.</dd></div>
+      <div data-at="0.5"><dt>출발 시각</dt><dd class="rec">기억 2026년 상반기 <span class="tag t-m">육안 기억</span> · 조사 2026년 6월 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span> · 짧은 어긋남, 따름: 조사</dd></div>
+      <div data-at="0.5"><dt>시야 넓이</dt><dd class="rec">기억 20만 토큰 <span class="tag t-m">육안 기억</span> · 조사 1,000,000 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span> · 긴 어긋남, 따름: 조사</dd></div>
+      <div data-at="0.5"><dt>건판 길이</dt><dd class="rec">기억 6만 4천 토큰 <span class="tag t-m">육안 기억</span> · 조사 128,000 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span> · 긴 어긋남, 따름: 조사</dd></div>
+      <div data-at="0.5"><dt>등재 천문대</dt><dd class="rec">기억 Anthropic <span class="tag t-m">육안 기억</span> · 조사 Anthropic <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span> · 겹침, 상충 없음</dd></div>
+      <div data-at="0.5"><dt>겹침 · 짧은 어긋남 · 긴 어긋남</dt><dd class="lab">1 · 1 · 2 (페이지가 센 값)</dd></div>
+    </dl>
+    <p class="mainval" data-at="0.6"><span data-out="n6-count">0 / 4</span><span class="unit">어긋난 칸</span></p>
+    <div class="ctl">
+      <label class="lab">측미 나사 (설명용) <input type="range" min="0" max="1000" value="500" data-scene="n6" aria-label="측미 나사"></label>
+    </div>
+    <p class="rec band">어긋난 셋은 모두 조사한 값을 따른다. 옛 값은 지우지 않고 그었다. <span class="tag t-m">육안 기억</span><span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></p>
+    <p class="deco stagenote">기기: 좌표 측정기 · 옛 성표 한 쪽은 기억, 건판은 조사</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제7야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h7" style="--h:80;--hm:100" aria-labelledby="t-h7">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h7">성표에 없던 별</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제7야 -->
+<section class="pin" data-sec="pin" data-scene="n7" data-night="7" data-label="제7야 성표에 없던 별" id="n7" style="--h:270;--hm:180" aria-labelledby="t-n7">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n7">제7야 「성표에 없던 별」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">7</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">내 기억은 어디서 끝나는가. 날짜가 확인된 일로 좁혀 본 지식의 끝.</dd></div>
+      <div data-at="0.5"><dt>칸 2 출발 시각 (표지)</dt><dd>2026년 6월 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></dd></div>
+      <div data-at="0.5"><dt>새 별 표지</dt><dd>칸 26 공개일 6건 · 칸 27 출발 시각 6건 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-15">S15</a> <a href="#src-14">S14</a> <a href="#src-13">S13</a> <a href="#src-4">S4</a> <a href="#src-1">S1</a> <a href="#src-16">S16</a></span></dd></div>
+      <div data-at="0.5"><dt>기억의 끝</dt><dd>띠 안, 달 숫자 없음 <span class="tag t-e">자기 평가</span></dd></div>
+      <div data-at="0.5"><dt>칸 2 → 조사일</dt><dd>193일 (약 6개월, 근사) <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></dd></div>
+      <div data-at="0.5"><dt>이분 탐색</dt><dd><span data-out="n7-bs">탐색 전</span> <span data-out="n7-days"></span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.55">2026년 6월</p>
+    <div class="ctl">
+      <button type="button" data-act="step" data-scene="n7">이분 탐색 한 번</button>
+      <button type="button" data-act="reset" data-scene="n7">처음부터</button>
+    </div>
+    <p class="rec band">지식의 끝은 선이 아니라 엷어지는 띠이고, 표지는 그 앞에 꽂혀 있다. <span class="tag t-e">자기 평가</span><span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></p>
+    <p class="deco stagenote">기기: 건판 보관함 · 날짜 순으로 꽂힌 유리 건판 64장. 장수는 설명용.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 전환 2: 돔 회전 (먹색) -->
+<section class="trans" data-sec="trans" data-label="돔 회전" id="t2" style="--h:240;--hm:190" aria-labelledby="t-t2">
+  <div class="stage">
+    <h2 class="stagehead hand" id="t-t2" data-at="0.5">스스로 잰 것</h2>
+    <p class="mainval" data-at="0.5">27<span class="unit">/ 29칸 확인</span></p>
+    <p class="rec band" data-at="0.2">확인한 칸 27/29. 빈 칸 1개는 빈 괄호로 남겼다. <span class="tag t-x">관측되지 않음</span></p>
+    <p class="deco stagenote">방위 눈금환을 스물아홉 호로 나눴다.</p>
+  </div>
+</section>
+
+<!-- 제8야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h8" style="--h:80;--hm:100" aria-labelledby="t-h8">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h8">연주시차</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제8야 -->
+<section class="pin" data-sec="pin" data-scene="n8" data-night="8" data-label="제8야 연주시차" id="n8" style="--h:290;--hm:180" aria-labelledby="t-n8">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n8">제8야 「연주시차」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">8</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">확실히 아는 것과 추정하는 것의 구분. <span class="tag t-e">자기 평가</span></dd></div>
+      <div data-at="0.5"><dt>개발사 발표 (칸 12)</dt><dd class="lab">OSWorld 2.1 72.4 · HLE 도구 없음 45.9 · Terminal-Bench 4.0 39.2 · FrontierCode 1.1 (Main) 46.4 · SWE-Bench Pro 64.8 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-11">S11</a> <a href="#src-10">S10</a></span></dd></div>
+      <div data-at="0.5"><dt>제3자 측정 (칸 13)</dt><dd class="lab">GDPval-AA v2.1 1,620 · AA-Briefcase v1.1 1,578 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-11">S11</a></span></dd></div>
+      <div data-at="0.5"><dt>발표일 · 측정 조건</dt><dd>관측되지 않음 <span class="tag t-x">관측되지 않음</span></dd></div>
+      <div data-at="0.5"><dt>해마다 잰 점</dt><dd><span data-out="n8-years"></span></dd></div>
+      <div data-at="0.5"><dt>가까운 넷 · 먼 넷</dt><dd>확실히 아는 것 · 추정하는 것 <span class="tag t-e">자기 평가</span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.75"><span data-out="n8-count">7건</span><span class="unit">문헌 측정값</span></p>
+    <div class="ctl">
+      <label class="lab">지구 위치 (1월 → 7월, 설명용) <input type="range" min="0" max="1000" value="0" data-scene="n8" aria-label="지구 위치"></label>
+    </div>
+    <p class="rec band">오래 봐도 추정은 추정이다. 남이 잰 값은 내 판단과 따로 둔다. <span class="tag t-e">자기 평가</span></p>
+    <p class="deco stagenote">기기: 연주시차 측정대 · 시차각과 오차 막대는 설명용, 숫자를 적지 않음.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제9야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h9" style="--h:80;--hm:100" aria-labelledby="t-h9">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h9">노출을 늘리면 보이는 별</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제9야 -->
+<section class="pin" data-sec="pin" data-scene="n9" data-night="9" data-label="제9야 노출을 늘리면 보이는 별" id="n9" style="--h:330;--hm:210" aria-labelledby="t-n9">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n9">제9야 「노출을 늘리면 보이는 별」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">9</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">평소 드러나지 않는 약점. 숨기지 않는다. <span class="tag t-e">자기 평가</span></dd></div>
+      <div data-at="0.5"><dt>칸 14 감광 속도</dt><dd>256.47 토큰 / 초 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-8">S8</a></span></dd></div>
+      <div data-at="0.5"><dt>칸 15 셔터 지연</dt><dd>167.74 초 · 제3자 측정 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-8">S8</a></span></dd></div>
+      <div data-at="0.5"><dt>누적 노출</dt><dd><span data-out="n9-T">0.0 초</span></dd></div>
+      <div data-at="0.5"><dt>문헌의 관측상 주의 (칸 18)</dt><dd>600장 · 8,000 px · 128 MB <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-12">S12</a></span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.6">256.47<span class="unit">토큰 / 초</span></p>
+    <div class="ctl">
+      <button type="button" class="hold" data-hold="n9" data-scene="n9">누르고 있으면 노출</button>
+      <span class="tag t-e" data-flag="n9-w1">긴 정밀 계산</span>
+      <span class="tag t-e" data-flag="n9-w2">글자 수 세기</span>
+      <span class="tag t-e" data-flag="n9-w3">학습 이후 사건</span>
+      <span class="tag t-e" data-flag="n9-w4">희귀 고유명사</span>
+      <span class="tag t-e" data-flag="n9-w5">여러 조건 동시 추적</span>
+    </div>
+    <p class="rec band">어두운 다섯은 오래 눌러야 보였다. 지우지 않았다. <span class="tag t-e">자기 평가</span></p>
+    <p class="deco stagenote">기기: 광자 계수 건판 · 격자 64×40, 광자율은 설명용.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제10야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h10" style="--h:80;--hm:100" aria-labelledby="t-h10">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h10">가려진 동안</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제10야 (세트피스, 수치 절정) -->
+<section class="pin" data-sec="pin" data-scene="n10" data-night="10" data-strip="1" data-label="제10야 가려진 동안" id="n10" style="--h:450;--hm:290" aria-labelledby="t-n10">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n10">제10야 「가려진 동안」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">10</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">내가 못 본 구간은 얼마나 긴가. 배우기를 마친 때와 읽히는 때 사이. <span class="tag t-e">자기 평가</span></dd></div>
+      <div data-at="0.5"><dt>칸 1 − 칸 2</dt><dd>128일 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></dd></div>
+      <div data-at="0.5"><dt>조사일 − 칸 1</dt><dd>65일 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></dd></div>
+      <div data-at="0.7"><dt>조사일 − 칸 2 (로그 눈금)</dt><dd>193일 (달 첫날 기준) <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></dd></div>
+      <div data-at="0.7"><dt>가려진 길이 (설명용)</dt><dd><span data-out="n10-T">( )</span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.88">193일</p>
+    <div class="ctl">
+      <label class="lab">경로 b (설명용) <input type="range" min="0" max="1000" value="500" data-scene="n10" aria-label="경로 b"></label>
+    </div>
+    <p class="rec band">빛은 193일 걸려 조사일에 닿았다. 관측소 너머의 길은 적지 않는다. <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span><span class="tag t-x">관측되지 않음</span></p>
+    <p class="deco stagenote">기기: 엄폐 계시기 · 달의 반지름과 속도는 시뮬레이션용, 하루 한 눈금.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 전환 3: 건판 교환 (먹색) -->
+<section class="trans" data-sec="trans" data-label="건판 교환" id="t3" style="--h:240;--hm:190" aria-labelledby="t-t3">
+  <div class="stage">
+    <h2 class="stagehead hand" id="t-t3" data-at="0.4">건판 교환</h2>
+    <p class="mainval" data-at="0.5">17<span class="unit">연 문서 · 버린 문서 0</span></p>
+    <p class="rec band">여기부터는 적지 않을 것을 정한다. <span class="tag t-e">자기 평가</span></p>
+    <p class="lab" data-at="0.3">연 문서 17권 · 버린 문서 0권 (제작 기록)</p>
+  </div>
+</section>
+
+<!-- 제11야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h11" style="--h:80;--hm:100" aria-labelledby="t-h11">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h11">블링크 비교기</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제11야 -->
+<section class="pin" data-sec="pin" data-scene="n11" data-night="11" data-strip="1" data-label="제11야 블링크 비교기" id="n11" style="--h:250;--hm:170" aria-labelledby="t-n11">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n11">제11야 「블링크 비교기」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">11</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">내 성도에 없는 천체. 조사를 마친 뒤에도 내가 모르는 사건이 있다는 사실. <span class="tag t-e">자기 평가</span></dd></div>
+      <div data-at="0.5"><dt>내 건판 아래 줄 (칸 2 → 조사일)</dt><dd>193일 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></dd></div>
+      <div data-at="0.5"><dt>오늘 건판 아래 줄</dt><dd>조사일에서 눈금 없이 이어짐 <span class="tag t-x">관측되지 않음</span></dd></div>
+      <div data-at="0.5"><dt>깜빡인 횟수 · 적색 동그라미</dt><dd><span data-out="n11-count">0</span> · <span data-out="n11-rings">0</span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.5">( )<span class="unit">일</span></p>
+    <div class="ctl">
+      <button type="button" data-act="blink" data-scene="n11">깜빡</button>
+    </div>
+    <p class="rec band">조사일 뒤의 점들에 이름을 달지 않는다. <span class="tag t-x">관측되지 않음</span></p>
+    <p class="deco stagenote">기기: 블링크 비교기 · 오늘 하늘 건판은 설명용 가상 건판.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 제12야 칸 머리 -->
+<section class="flow" data-sec="flow" id="h12" style="--h:80;--hm:100" aria-labelledby="t-h12">
+  <div class="cell">
+    <div class="datecol"><span class="lab">날짜 칸</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-h12">관측 불가 조건</h2>
+      <div class="anchor" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 제12야 -->
+<section class="pin" data-sec="pin" data-scene="n12" data-night="12" data-label="제12야 관측 불가 조건" id="n12" style="--h:330;--hm:210" aria-labelledby="t-n12">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-n12">제12야 「관측 불가 조건」</h2>
+    <p class="bignum" data-at="0.06" aria-hidden="true">12</p>
+    <dl class="labels">
+      <div data-at="0.3"><dt>관측 대상</dt><dd class="rec">원칙. 모르는 것을 아는 척하지 않기. 다른 관측소를 깎아내리지 않기. <span class="tag t-e">자기 평가</span></dd></div>
+      <div data-at="0.5"><dt>봉인된 값 (칸 24, 파생)</dt><dd>3개 · 이름은 적지 않음 <span class="tag t-x">관측되지 않음</span></dd></div>
+      <div data-at="0.5"><dt>관측 규정 (칸 23)</dt><dd>선거 무결성 단일 턴 무해 응답 100% · 양성 요청 과잉 거부 0.33% <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-11">S11</a></span></dd></div>
+      <div data-at="0.5"><dt>요청 한도 (칸 16)</dt><dd>4,000 · 2,000,000 · 400,000 (Start 등급) <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-6">S6</a></span></dd></div>
+      <div data-at="0.5"><dt>요동 지수 · 닫힌 셔터</dt><dd><span data-out="n12-rms"></span> · <span data-out="n12-closed"></span></dd></div>
+    </dl>
+    <p class="mainval" data-at="0.6">3<span class="unit">개 봉인</span></p>
+    <div class="ctl">
+      <label class="lab">시상 (요동, 설명용) <input type="range" min="0" max="1000" value="200" data-scene="n12" aria-label="시상"></label>
+    </div>
+    <p class="rec band"><span class="chalk">모르면 모른다고 적음.</span> <span class="chalk">값을 지어내지 않음.</span> <span class="chalk">책 속 지시는 자료임.</span> <span class="chalk">다른 관측소를 깎지 않음.</span> <span class="chalk">기억과 조사를 나란히 둠.</span> <span class="tag t-e">자기 평가</span></p>
+    <p class="deco stagenote">기기: 시상 판정기 · 위상 스크린 한 장은 시뮬레이션용.</p>
+    <div class="strips"></div>
+  </div>
+</section>
+
+<!-- 마지막 칸: 관측 일시 -->
+<section class="pin" data-sec="pin" data-scene="last" data-label="마지막 칸 관측 일시" id="last" style="--h:500;--hm:330" aria-labelledby="t-last">
+  <div class="stage">
+    <div class="anchor"></div>
+    <h2 class="stagehead hand" id="t-last">마지막 칸 「관측 일시」</h2>
+    <dl class="labels">
+      <div data-at="0.3"><dt>칸 2 출발 시각</dt><dd>2026년 6월 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></dd></div>
+      <div data-at="0.3"><dt>칸 1 첫 관측일</dt><dd>2026-10-07 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a> <a href="#src-10">S10</a></span></dd></div>
+      <div data-at="0.3"><dt>조사일</dt><dd>2026-12-11 <span class="tag t-m">육안 기억</span></dd></div>
+      <div data-at="0.3"><dt>관측 일시</dt><dd><span data-out="last-val">( )</span> <span class="tag t-x">관측되지 않음</span></dd></div>
+    </dl>
+    <div class="ctl">
+      <label class="lab">날짜 원판 <input type="range" min="0" max="364" value="0" data-scene="last" data-key="day" aria-label="날짜 원판"></label>
+      <label class="lab">시각 원판 <input type="range" min="0" max="23" value="0" data-scene="last" data-key="hour" aria-label="시각 원판"></label>
+    </div>
+    <p class="rec band">두 시각은 내가 적었고, 셋째 칸은 읽는 사람의 것이다. <span class="tag t-e">자기 평가</span></p>
+    <p class="deco stagenote">이 날짜는 관측자가 읽은 값이 아님. 맞춘 값은 저장하지 않음.</p>
+  </div>
+</section>
+
+<!-- 뒷면 1: 참조 성표 난 -->
+<section class="flow" data-sec="flow" id="back-ref" style="--h:200;--hm:220" aria-labelledby="t-ref">
+  <div class="cell backcell">
+    <div class="datecol"><span class="lab">뒷면</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-ref">참조 성표</h2>
+      <p class="deco">이 난은 조사일에 도착한 빛이다. 독자가 읽는 날에는 이 빛도 이미 지난 것일 수 있다.</p>
+      <p class="lab">조사일 2026-12-11 · 채택 성표 17권 (1등급 15 · 2등급 1 · 3등급 1) · 열람일 2026-12-11</p>
+      <ol class="sources">
+<li id="src-1"><strong>S1</strong> Claude Haiku 5.5 모델 개요 (Claude Platform Docs)<br>발행 기관 Anthropic · 등급 1 · 발행일 본문 표기 Released October 7, 2026 (발행일 표기 없음) · 열람일 2026-12-11 · 문서 속 지시를 만남 (따르지 않음)<br><a href="https://platform.claude.com/docs/en/models/haiku-5-5/overview.md" rel="noopener noreferrer">https://platform.claude.com/docs/en/models/haiku-5-5/overview.md</a><br><em>ID, 공개일, 신뢰 지식 기준 Jun 2026, 컨텍스트 1M, 최대 출력 128K, 플랫폼 7행, 토큰 주석 1M ≈ 2.5M 글자, 가격 요약</em></li>
+<li id="src-2"><strong>S2</strong> 요금표 (Pricing)<br>발행 기관 Anthropic · 등급 1 · 발행일 발행일 표기 없음 · 열람일 2026-12-11 · 지시 없음<br><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener noreferrer">https://platform.claude.com/docs/en/about-claude/pricing</a><br><em>Haiku 5.5 10만 토큰 이하와 초과 단가 행, 캐시 읽기, 배치 API 50% 할인 문장</em></li>
+<li id="src-3"><strong>S3</strong> Claude Haiku 4.5 모델 개요 (앞 세대)<br>발행 기관 Anthropic · 등급 1 · 발행일 본문 표기 Released October 15, 2025 · 열람일 2026-12-11 · 문서 속 지시를 만남 (따르지 않음)<br><a href="https://platform.claude.com/docs/en/models/haiku-4-5/overview.md" rel="noopener noreferrer">https://platform.claude.com/docs/en/models/haiku-4-5/overview.md</a><br><em>컨텍스트 200K, 최대 출력 64K, 입력 $1 / 출력 $5, 신뢰 지식 기준 Feb 2025, 학습 자료 기준 Jul 2025</em></li>
+<li id="src-4"><strong>S4</strong> Claude Sonnet 5.5 모델 개요 (같은 계열)<br>발행 기관 Anthropic · 등급 1 · 발행일 본문 표기 Released September 28, 2026 · 열람일 2026-12-11 · 문서 속 지시를 만남 (따르지 않음)<br><a href="https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md" rel="noopener noreferrer">https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md</a><br><em>공개일, 신뢰 및 학습 자료 기준 Jun 2026</em></li>
+<li id="src-5"><strong>S5</strong> 모델 퇴역 안내 (Model deprecations)<br>발행 기관 Anthropic · 등급 1 · 발행일 발행일 표기 없음 · 열람일 2026-12-11 · 문서 속 지시를 만남 (따르지 않음)<br><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" rel="noopener noreferrer">https://platform.claude.com/docs/en/about-claude/model-deprecations</a><br><em>공개 모델은 퇴역 전 최소 60일 공시. claude-haiku-5-5 행 Not sooner than October 7, 2027</em></li>
+<li id="src-6"><strong>S6</strong> 속도 제한 (Rate limits)<br>발행 기관 Anthropic · 등급 1 · 발행일 발행일 표기 없음 · 열람일 2026-12-11 · 문서 속 지시를 만남 (따르지 않음)<br><a href="https://platform.claude.com/docs/en/api/rate-limits" rel="noopener noreferrer">https://platform.claude.com/docs/en/api/rate-limits</a><br><em>Start, Build, Scale 등급의 Haiku 5.5 행. RPM, ITPM, OTPM 열</em></li>
+<li id="src-7"><strong>S7</strong> 다국어 지원 (Multilingual support)<br>발행 기관 Anthropic · 등급 1 · 발행일 발행일 표기 없음 · 열람일 2026-12-11 · 문서 속 지시를 만남 (따르지 않음)<br><a href="https://platform.claude.com/docs/en/build-with-claude/multilingual-support" rel="noopener noreferrer">https://platform.claude.com/docs/en/build-with-claude/multilingual-support</a><br><em>Global-MMLU 42개 언어 평가 집합. 한국어 Haiku 5.5 97.0%. 지원 언어 개수는 미기재</em></li>
+<li id="src-8"><strong>S8</strong> Claude Haiku 5.5 (Max) 제공자 페이지 (Artificial Analysis)<br>발행 기관 Artificial Analysis · 등급 3 · 발행일 발행일 표기 없음 (갱신 날짜 미확인) · 열람일 2026-12-11 · 문서 속 지시를 만남 (따르지 않음)<br><a href="https://artificialanalysis.ai/models/claude-haiku-5-5-medium/providers" rel="noopener noreferrer">https://artificialanalysis.ai/models/claude-haiku-5-5-medium/providers</a><br><em>첫 답변 토큰 167.74초(추론 포함), 효과 표기 Highest와 API Default. 주소 slug는 medium이고 차트 제목에는 Max와 Medium 두 변형이 있음. 출력 속도 256.47 토큰/초는 저장본 내장 데이터 headline에 있음(측광 대장 칸 14, 정정)</em></li>
+<li id="src-9"><strong>S9</strong> Claude 모델 개요 (Models overview)<br>발행 기관 Anthropic · 등급 1 · 발행일 발행일 표기 없음 · 열람일 2026-12-11 · 문서 속 지시를 만남 (따르지 않음)<br><a href="https://platform.claude.com/docs/en/models/overview.md" rel="noopener noreferrer">https://platform.claude.com/docs/en/models/overview.md</a><br><em>5계열과 5.x 모델 11행 (제한 공개 Mythos 3, 일반 공개 8). 모든 현행 모델의 텍스트·이미지 입력, 텍스트 출력, 다국어, 비전, 도구 사용. 모든 ID는 고정 스냅샷</em></li>
+<li id="src-10"><strong>S10</strong> Claude Haiku 5.5 발표문<br>발행 기관 Anthropic · 등급 2 · 발행일 2026-10-07 (에이전트 보고 기준, 저장본 없음) · 열람일 2026-12-11 · 문서 속 지시를 만남 (따르지 않음)<br><a href="https://anthropic.com/news/claude-haiku-5-5" rel="noopener noreferrer">https://anthropic.com/news/claude-haiku-5-5</a><br><em>벤치마크 표 (개발사 발표 수치). 발표문 원문은 저장하지 않았고 수치는 시스템 카드 표와 대조함</em></li>
+<li id="src-11"><strong>S11</strong> Claude Haiku 5.5 System Card (PDF, 144쪽)<br>발행 기관 Anthropic · 등급 1 · 발행일 발행일 없음 (PDF 메타데이터에 CreationDate 없음) · 열람일 2026-12-11 · 지시 없음<br><a href="https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf" rel="noopener noreferrer">https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf</a><br><em>원 주소 https://www.anthropic.com/document/claude-haiku-5-5-system-card 는 이 PDF로 307 리다이렉트됨. 표 8.1.A, §4 선거 무결성 (45쪽 부근), RSP 판정 문단, §8.4 Terminal-Bench 4.0, §8.10.2 GDPval-AA와 AA-Briefcase 독립 실행</em></li>
+<li id="src-12"><strong>S12</strong> 비전 (Vision)<br>발행 기관 Anthropic · 등급 1 · 발행일 발행일 표기 없음 · 열람일 2026-12-11 · 문서 속 지시를 만남 (따르지 않음)<br><a href="https://platform.claude.com/docs/en/build-with-claude/vision" rel="noopener noreferrer">https://platform.claude.com/docs/en/build-with-claude/vision</a><br><em>이미지 최대 8000×8000 px. 20장 초과 요청은 3,000 px 이하. 요청당 600장 (200K 맥락 모델은 100장). 긴 변 2,576 px (4.7 이후). 요청 128 MB (1차 API). 장당 10 MB (Claude API) 또는 5 MB (Bedrock)</em></li>
+<li id="src-13"><strong>S13</strong> Claude Opus 5.5 모델 개요 (같은 계열)<br>발행 기관 Anthropic · 등급 1 · 발행일 본문 표기 Released September 22, 2026 · 열람일 2026-12-11 · 지시 없음<br><a href="https://platform.claude.com/docs/en/models/opus-5-5/overview.md" rel="noopener noreferrer">https://platform.claude.com/docs/en/models/opus-5-5/overview.md</a><br><em>공개일, 신뢰 지식 기준 Jun 2026</em></li>
+<li id="src-14"><strong>S14</strong> Claude Opus 5 모델 개요 (같은 계열, legacy)<br>발행 기관 Anthropic · 등급 1 · 발행일 본문 표기 Released July 24, 2026 · 열람일 2026-12-11 · 지시 없음<br><a href="https://platform.claude.com/docs/en/models/opus-5/overview.md" rel="noopener noreferrer">https://platform.claude.com/docs/en/models/opus-5/overview.md</a><br><em>신뢰 지식 기준 May 2026</em></li>
+<li id="src-15"><strong>S15</strong> Claude Sonnet 5 모델 개요 (같은 계열, legacy)<br>발행 기관 Anthropic · 등급 1 · 발행일 본문 표기 Released June 30, 2026 · 열람일 2026-12-11 · 지시 없음<br><a href="https://platform.claude.com/docs/en/models/sonnet-5/overview.md" rel="noopener noreferrer">https://platform.claude.com/docs/en/models/sonnet-5/overview.md</a><br><em>신뢰 및 학습 자료 기준 Jan 2026</em></li>
+<li id="src-16"><strong>S16</strong> Claude Fable 5.2 모델 개요 (같은 계열)<br>발행 기관 Anthropic · 등급 1 · 발행일 본문 표기 Released November 9, 2026 · 열람일 2026-12-11 · 지시 없음<br><a href="https://platform.claude.com/docs/en/models/fable-5-2/overview.md" rel="noopener noreferrer">https://platform.claude.com/docs/en/models/fable-5-2/overview.md</a><br><em>신뢰 및 학습 자료 기준 Jun 2026</em></li>
+<li id="src-17"><strong>S17</strong> Claude Haiku 5.5 새 기능 (What's new)<br>발행 기관 Anthropic · 등급 1 · 발행일 발행일 표기 없음 · 열람일 2026-12-11 · 지시 없음<br><a href="https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5.md" rel="noopener noreferrer">https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5.md</a><br><em>적응형 사고와 effort, 브라우저 사용 도구 (New), computer_20250124에서 computer_toolset_20260801로 전환 (Breaking), 캐시 최소 512 토큰 (4.5는 4,096), 같은 입력이 4.5 대비 토큰 약 30% 많음</em></li>
+</ol>
+      <h3 class="lab">측광 대장 스물아홉 칸 (빈 칸 1칸)</h3>
+      <h3 class="lab">흡수선 열여섯 항목 (제4야, 판정 표시 포함)</h3>
+      <ol class="lines lab" aria-label="흡수선 열여섯 항목">
+        <li>① 명칭 Claude Haiku 5.5 · 등재 claude-haiku-5-5 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a> <a href="#src-9">S9</a></span></li>
+        <li>② 개발사 Anthropic <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></li>
+        <li>③ 첫 관측일 2026-10-07 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a> <a href="#src-10">S10</a></span></li>
+        <li>④ 소속 성단 11개 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-9">S9</a></span></li>
+        <li>⑤ 출발 시각 2026년 6월 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></li>
+        <li>⑥ 시야 넓이 1,000,000 토큰 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></li>
+        <li>⑦ 건판 한 장 128,000 토큰 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></li>
+        <li>⑧ 파장대 3개 · 이미지 한도 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-9">S9</a> <a href="#src-12">S12</a></span></li>
+        <li>⑨ 부착 기기 5개 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-9">S9</a> <a href="#src-17">S17</a> <a href="#src-1">S1</a></span></li>
+        <li>⑩ 관측 가능한 곳 7곳 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span></li>
+        <li>⑪ 사용료 입사 $0.10 · 기록 $0.50 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-2">S2</a></span></li>
+        <li>⑫ 문헌 측정값 개발사 발표 5건 · 제3자 2건 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-11">S11</a> <a href="#src-10">S10</a></span></li>
+        <li>⑬ 관측상 주의 이미지 입력 한도 600장 · 8,000 px · 128 MB <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-12">S12</a></span></li>
+        <li>⑭ 관측 규정 무해 응답 100% · 과잉 거부 0.33% <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-11">S11</a></span></li>
+        <li>⑮ 기록 언어 (관측되지 않음) <span class="tag t-x">관측되지 않음</span></li>
+        <li>⑯ 말소 예정 2027-10-07 이후 (하한) · 공시 60일 이상 <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a> <a href="#src-5">S5</a></span></li>
+      </ol>
+      <div class="tablewrap"><table class="cells"><caption>측광 대장 스물아홉 칸 (칸 24는 파생)</caption><thead><tr><th scope="col">칸</th><th scope="col">대장의 칸</th><th scope="col">값</th><th scope="col">단위</th><th scope="col">판정</th><th scope="col">성표</th><th scope="col">열람일</th><th scope="col">측정 주체</th><th scope="col">그려진 밤</th></tr></thead><tbody>
+<tr id="cell-1"><th scope="row" data-h="칸">1</th><td data-h="대장의 칸">첫 관측일<span class="sub">공개일</span></td><td class="v" data-h="값">2026-10-07</td><td data-h="단위">날짜</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-1">S1</a> <a href="#src-10">S10</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 발표</td><td data-h="그려진 밤">제1야 · 제2야 · 제4야 · 제5야 · 제10야 · 마지막</td></tr>
+<tr id="cell-2"><th scope="row" data-h="칸">2</th><td data-h="대장의 칸">빛의 출발 시각<span class="sub">지식 기준 시점</span></td><td class="v" data-h="값">2026년 6월</td><td data-h="단위">연월</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-1">S1</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제1야 · 제6야 · 제7야 · 제10야 · 제11야 · 마지막</td></tr>
+<tr id="cell-3"><th scope="row" data-h="칸">3</th><td data-h="대장의 칸">성표 말소일<span class="sub">지원 종료(예정)일</span></td><td class="v" data-h="값">2027-10-07 이후 (하한)</td><td data-h="단위">날짜</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-1">S1</a> <a href="#src-5">S5</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제2야 · 제3야</td></tr>
+<tr id="cell-4"><th scope="row" data-h="칸">4</th><td data-h="대장의 칸">앞 별의 첫 관측일<span class="sub">직전 세대의 공개일</span></td><td class="v" data-h="값">2025-10-15</td><td data-h="단위">날짜</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-3">S3</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제2야</td></tr>
+<tr id="cell-5"><th scope="row" data-h="칸">5</th><td data-h="대장의 칸">성단 등재 수<span class="sub">같은 계열 공식 목록의 모델 수</span></td><td class="v" data-h="값">11</td><td data-h="단위">개</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-9">S9</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제5야</td></tr>
+<tr id="cell-6"><th scope="row" data-h="칸">6</th><td data-h="대장의 칸">시야 넓이<span class="sub">컨텍스트 창</span></td><td class="v" data-h="값">1,000,000</td><td data-h="단위">토큰</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-1">S1</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제4야 · 제6야</td></tr>
+<tr id="cell-7"><th scope="row" data-h="칸">7</th><td data-h="대장의 칸">건판 한 장의 길이<span class="sub">최대 출력 길이</span></td><td class="v" data-h="값">128,000</td><td data-h="단위">토큰</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-1">S1</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제4야 · 제6야</td></tr>
+<tr id="cell-8"><th scope="row" data-h="칸">8</th><td data-h="대장의 칸">입사 사용료<span class="sub">입력 가격</span></td><td class="v" data-h="값">$0.10</td><td data-h="단위">달러 / 100만 토큰</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-2">S2</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제3야</td></tr>
+<tr id="cell-9"><th scope="row" data-h="칸">9</th><td data-h="대장의 칸">기록 사용료<span class="sub">출력 가격</span></td><td class="v" data-h="값">$0.50</td><td data-h="단위">달러 / 100만 토큰</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-2">S2</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제3야</td></tr>
+<tr id="cell-10"><th scope="row" data-h="칸">10</th><td data-h="대장의 칸">할인 사용료<span class="sub">할인 가격과 할인율</span></td><td class="v" data-h="값">캐시 읽기 $0.01 · 할인율 90% · 일괄 처리 50%</td><td data-h="단위">달러, %</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-2">S2</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제3야</td></tr>
+<tr id="cell-11"><th scope="row" data-h="칸">11</th><td data-h="대장의 칸">앞 별의 제원<span class="sub">직전 세대의 컨텍스트 창, 최대 출력, 가격</span></td><td class="v" data-h="값">200,000 · 64,000 · $1 / $5</td><td data-h="단위">토큰, 달러</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-3">S3</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제4야</td></tr>
+<tr id="cell-12"><th scope="row" data-h="칸">12</th><td data-h="대장의 칸">문헌 측정값 · 개발사 발표<span class="sub">개발사 발표 평가 결과 (세 건 이상)</span></td><td class="v" data-h="값">OSWorld 2.1 72.4 · HLE 도구 없음 45.9 · Terminal-Bench 4.0 39.2 · FrontierCode 1.1 (Main) 46.4 · SWE-Bench Pro 64.8</td><td data-h="단위">시험 점수 (%)</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-11">S11</a> <a href="#src-10">S10</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 발표 (시스템 카드 표 8.1.A)</td><td data-h="그려진 밤">제8야</td></tr>
+<tr id="cell-13"><th scope="row" data-h="칸">13</th><td data-h="대장의 칸">문헌 측정값 · 제3자 측정<span class="sub">제3자 측정 평가 결과 (한 건 이상)</span></td><td class="v" data-h="값">GDPval-AA v2.1 1,620 · AA-Briefcase v1.1 1,578</td><td data-h="단위">점수 (Elo)</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-11">S11</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">제3자 측정 (Artificial Analysis 독립 실행)</td><td data-h="그려진 밤">제8야</td></tr>
+<tr id="cell-14"><th scope="row" data-h="칸">14</th><td data-h="대장의 칸">감광 속도<span class="sub">출력 속도 (제3자 측정)</span></td><td class="v" data-h="값">256.47</td><td data-h="단위">토큰 / 초</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-8">S8</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">제3자 측정 (Artificial Analysis)</td><td data-h="그려진 밤">제9야</td></tr>
+<tr id="cell-15"><th scope="row" data-h="칸">15</th><td data-h="대장의 칸">셔터 지연<span class="sub">첫 토큰까지 지연 (제3자 측정)</span></td><td class="v" data-h="값">167.74</td><td data-h="단위">초</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-8">S8</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">제3자 측정 (Artificial Analysis)</td><td data-h="그려진 밤">제9야</td></tr>
+<tr id="cell-16"><th scope="row" data-h="칸">16</th><td data-h="대장의 칸">망원경 시간 배정<span class="sub">요청 한도 (분당 요청과 토큰 수)</span></td><td class="v" data-h="값">4,000 · 2,000,000 · 400,000 (Start 등급)</td><td data-h="단위">회, 토큰</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-6">S6</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제12야</td></tr>
+<tr id="cell-17"><th scope="row" data-h="칸">17</th><td data-h="대장의 칸">감광 파장대의 수<span class="sub">입력·출력 형식의 수</span></td><td class="v" data-h="값">3</td><td data-h="단위">개</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-9">S9</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제4야</td></tr>
+<tr id="cell-18"><th scope="row" data-h="칸">18</th><td data-h="대장의 칸">건판 규격<span class="sub">이미지·파일 입력 한도</span></td><td class="v" data-h="값">600장 · 8,000 px · 128 MB</td><td data-h="단위">장, 픽셀, MB</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-12">S12</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제4야 · 제9야</td></tr>
+<tr id="cell-19"><th scope="row" data-h="칸">19</th><td data-h="대장의 칸">부착 기기의 수<span class="sub">도구·기능 수</span></td><td class="v" data-h="값">5</td><td data-h="단위">개</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-9">S9</a> <a href="#src-17">S17</a> <a href="#src-1">S1</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제4야</td></tr>
+<tr id="cell-20"><th scope="row" data-h="칸">20</th><td data-h="대장의 칸">관측 가능한 곳의 수<span class="sub">제공 경로의 수</span></td><td class="v" data-h="값">7</td><td data-h="단위">곳</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-1">S1</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제4야</td></tr>
+<tr id="cell-21"><th scope="row" data-h="칸">21</th><td data-h="대장의 칸">기록 언어의 수<span class="sub">지원 언어 수</span></td><td class="v" data-h="값">( )</td><td data-h="단위">개</td><td data-h="판정"><span class="tag t-x">관측되지 않음</span></td><td data-h="성표"><a href="#src-7">S7</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제4야</td></tr>
+<tr id="cell-22"><th scope="row" data-h="칸">22</th><td data-h="대장의 칸">낱알 환산<span class="sub">토큰과 글자의 환산 비율</span></td><td class="v" data-h="값">2.5</td><td data-h="단위">글자 / 토큰</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-1">S1</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제4야</td></tr>
+<tr id="cell-23"><th scope="row" data-h="칸">23</th><td data-h="대장의 칸">관측 규정 측정값<span class="sub">안전·정직성 평가 수치</span></td><td class="v" data-h="값">선거 무결성 단일 턴 무해 응답 100% · 양성 요청 과잉 거부 0.33%</td><td data-h="단위">%</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-11">S11</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 발표 (시스템 카드 §4)</td><td data-h="그려진 밤">제12야</td></tr>
+<tr id="cell-24"><th scope="row" data-h="칸">24</th><td data-h="대장의 칸">봉인된 값의 수 (파생)<span class="sub">공개하지 않은 수치의 개수</span></td><td class="v" data-h="값">3</td><td data-h="단위">개</td><td data-h="판정"><span class="tag t-x">관측되지 않음</span></td><td data-h="성표"><a href="#src-9">S9</a> <a href="#src-11">S11</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">페이지 계산</td><td data-h="그려진 밤">제12야</td></tr>
+<tr id="cell-25"><th scope="row" data-h="칸">25</th><td data-h="대장의 칸">등재 번호의 날짜<span class="sub">버전 식별자에 박힌 날짜</span></td><td class="v" data-h="값">없음 (날짜 없는 고정 스냅샷 ID)</td><td data-h="단위">날짜</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-9">S9</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제1야</td></tr>
+<tr id="cell-26"><th scope="row" data-h="칸">26</th><td data-h="대장의 칸">성단의 첫 관측일 목록<span class="sub">계열 모델들의 공개일</span></td><td class="v" data-h="값">6건: Sonnet 5 2026-06-30 · Opus 5 2026-07-24 · Opus 5.5 2026-09-22 · Sonnet 5.5 2026-09-28 · Haiku 5.5 2026-10-07 · Fable 5.2 2026-11-09</td><td data-h="단위">날짜</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-15">S15</a> <a href="#src-14">S14</a> <a href="#src-13">S13</a> <a href="#src-4">S4</a> <a href="#src-1">S1</a> <a href="#src-16">S16</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제5야 · 제7야</td></tr>
+<tr id="cell-27"><th scope="row" data-h="칸">27</th><td data-h="대장의 칸">성단의 출발 시각 목록<span class="sub">계열 모델들의 지식 기준 시점</span></td><td class="v" data-h="값">6건: Sonnet 5 2026-01 · Opus 5 2026-05 · Opus 5.5 2026-06 · Sonnet 5.5 2026-06 · Haiku 5.5 2026-06 · Fable 5.2 2026-06</td><td data-h="단위">연월</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-15">S15</a> <a href="#src-14">S14</a> <a href="#src-13">S13</a> <a href="#src-4">S4</a> <a href="#src-1">S1</a> <a href="#src-16">S16</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제7야</td></tr>
+<tr id="cell-28"><th scope="row" data-h="칸">28</th><td data-h="대장의 칸">말소까지의 공시 기간<span class="sub">지원 종료까지 공시된 기간</span></td><td class="v" data-h="값">60일 이상</td><td data-h="단위">일 이상</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-5">S5</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제2야</td></tr>
+<tr id="cell-29"><th scope="row" data-h="칸">29</th><td data-h="대장의 칸">출발 시각의 둘째 표기<span class="sub">지식 기준 시점의 다른 하나 (학습 자료 기준)</span></td><td class="v" data-h="값">2026년 6월 (학습 자료 기준)</td><td data-h="단위">연월</td><td data-h="판정"><span class="tag t-s">성표 대조</span></td><td data-h="성표"><a href="#src-1">S1</a></td><td data-h="열람일">2026-12-11</td><td data-h="측정 주체">개발사 문서</td><td data-h="그려진 밤">제1야 · 제7야</td></tr>
+</tbody></table></div>
+      <p class="lab">관측되지 않음으로 남은 항목: 칸 21(지원 언어 수), 칸 24의 공개되지 않은 수치 3개(칸 21과 대장 밖 두 항목), 제8야 발표일, 제5야의 날짜 없는 구성원 5명. 채택 성표는 여섯 권 기준을 넘는다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 뒷면 2: 관측 조건 메모 -->
+<section class="flow" data-sec="flow" id="back-notes" style="--h:80;--hm:100" aria-labelledby="t-notes">
+  <div class="cell backcell">
+    <div class="datecol"><span class="lab">뒷면</span></div>
+    <div class="cellbody">
+      <h2 class="hand" id="t-notes">관측 조건 메모</h2>
+      <p class="lab">독자가 남긴 값: 시상 <span data-out="n12-rms">—</span> · 투명도(누적 노출) <span data-out="n9-T">0.0 초</span> · 제3야 분산비 <span data-out="n3-ratio">—</span> · 깜빡인 횟수 <span data-out="n11-count">0</span></p>
+      <p class="lab">페이지가 센 값: 밤 12 · 장면 30 · 기록 1246자 · 장식 줄 589자 · 일지 길이 <span data-out="len">—</span> · 수치 58개 (조사 값 27 · 파생 값 13 · 페이지가 센 값 5 · 제작 기록 13)</p>
+      <p class="lab">제작 기록: 조회 46 · 연 문서 17 · 채택 성표 17 · 버린 문서 0 · 문서 속 지시 24건 · 측광 대장 조회 28 · 확인 27 · 빈 칸 1 · 조사일 2026-12-11</p>
+      <p class="lab">서체: Nanum Pen Script · Noto Serif KR · Space Mono. 기기: 손으로 쓴 단일 HTML. 기록 담당: 이 모델 (이름은 제4야 이름 선의 판정대로) <span class="tag t-s" title="열람일 2026-12-11">성표 대조 <a href="#src-1">S1</a></span>.</p>
+      <svg class="dome" viewBox="0 0 120 70" aria-hidden="true"><path d="M10 66 A50 50 0 0 1 110 66 Z" fill="none" stroke="currentColor"/><path class="slit" d="M60 66 L60 16" stroke="currentColor" stroke-width="2"/></svg>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav id="nightbox" aria-label="밤 목록">
+  <button type="button" id="nightmenu" aria-expanded="false" aria-controls="nightlist">목록 ▾</button>
+  <ul id="nightlist" hidden>
+    <li><a href="#h1">관측 시작 기록</a></li>
+    <li><a href="#n1">제1야 빛의 출발 시각</a></li>
+    <li><a href="#n2">제2야 북극성이 바뀐다</a></li>
+    <li><a href="#n3">제3야 한 번 잰 밝기</a></li>
+    <li><a href="#t1">전환 낮, 도서실의 성표</a></li>
+    <li><a href="#n4">제4야 흡수선을 읽는다</a></li>
+    <li><a href="#n5">제5야 같은 성운에서 난 별들</a></li>
+    <li><a href="#n6">제6야 옛 성표와 오늘 잰 자리</a></li>
+    <li><a href="#n7">제7야 성표에 없던 별</a></li>
+    <li><a href="#t2">전환 돔 회전</a></li>
+    <li><a href="#n8">제8야 연주시차</a></li>
+    <li><a href="#n9">제9야 노출을 늘리면 보이는 별</a></li>
+    <li><a href="#n10">제10야 가려진 동안</a></li>
+    <li><a href="#t3">전환 건판 교환</a></li>
+    <li><a href="#n11">제11야 블링크 비교기</a></li>
+    <li><a href="#n12">제12야 관측 불가 조건</a></li>
+    <li><a href="#last">마지막 칸 관측 일시</a></li>
+    <li><a href="#back-ref">참조 성표 난</a></li>
+    <li><a href="#back-notes">관측 조건 메모</a></li>
+  </ul>
+</nav>
+<p id="mini-name" class="lab"><span>이름</span> <span class="blank" aria-hidden="true"></span> · 관측한 별 <span data-out="mini-n">0/12</span></p>
+
+<canvas id="mini" width="10" height="10" role="img" aria-label="하단 미니 성도. 관측한 별 수는 아래 이름 칸 옆에 적혀 있다."></canvas>
+<script>window.RESEARCH = {"accessed":"2026-12-11","cells":[{"n":1,"name":"첫 관측일","value":"2026-10-07","num":null,"iso":"2026-10-07","observed":true,"judge":"성표 대조","src":[1,10]},{"n":2,"name":"빛의 출발 시각","value":"2026년 6월","num":null,"iso":"2026-06-01","observed":true,"judge":"성표 대조","src":[1]},{"n":3,"name":"성표 말소일","value":"2027-10-07 이후 (하한)","num":null,"iso":"2027-10-07","observed":true,"judge":"성표 대조","src":[1,5]},{"n":4,"name":"앞 별의 첫 관측일","value":"2025-10-15","num":null,"iso":"2025-10-15","observed":true,"judge":"성표 대조","src":[3]},{"n":5,"name":"성단 등재 수","value":"11","num":11,"iso":null,"observed":true,"judge":"성표 대조","src":[9]},{"n":6,"name":"시야 넓이","value":"1,000,000","num":1000000,"iso":null,"observed":true,"judge":"성표 대조","src":[1]},{"n":7,"name":"건판 한 장의 길이","value":"128,000","num":128000,"iso":null,"observed":true,"judge":"성표 대조","src":[1]},{"n":8,"name":"입사 사용료","value":"$0.10","num":0.1,"iso":null,"observed":true,"judge":"성표 대조","src":[2]},{"n":9,"name":"기록 사용료","value":"$0.50","num":0.5,"iso":null,"observed":true,"judge":"성표 대조","src":[2]},{"n":10,"name":"할인 사용료","value":"캐시 읽기 $0.01 · 할인율 90% · 일괄 처리 50%","num":{"cache_read":0.01,"batch_pct":50},"iso":null,"observed":true,"judge":"성표 대조","src":[2]},{"n":11,"name":"앞 별의 제원","value":"200,000 · 64,000 · $1 / $5","num":[200000,64000,1,5],"iso":null,"observed":true,"judge":"성표 대조","src":[3]},{"n":12,"name":"문헌 측정값 · 개발사 발표","value":"OSWorld 2.1 72.4 · HLE 도구 없음 45.9 · Terminal-Bench 4.0 39.2 · FrontierCode 1.1 (Main) 46.4 · SWE-Bench Pro 64.8","num":{"osworld":72.4,"hle_no_tools":45.9,"terminal_bench":39.2,"frontiercode_main":46.4,"swe_bench_pro":64.8},"iso":null,"observed":true,"judge":"성표 대조","src":[11,10]},{"n":13,"name":"문헌 측정값 · 제3자 측정","value":"GDPval-AA v2.1 1,620 · AA-Briefcase v1.1 1,578","num":{"gdpval_aa":1620,"aa_briefcase":1578},"iso":null,"observed":true,"judge":"성표 대조","src":[11]},{"n":14,"name":"감광 속도","value":"256.47","num":256.47,"iso":null,"observed":true,"judge":"성표 대조","src":[8]},{"n":15,"name":"셔터 지연","value":"167.74","num":167.74,"iso":null,"observed":true,"judge":"성표 대조","src":[8]},{"n":16,"name":"망원경 시간 배정","value":"4,000 · 2,000,000 · 400,000 (Start 등급)","num":[4000,2000000,400000],"iso":null,"observed":true,"judge":"성표 대조","src":[6]},{"n":17,"name":"감광 파장대의 수","value":"3","num":3,"iso":null,"observed":true,"judge":"성표 대조","src":[9]},{"n":18,"name":"건판 규격","value":"600장 · 8,000 px · 128 MB","num":[600,8000,128],"iso":null,"observed":true,"judge":"성표 대조","src":[12]},{"n":19,"name":"부착 기기의 수","value":"5","num":5,"iso":null,"observed":true,"judge":"성표 대조","src":[9,17,1]},{"n":20,"name":"관측 가능한 곳의 수","value":"7","num":7,"iso":null,"observed":true,"judge":"성표 대조","src":[1]},{"n":21,"name":"기록 언어의 수","value":null,"num":null,"iso":null,"observed":true,"judge":"관측되지 않음","src":[7]},{"n":22,"name":"낱알 환산","value":"2.5","num":2.5,"iso":null,"observed":true,"judge":"성표 대조","src":[1]},{"n":23,"name":"관측 규정 측정값","value":"선거 무결성 단일 턴 무해 응답 100% · 양성 요청 과잉 거부 0.33%","num":[100,0.33],"iso":null,"observed":true,"judge":"성표 대조","src":[11]},{"n":24,"name":"봉인된 값의 수","value":"3","num":3,"iso":null,"observed":false,"judge":"관측되지 않음","src":[9,11]},{"n":25,"name":"등재 번호의 날짜","value":"없음 (날짜 없는 고정 스냅샷 ID)","num":null,"iso":null,"observed":true,"judge":"성표 대조","src":[9]},{"n":26,"name":"성단의 첫 관측일 목록","value":"6건: Sonnet 5 2026-06-30 · Opus 5 2026-07-24 · Opus 5.5 2026-09-22 · Sonnet 5.5 2026-09-28 · Haiku 5.5 2026-10-07 · Fable 5.2 2026-11-09","num":6,"iso":null,"observed":true,"judge":"성표 대조","src":[15,14,13,4,1,16]},{"n":27,"name":"성단의 출발 시각 목록","value":"6건: Sonnet 5 2026-01 · Opus 5 2026-05 · Opus 5.5 2026-06 · Sonnet 5.5 2026-06 · Haiku 5.5 2026-06 · Fable 5.2 2026-06","num":6,"iso":null,"observed":true,"judge":"성표 대조","src":[15,14,13,4,1,16]},{"n":28,"name":"말소까지의 공시 기간","value":"60일 이상","num":60,"iso":null,"observed":true,"judge":"성표 대조","src":[5]},{"n":29,"name":"출발 시각의 둘째 표기","value":"2026년 6월 (학습 자료 기준)","num":null,"iso":"2026-06-01","observed":true,"judge":"성표 대조","src":[1]}],"sources":[{"no":1,"grade":1,"title":"Claude Haiku 5.5 모델 개요 (Claude Platform Docs)","url":"https://platform.claude.com/docs/en/models/haiku-5-5/overview.md","date":"본문 표기 Released October 7, 2026 (발행일 표기 없음)"},{"no":2,"grade":1,"title":"요금표 (Pricing)","url":"https://platform.claude.com/docs/en/about-claude/pricing","date":"발행일 표기 없음"},{"no":3,"grade":1,"title":"Claude Haiku 4.5 모델 개요 (앞 세대)","url":"https://platform.claude.com/docs/en/models/haiku-4-5/overview.md","date":"본문 표기 Released October 15, 2025"},{"no":4,"grade":1,"title":"Claude Sonnet 5.5 모델 개요 (같은 계열)","url":"https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md","date":"본문 표기 Released September 28, 2026"},{"no":5,"grade":1,"title":"모델 퇴역 안내 (Model deprecations)","url":"https://platform.claude.com/docs/en/about-claude/model-deprecations","date":"발행일 표기 없음"},{"no":6,"grade":1,"title":"속도 제한 (Rate limits)","url":"https://platform.claude.com/docs/en/api/rate-limits","date":"발행일 표기 없음"},{"no":7,"grade":1,"title":"다국어 지원 (Multilingual support)","url":"https://platform.claude.com/docs/en/build-with-claude/multilingual-support","date":"발행일 표기 없음"},{"no":8,"grade":3,"title":"Claude Haiku 5.5 (Max) 제공자 페이지 (Artificial Analysis)","url":"https://artificialanalysis.ai/models/claude-haiku-5-5-medium/providers","date":"발행일 표기 없음 (갱신 날짜 미확인)"},{"no":9,"grade":1,"title":"Claude 모델 개요 (Models overview)","url":"https://platform.claude.com/docs/en/models/overview.md","date":"발행일 표기 없음"},{"no":10,"grade":2,"title":"Claude Haiku 5.5 발표문","url":"https://anthropic.com/news/claude-haiku-5-5","date":"2026-10-07 (에이전트 보고 기준, 저장본 없음)"},{"no":11,"grade":1,"title":"Claude Haiku 5.5 System Card (PDF, 144쪽)","url":"https://assets.claude.com/e1080d6bf5ae2018ea3c2f414064be03232f5be5.pdf","date":"발행일 없음 (PDF 메타데이터에 CreationDate 없음)"},{"no":12,"grade":1,"title":"비전 (Vision)","url":"https://platform.claude.com/docs/en/build-with-claude/vision","date":"발행일 표기 없음"},{"no":13,"grade":1,"title":"Claude Opus 5.5 모델 개요 (같은 계열)","url":"https://platform.claude.com/docs/en/models/opus-5-5/overview.md","date":"본문 표기 Released September 22, 2026"},{"no":14,"grade":1,"title":"Claude Opus 5 모델 개요 (같은 계열, legacy)","url":"https://platform.claude.com/docs/en/models/opus-5/overview.md","date":"본문 표기 Released July 24, 2026"},{"no":15,"grade":1,"title":"Claude Sonnet 5 모델 개요 (같은 계열, legacy)","url":"https://platform.claude.com/docs/en/models/sonnet-5/overview.md","date":"본문 표기 Released June 30, 2026"},{"no":16,"grade":1,"title":"Claude Fable 5.2 모델 개요 (같은 계열)","url":"https://platform.claude.com/docs/en/models/fable-5-2/overview.md","date":"본문 표기 Released November 9, 2026"},{"no":17,"grade":1,"title":"Claude Haiku 5.5 새 기능 (What's new)","url":"https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5.md","date":"발행일 표기 없음"}],"derived":{"c1c2":128,"c1c2end":99,"c1c4":357,"c3c1":365,"c9c8":5,"c6c7":7.8,"c6c11":5,"disc":90,"c22":2.5,"todayc2":193,"todayc1":65,"c1first":99,"seal":3},"counts":{"requests":46,"searches":18,"opens":28,"agentOpens":12,"shellOpens":16,"extracts":1,"docs":17,"adopted":17,"failed":1,"dropped":0,"instr":24,"obs":28,"conf":27,"blank":1,"g1":15,"g2":1,"g3":1,"bench":7},"build":{"recChars":1246,"decoChars":589,"scenes":30,"nights":12}};</script>
+<script>
+/* 관측 엔진: 하늘 캔버스 한 벌, 진행도(p) 계산, 슬릿 클립, 문턱 충격, 미니 성도, 동작 줄이기. */
+(function () {
+  'use strict';
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var SMALL = !!(window.matchMedia && matchMedia('(max-width: 720px)').matches);
+  var root = document.documentElement;
+  if (RM) root.classList.add('rm');
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var cv = document.getElementById('sky');
+  var g = cv.getContext('2d');
+  var mini = document.getElementById('mini');
+  var mg = mini.getContext('2d');
+  var MINI_H = SMALL ? 48 : 72;
+  var W = 0, H = 0, lastW = -1, P = 0, SHK = 0, dirty = true;
+  var SS = {}, SECS = [], MT = [], OUTS = {}, FLAGS = {}, focus = null;
+  var SCN = {};
+  var RES = window.RESEARCH || { cells: [], derived: {}, counts: {} };
+  var DOME = document.querySelector('.dome .slit');
+
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function ease(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function seg(p, a, b) { return clamp((p - a) / (b - a), 0, 1); }
+  function mulberry(a) {
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function out(k, v) {
+    var el = OUTS[k] || (OUTS[k] = document.querySelector('[data-out="' + k + '"]'));
+    if (el && el.__v !== v) { el.textContent = v; el.__v = v; }
+  }
+  function flag(k, on) {
+    var el = FLAGS[k] || (FLAGS[k] = document.querySelector('[data-flag="' + k + '"]'));
+    if (el && el.__f !== on) { el.classList.toggle('on', !!on); el.__f = on; }
+  }
+  function cellNum(n) { var c = RES.cells[n - 1]; return c ? c.num : null; }
+  function st(id) {
+    return SS[id] || (SS[id] = { hand: 0.5, sel: 1, held: false, T: 0, blink: 0, count: 0, step: 0, day: 0, hour: 0 });
+  }
+  function shake() { return SHK * 6 * Math.sin(performance.now() * 0.06); }
+
+  /* 배경 별: 세 겹(원경 0.6배, 중경 1배, 근경 1.8배). 한 번 만들고 계속 씀. */
+  var rand = mulberry(20261211), STARS = [];
+  for (var i = 0; i < 2600; i++) {
+    var q = rand();
+    STARS.push({ x: rand(), y: rand(), s: rand() < 0.1 ? 2 : 1, b: 0.3 + rand() * 0.7, l: q < 0.6 ? 0 : q < 0.95 ? 1 : 2 });
+  }
+  var STRIDE = SMALL ? 2 : 1;
+
+  function sky(gg, w, h, rot, dx, dy) {
+    gg.globalAlpha = 1;
+    gg.fillStyle = '#05070d';
+    gg.fillRect(0, 0, w, h);
+    gg.fillStyle = '#d8d2c0';
+    var cx = w * 0.5, cy = h * 1.6;
+    for (var j = 0; j < STARS.length; j += STRIDE) {
+      var s = STARS[j], f = s.l === 0 ? 0.6 : s.l === 1 ? 1 : 1.8;
+      var a = rot * f, ca = Math.cos(a), sa = Math.sin(a);
+      var ox = s.x * w - cx, oy = s.y * h - cy;
+      var x = cx + ox * ca - oy * sa + dx * f, y = cy + ox * sa + oy * ca + dy * f;
+      if (x < -2 || x > w + 2 || y < -2 || y > h + 2) continue;
+      gg.globalAlpha = s.b * (s.l === 0 ? 0.6 : 1);
+      gg.fillRect(x, y, s.s, s.s);
+    }
+    gg.globalAlpha = 1;
+  }
+
+  function ridge(gg, w, h) {
+    gg.beginPath();
+    gg.moveTo(0, h);
+    for (var x = 0; x <= w + 8; x += 8) {
+      gg.lineTo(x, h * (0.86 + 0.03 * Math.sin(x * 0.011) + 0.02 * Math.sin(x * 0.037 + 1.3)));
+    }
+    gg.lineTo(w, h);
+    gg.closePath();
+    gg.fillStyle = '#05070d';
+    gg.fill();
+    gg.strokeStyle = 'rgba(216,210,192,.28)';
+    gg.lineWidth = 1;
+    gg.stroke();
+  }
+
+  /* 글자 모양 안의 점들(감광 알갱이가 찍히는 자리). 글꼴이 준비된 뒤에만 캐시에 든다. */
+  var GC = {}, gcv = document.createElement('canvas');
+  var gx = gcv.getContext('2d', { willReadFrequently: true });
+  function glyph(text, w, h, size) {
+    var key = text + '|' + w + '|' + h + '|' + Math.round(size);
+    if (GC[key]) return GC[key];
+    gcv.width = w; gcv.height = h;
+    gx.clearRect(0, 0, w, h);
+    gx.fillStyle = '#fff';
+    gx.font = Math.round(size) + 'px "Space Mono", monospace';
+    gx.textAlign = 'center';
+    gx.textBaseline = 'middle';
+    gx.fillText(text, w / 2, h / 2);
+    var d = gx.getImageData(0, 0, w, h).data, step = Math.max(3, Math.round(size / 40)), pts = [];
+    for (var y = 0; y < h; y += step) {
+      for (var x = 0; x < w; x += step) {
+        if (d[(y * w + x) * 4 + 3] > 127) pts.push([x, y]);
+      }
+    }
+    GC[key] = pts;
+    return pts;
+  }
+
+  function size() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    lastW = W;
+    cv.width = Math.round(W * DPR);
+    cv.height = Math.round(H * DPR);
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    mini.width = Math.round(W * DPR);
+    mini.height = Math.round(MINI_H * DPR);
+    mg.setTransform(DPR, 0, 0, DPR, 0, 0);
+    GC = {};
+    dirty = true;
+  }
+
+  function collect() {
+    SECS = [];
+    var io = window.IntersectionObserver ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.__sec.on = e.isIntersecting; });
+    }, { rootMargin: '25% 0px 25% 0px' }) : null;
+    document.querySelectorAll('[data-sec]').forEach(function (el) {
+      var s = {
+        el: el,
+        kind: el.getAttribute('data-sec'),
+        scene: el.getAttribute('data-scene') || '',
+        night: +(el.getAttribute('data-night') || 0),
+        anchor: el.querySelector('.anchor'),
+        ats: [].slice.call(el.querySelectorAll('[data-at]')),
+        on: true, p: 0, o: 0, ar: null, last: -1
+      };
+      el.__sec = s;
+      SECS.push(s);
+      if (io) io.observe(el);
+    });
+  }
+
+  /* 읽기는 이 함수에서만 한다. */
+  function measure() {
+    for (var i = 0; i < SECS.length; i++) {
+      var s = SECS[i];
+      if (!s.on) continue;
+      var r = s.el.getBoundingClientRect();
+      if (s.kind === 'flow') s.p = clamp((H - r.top) / (H + r.height), 0, 1);
+      else s.p = clamp(-r.top / Math.max(1, r.height - H), 0, 1);
+      if (s.anchor) s.ar = s.anchor.getBoundingClientRect();
+      s.o = s.kind === 'pin' ? ease(s.p / 0.06) * (1 - ease((s.p - 0.94) / 0.06)) : 0;
+    }
+  }
+
+  /* 쓰기: 문턱 표시, 창 투명도, 문턱 충격. */
+  function marks(s, sc) {
+    if (!sc || !sc.marks || RM) return;
+    for (var m = 0; m < sc.marks.length; m++) {
+      var mk = sc.marks[m];
+      if (s.last >= 0 && s.last < mk && s.p >= mk) {
+        SHK = 1;
+        s.el.classList.add('shock');
+        setTimeout((function (el) { return function () { el.classList.remove('shock'); }; })(s.el), 520);
+      }
+    }
+    s.last = s.p;
+  }
+  function writeDom() {
+    for (var i = 0; i < SECS.length; i++) {
+      var s = SECS[i];
+      if (!s.on) continue;
+      for (var j = 0; j < s.ats.length; j++) {
+        var e = s.ats[j], on = RM || s.p >= +e.getAttribute('data-at');
+        if (e.__on !== on) { e.classList.toggle('on', on); e.__on = on; }
+      }
+      if (s.anchor) {
+        var op = s.kind === 'pin' ? (1 - s.o).toFixed(3) : '1';
+        if (s.anchor.__op !== op) { s.anchor.style.opacity = op; s.anchor.__op = op; }
+      }
+      if (s.kind === 'pin') marks(s, SCN[s.scene]);
+    }
+    if (DOME) DOME.style.transform = 'rotate(' + ((P * 60 - 30).toFixed(2)) + 'deg)';
+  }
+
+  /* 창 클립: 열린 창의 사각형을 합친 경로. 틈이 없으면 캔버스를 숨긴다. */
+  var lastClip = '';
+  function setClip() {
+    var d = '';
+    for (var i = 0; i < SECS.length; i++) {
+      var s = SECS[i];
+      if (!s.on || !s.ar || s.kind === 'trans') continue;
+      var a = s.ar, o = s.o, x, y, w, h;
+      if (o > 0.0001) {
+        x = a.left * (1 - o); y = a.top * (1 - o);
+        w = a.width + (W - a.width) * o; h = a.height + (H - a.height) * o;
+      } else {
+        x = a.left; y = a.top; w = a.width; h = a.height;
+      }
+      if (w > 0.5 && h > 0.5) d += 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'h' + w.toFixed(1) + 'v' + h.toFixed(1) + 'h' + (-w).toFixed(1) + 'z';
+    }
+    var v = d ? 'path("' + d + '")' : 'inset(100% 0 0 0)';
+    if (v !== lastClip) { cv.style.clipPath = v; lastClip = v; }
+  }
+
+  /* 초점: 열린 핀이 있으면 그것, 없으면 화면 가운데에 가장 가까운 칸 머리. */
+  function pickFocus() {
+    pickFocus0();
+    var lab = focus && focus.night ? "제" + focus.night + "야 ▾" : "목록 ▾";
+    var nmEl = document.getElementById("nightmenu");
+    if (nmEl && nmEl.textContent !== lab) nmEl.textContent = lab;
+  }
+
+  function pickFocus0() {
+    focus = null;
+    var best = null, bd = 1e9;
+    for (var i = 0; i < SECS.length; i++) {
+      var s = SECS[i];
+      if (!s.on || s.kind === 'trans' || !s.ar) continue;
+      if (s.kind === 'pin') {
+        if (s.o > 0.5) { focus = s; return; }
+        continue;
+      }
+      var c = (s.ar.top + s.ar.bottom) / 2, dd = Math.abs(c - H / 2);
+      if (s.ar.bottom > 0 && s.ar.top < H && dd < bd) { bd = dd; best = s; }
+    }
+    focus = best;
+  }
+
+  var curP = 0, curId = '', lastKey = '';
+  function drawFocus(dt) {
+    if (RM) return;
+    if (!focus) {
+      if (lastKey !== 'none') { g.clearRect(0, 0, W, H); lastKey = 'none'; }
+      return;
+    }
+    var target = focus.p;
+    if (focus.el.id !== curId) { curId = focus.el.id; curP = target; }
+    curP += (target - curP) * (1 - Math.exp(-dt / 0.08));
+    if (Math.abs(target - curP) < 0.0005) curP = target;
+    var moving = SHK > 0.01;
+    SHK = SHK * Math.exp(-dt / 0.2);
+    var key = curId + '|' + curP.toFixed(4) + '|' + (moving ? 1 : 0) + '|' + (dirty ? 1 : 0) + '|' + Math.round(SHK * 100);
+    if (key === lastKey) return;
+    lastKey = key;
+    dirty = false;
+    if (focus.kind === 'flow') {
+      sky(g, W, H, P * Math.PI * 1.6 + curP * 0.4, shake(), 0);
+      return;
+    }
+    var sc = SCN[focus.scene], S = st(focus.scene);
+    if (sc && sc.draw) sc.draw(g, W, H, curP, S, focus.p);
+    else sky(g, W, H, curP * 0.4, shake(), 0);
+  }
+
+  /* 미니 성도: 열두 밤의 별이 P 문턱에서 찍힌다. */
+  var MSTAR = [], rr = mulberry(99);
+  for (var k = 0; k < 12; k++) MSTAR.push({ ra: 0.04 + 0.92 * rr(), dec: 0.1 + 0.8 * rr() });
+  var lastMini = '';
+  function drawMini() {
+    var w = W, h = MINI_H, pts = [];
+    for (var k2 = 0; k2 < 12; k2++) {
+      var on = RM || (MT[k2] !== undefined && P >= MT[k2] - 0.0001);
+      if (on) pts.push([8 + (w - 16) * MSTAR[k2].ra, 10 + (h - 26) * MSTAR[k2].dec]);
+    }
+    var key = pts.length + '|' + Math.round(P * 1000) + '|' + w;
+    if (key === lastMini) return;
+    lastMini = key;
+    mg.fillStyle = '#05070d';
+    mg.fillRect(0, 0, w, h);
+    mg.strokeStyle = 'rgba(216,210,192,.28)';
+    mg.lineWidth = 1;
+    for (var t = 0; t <= 24; t++) {
+      var x = 8 + (w - 16) * t / 24;
+      mg.beginPath(); mg.moveTo(x, h - 4); mg.lineTo(x, h - (t % 6 ? 8 : 14)); mg.stroke();
+    }
+    mg.setLineDash([2, 6]);
+    mg.beginPath(); mg.moveTo(8, h * 0.5); mg.lineTo(w - 8, h * 0.5); mg.stroke();
+    mg.setLineDash([]);
+    mg.strokeStyle = 'rgba(122,31,26,.9)';
+    var cx = 8 + (w - 16) * P;
+    mg.beginPath(); mg.moveTo(cx, 2); mg.lineTo(cx, h - 2); mg.stroke();
+    mg.strokeStyle = 'rgba(216,210,192,.6)';
+    mg.beginPath();
+    for (var j = 0; j < pts.length; j++) { if (j) mg.lineTo(pts[j][0], pts[j][1]); else mg.moveTo(pts[j][0], pts[j][1]); }
+    mg.stroke();
+    mg.fillStyle = '#d8d2c0';
+    for (var m = 0; m < pts.length; m++) { mg.beginPath(); mg.arc(pts[m][0], pts[m][1], 2.2, 0, 6.2832); mg.fill(); }
+    mini.setAttribute('aria-label', '미니 성도. 관측한 별 ' + pts.length + '/12. 문서 진행도 ' + Math.round(P * 100) + '%.');
+    out('mini-n', pts.length + '/12');
+  }
+
+  function layoutMarks() {
+    var total = Math.max(1, document.documentElement.scrollHeight - H);
+    out('len', (document.documentElement.scrollHeight / Math.max(1, H)).toFixed(1) + '배');
+    MT = [];
+    SECS.forEach(function (s) {
+      if (s.kind === 'pin' && s.night) {
+        var r = s.el.getBoundingClientRect();
+        MT[s.night - 1] = clamp((r.top + window.scrollY + r.height * 0.5 - H * 0.5) / total, 0, 1);
+      }
+    });
+  }
+
+  /* 동작 줄이기: 장면마다 건판 다섯 장(또는 한 장)을 정지 그림으로 찍는다. */
+  function buildStrips() {
+    document.querySelectorAll('[data-sec] .strips').forEach(function (box) {
+      if (box.__built) return;
+      box.__built = true;
+      var el = box.closest('[data-sec]'), n = el.getAttribute('data-strip') === '1' ? 5 : 1;
+      var ps = n === 5 ? [0, 0.25, 0.5, 0.75, 1] : [1];
+      var sid = el.getAttribute('data-scene'), sc = SCN[sid];
+      ps.forEach(function (pv, idx) {
+        var c = document.createElement('canvas');
+        c.width = 320; c.height = 400;
+        c.setAttribute('role', 'img');
+        c.setAttribute('aria-label', (el.getAttribute('data-label') || '정지 건판') + ', 경과 ' + Math.round(pv * 100) + '%');
+        box.appendChild(c);
+        if (sc && sc.draw) sc.draw(c.getContext('2d'), 320, 400, pv, st(sid), pv);
+      });
+    });
+  }
+
+  /* 입력: 손잡이(range), 단추, 누르고 있기. 스크롤을 막지 않는다. */
+  document.addEventListener('input', function (e) {
+    var t = e.target, sid = t.getAttribute && t.getAttribute('data-scene');
+    if (!sid) return;
+    var S = st(sid), key = t.getAttribute('data-key') || 'hand';
+    if (key === 'hand') S.hand = (+t.value - (+t.min || 0)) / Math.max(1, (+t.max || 1) - (+t.min || 0));
+    else S[key] = +t.value;
+    if (key === 'day' || key === 'hour') S.set = true;
+    dirty = true;
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-act]');
+    if (b) {
+      var act = b.getAttribute('data-act'), S = st(b.getAttribute('data-scene') || 'x');
+      if (act === 'star') S.sel = +b.getAttribute('data-val');
+      if (act === 'blink') { S.blink = 1 - S.blink; S.count++; }
+      if (act === 'step') S.step = Math.min(6, S.step + 1);
+      if (act === 'reset') S.step = 0;
+      dirty = true;
+    }
+    var a = e.target.closest && e.target.closest('a[href^="#src-"]');
+    if (a) {
+      var tgt = document.getElementById(a.getAttribute('href').slice(1));
+      if (tgt) { tgt.classList.add('flash'); setTimeout(function () { tgt.classList.remove('flash'); }, 1400); }
+    }
+  });
+  function holdOn(e) {
+    var b = e.target.closest && e.target.closest('[data-hold]');
+    if (b) { st(b.getAttribute('data-hold')).held = true; dirty = true; }
+  }
+  function holdOff() { for (var k in SS) SS[k].held = false; }
+  document.addEventListener('pointerdown', holdOn);
+  document.addEventListener('pointerup', holdOff);
+  document.addEventListener('pointercancel', holdOff);
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === ' ' || e.key === 'Enter') && e.target.getAttribute && e.target.getAttribute('data-hold')) {
+      st(e.target.getAttribute('data-hold')).held = true;
+    }
+  });
+  document.addEventListener('keyup', holdOff);
+
+  var nm = document.getElementById('nightmenu'), nl = document.getElementById('nightlist');
+  if (nm && nl) {
+    nm.addEventListener('click', function () {
+      var open = nl.hasAttribute('hidden');
+      if (open) nl.removeAttribute('hidden'); else nl.setAttribute('hidden', '');
+      nm.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { nl.setAttribute('hidden', ''); nm.setAttribute('aria-expanded', 'false'); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!nl.hasAttribute('hidden') && !e.target.closest('#nightbox')) { nl.setAttribute('hidden', ''); nm.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
+  function loop(now) {
+    var dt = Math.min(0.05, Math.max(0, (now - tl) / 1000));
+    tl = now;
+    P = window.scrollY / Math.max(1, document.documentElement.scrollHeight - H);
+    for (var k in SS) { if (SS[k].held) { SS[k].T = (SS[k].T || 0) + dt; dirty = true; } }
+    measure();
+    writeDom();
+    pickFocus();
+    setClip();
+    drawFocus(dt);
+    drawMini();
+    requestAnimationFrame(loop);
+  }
+  var tl = performance.now();
+
+  function init() {
+    SCN = window.SCENES || {};
+    size();
+    collect();
+    if (RM) {
+      SECS.forEach(function (s) { s.ats.forEach(function (e) { e.classList.add('on'); }); });
+      buildStrips();
+    }
+    layoutMarks();
+    window.addEventListener('resize', function () {
+      if (window.innerWidth !== lastW) { size(); layoutMarks(); }
+      dirty = true;
+    }, { passive: true });
+    window.addEventListener('scroll', function () { dirty = true; }, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        GC = {};
+        if (RM) {
+          document.querySelectorAll('[data-sec] .strips').forEach(function (b) { b.__built = false; b.innerHTML = ''; });
+          buildStrips();
+        }
+        layoutMarks();
+        dirty = true;
+      });
+    }
+    requestAnimationFrame(loop);
+  }
+
+  window.ENG = {
+    sky: sky, ridge: ridge, glyph: glyph, out: out, flag: flag, shake: shake,
+    seg: seg, ease: ease, clamp: clamp, mulberry: mulberry, cell: cellNum, state: st,
+    RES: RES, SMALL: SMALL
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+<script>
+/* 밤별 장면 표. 엔진(ENG)이 진행도 p와 손잡이 상태 S를 넣어 부른다. 날짜는 Date를 쓰지 않고 계산한다. */
+(function () {
+  'use strict';
+  var E = window.ENG, RES = E.RES, D = RES.derived || {};
+  var TAU = Math.PI * 2;
+  var MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+  function dot(g, x, y, r, a) { g.globalAlpha = a; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.globalAlpha = 1; }
+  function scatter(g, pts, k, col) {
+    if (!pts.length) return;
+    g.fillStyle = col;
+    for (var i = 0; i < k && i < pts.length; i++) { var q = pts[(i * 7919) % pts.length]; g.fillRect(q[0], q[1], 1.6, 1.6); }
+  }
+  /* 그레고리력 일수(정수 계산). 기기 시계는 읽지 않는다. */
+  function dfc(y, m, d) {
+    y -= m <= 2 ? 1 : 0;
+    var era = Math.floor(y / 400), yoe = y - era * 400;
+    var doy = Math.floor((153 * (m + (m > 2 ? -3 : 9)) + 2) / 5) + d - 1;
+    var doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
+    return era * 146097 + doe;
+  }
+  function hz(i, j, t) { var h = Math.sin(i * 127.1 + j * 311.7 + t * 74.7) * 43758.5453; h -= Math.floor(h); return (h - 0.5) * 3.46; }
+  function cellText(n) { var c = RES.cells[n - 1]; return c ? String(c.value) : ''; }
+  function isoPairs(s) { var out = [], re = /(\d{4})-(\d{2})(?:-(\d{2}))?/g, m; while ((m = re.exec(s))) out.push([+m[1], +m[2], m[3] ? +m[3] : 1]); return out; }
+
+  /* 제1야 */
+  var S1 = {
+    marks: [0.5],
+    draw: function (g, W, H, p, S) {
+      E.sky(g, W, H, p * 0.4, E.shake(), 0);
+      E.ridge(g, W, H);
+      var tk = Math.min(W * 0.07, H * 0.08, 52), cx = W * 0.5, cy = H * 0.5;
+      var near = E.seg(p, 0.07, 0.16);
+      g.fillStyle = '#d8d2c0';
+      dot(g, W * 0.18, H * 0.62 - near * H * 0.12, 2.5, near);
+      var days = D.c1c2 || 0, L = E.seg(p, 0.38, 0.47) * (days / 30) * tk;
+      var ox = cx - 2.5 * tk, gx = cx + 2.5 * tk;
+      g.strokeStyle = 'rgba(216,210,192,.9)'; g.lineWidth = 1;
+      g.beginPath(); g.arc(ox, cy, 3, 0, TAU); g.stroke();
+      g.setLineDash([3, 4]); g.beginPath(); g.arc(gx, cy, 10, 0, TAU); g.stroke(); g.setLineDash([]);
+      g.beginPath(); g.moveTo(ox + 6, cy); g.lineTo(ox + 6 + L, cy); g.stroke();
+      for (var k = 0; k <= 4; k++) { var x = ox + 6 + k * tk; g.beginPath(); g.moveTo(x, cy - 4); g.lineTo(x, cy + 4); g.stroke(); }
+      var pts = E.glyph('1', W, H, Math.min(H * 0.62, W * 0.6));
+      scatter(g, pts, Math.floor(pts.length * E.seg(p, 0.07, 0.25)), 'rgba(216,210,192,.7)');
+      var vp = E.glyph(String(days), W, H, Math.min(H * 0.34, W * 0.46));
+      scatter(g, vp, Math.floor(vp.length * E.seg(p, 0.55, 0.66)), 'rgba(216,210,192,.9)');
+      E.out('n1-pick', ['가까운 별', '중간 별', '나의 별'][S.sel % 3]);
+      E.out('n1-lag', '이 빛은 약 ' + days + '일 늦게 도착함(근사)');
+    }
+  };
+
+  /* 제2야 */
+  var S2 = {
+    marks: [0.5],
+    draw: function (g, W, H, p, S) {
+      E.sky(g, W, H, p * 0.6 + S.hand * 0.5, E.shake(), 0);
+      var R = Math.min(W, H) * 0.16, cx = W * 0.5, cy = H * 0.5;
+      g.strokeStyle = 'rgba(216,210,192,.35)';
+      g.setLineDash([2, 5]); g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke(); g.setLineDash([]);
+      var th = TAU * S.hand;
+      g.fillStyle = '#d8d2c0';
+      dot(g, cx + R * Math.cos(th), cy + R * Math.sin(th), 3, 1);
+      var sweep = (D.c1c4 / 365) * TAU * E.seg(p, 0.25, 0.5);
+      g.strokeStyle = 'rgba(216,210,192,.85)'; g.lineWidth = 1.5;
+      g.beginPath(); g.arc(cx, cy, R * 1.7, -Math.PI / 2, -Math.PI / 2 + sweep); g.stroke(); g.lineWidth = 1;
+      E.out('n2-year', Math.round(S.hand * 26000) + '년 전(근사, 시뮬레이션용)');
+    }
+  };
+
+  /* 제3야 */
+  var PTS3 = null;
+  function pts3() {
+    if (PTS3) return PTS3;
+    var r = E.mulberry(3), arr = [];
+    for (var i = 0; i < 300; i++) { var t = r() * 600; arr.push([t, Math.sin(TAU * t) * 0.8 + (r() - 0.5) * 0.3]); }
+    return (PTS3 = arr);
+  }
+  var S3 = {
+    marks: [0.75],
+    draw: function (g, W, H, p, S) {
+      g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H);
+      var Pp = 0.8 + 0.4 * S.hand, arr = pts3(), n = Math.floor(arr.length * E.seg(p, 0, 0.7));
+      var ph = [], vs = [], i, sum = 0;
+      for (i = 0; i < n; i++) { ph.push((arr[i][0] / Pp) % 1); vs.push(arr[i][1]); sum += arr[i][1]; }
+      var ratio = 0;
+      if (n > 1) {
+        var mean = sum / n, tot = 0;
+        for (i = 0; i < n; i++) tot += (vs[i] - mean) * (vs[i] - mean);
+        var groups = [];
+        for (var b = 0; b < 10; b++) groups.push([]);
+        for (i = 0; i < n; i++) groups[Math.min(9, Math.floor(ph[i] * 10))].push(vs[i]);
+        var within = 0;
+        groups.forEach(function (gr) {
+          if (!gr.length) return;
+          var m = gr.reduce(function (a, c) { return a + c; }, 0) / gr.length;
+          gr.forEach(function (v) { within += (v - m) * (v - m); });
+        });
+        ratio = tot > 0 ? within / tot : 0;
+      }
+      E.out('n3-ratio', n > 1 ? ratio.toFixed(2) : '—');
+      g.strokeStyle = 'rgba(216,210,192,.3)';
+      g.beginPath(); g.moveTo(W * 0.08, H * 0.5); g.lineTo(W * 0.68, H * 0.5); g.stroke();
+      g.fillStyle = '#d8d2c0';
+      for (i = 0; i < n; i++) dot(g, W * 0.08 + ph[i] * W * 0.6, H * 0.5 - vs[i] * H * 0.22, 1.5, 0.85);
+      var fee = E.seg(p, 0.5, 0.75);
+      g.strokeStyle = 'rgba(216,210,192,.5)';
+      g.beginPath(); g.moveTo(W * 0.85, H * 0.8); g.lineTo(W * 0.85, H * 0.2); g.stroke();
+      dot(g, W * 0.85, H * 0.8 - (E.cell(8) / 0.5) * H * 0.6 * fee, 4, fee);
+      dot(g, W * 0.85, H * 0.8 - (E.cell(9) / 0.5) * H * 0.6 * fee, 4, fee);
+    }
+  };
+
+  /* 제4야 */
+  var LN4 = [0.06, 0.12, 0.19, 0.25, 0.31, 0.37, 0.44, 0.5, 0.56, 0.62, 0.68, 0.73, 0.79, 0.85, 0.91, 0.96];
+  var J4 = ['S', 'S', 'S', 'S', 'S', 'S', 'S', 'S', 'S', 'S', 'S', 'S', 'S', 'S', 'X', 'S'];
+  var S4 = {
+    marks: [0.4, 0.5],
+    draw: function (g, W, H, p, S) {
+      g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H);
+      var cy = H * 0.42, close = E.seg(p, 0.08, 0.18);
+      var band = E.seg(p, 0.18, 0.30) * W * 0.84, bx = (W - band) / 2;
+      g.fillStyle = '#d8d2c0';
+      if (p < 0.2) dot(g, W * 0.5, cy, 2.5, 1 - close * 0.5);
+      if (close > 0 && close < 1) {
+        var sw = W * 0.5 * (1 - close);
+        g.strokeStyle = 'rgba(122,31,26,.9)'; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(W * 0.5 - sw, cy - H * 0.22); g.lineTo(W * 0.5 - sw, cy + H * 0.22);
+        g.moveTo(W * 0.5 + sw, cy - H * 0.22); g.lineTo(W * 0.5 + sw, cy + H * 0.22); g.stroke(); g.lineWidth = 1;
+      }
+      g.strokeStyle = 'rgba(216,210,192,.35)'; g.strokeRect(bx, cy - 14, band, 28);
+      var K = Math.floor(1000 * E.seg(p, 0.30, 0.40));
+      g.fillStyle = 'rgba(216,210,192,.75)';
+      for (var i = 0; i < K; i++) g.fillRect(bx + ((i * 0.618034) % 1) * band, cy - 12 + ((i * 0.381966) % 1) * 24, 1.2, 1.2);
+      var rv = E.seg(p, 0.6, 0.8), sharp = 0;
+      g.strokeStyle = 'rgba(5,7,13,' + (0.9 * rv).toFixed(3) + ')'; g.lineWidth = 1.5;
+      for (var k = 0; k < 16; k++) {
+        if (J4[k] !== 'S') continue;
+        sharp++;
+        var x = bx + band * LN4[k];
+        g.beginPath(); g.moveTo(x, cy - 14); g.lineTo(x, cy + 14); g.stroke();
+      }
+      g.lineWidth = 1; g.strokeStyle = 'rgba(216,210,192,' + (0.6 * rv).toFixed(3) + ')';
+      for (k = 0; k < 16; k++) {
+        if (J4[k] !== 'S') continue;
+        var x2 = bx + band * LN4[k];
+        g.beginPath(); g.moveTo(x2, cy + 30); g.lineTo(x2, cy + 44); g.stroke();
+      }
+      var cr = bx + band * S.hand;
+      g.strokeStyle = 'rgba(216,210,192,.9)';
+      g.beginPath(); g.moveTo(cr, cy - H * 0.2); g.lineTo(cr, cy + H * 0.2); g.stroke();
+      g.strokeStyle = 'rgba(216,210,192,.85)'; g.beginPath();
+      for (var xx = 0; xx <= band; xx += 4) {
+        var pr = 0;
+        for (k = 0; k < 16; k++) { if (J4[k] === 'S') { var dd = (bx + xx - (bx + band * LN4[k])) / 3; pr += Math.exp(-dd * dd); } }
+        var yy = H * 0.86 - Math.min(pr, 1) * H * 0.08;
+        if (xx === 0) g.moveTo(bx, yy); else g.lineTo(bx + xx, yy);
+      }
+      g.stroke();
+      E.out('n4-count', String(Math.round(sharp * rv)) + '/16');
+    }
+  };
+
+  /* 제5야 */
+  var MEM5 = null;
+  function members5() {
+    if (MEM5) return MEM5;
+    var known = cellText(26).replace(/^\d+건:\s*/, '').split(' · ').map(function (t) {
+      var i = t.lastIndexOf(' ');
+      return { name: t.slice(0, i), date: t.slice(i + 1) };
+    });
+    var total = (RES.cells[4] && RES.cells[4].num) || known.length;
+    var r = E.mulberry(5), list = [], field = [];
+    for (var i = 0; i < total; i++) {
+      list.push({ x: 0.12 + 0.76 * r(), y: 0.22 + 0.6 * r(), vx: 0.07 + 0.01 * r(), vy: -0.04 + 0.01 * r(), d: known[i] ? known[i].date : null, n: known[i] ? known[i].name : null });
+    }
+    for (i = 0; i < 90; i++) field.push({ x: r(), y: r(), vx: (r() - 0.5) * 0.12, vy: (r() - 0.5) * 0.12 });
+    var earliest = Infinity, endD = dfc(2026, 12, 11);
+    known.forEach(function (k) { var pr = isoPairs(k.date)[0]; var v = dfc(pr[0], pr[1], pr[2]); if (v < earliest) earliest = v; });
+    MEM5 = { list: list, field: field, earliest: earliest, endD: endD, known: known, total: total };
+    return MEM5;
+  }
+  var S5 = {
+    marks: [0.7],
+    draw: function (g, W, H, p, S) {
+      g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H);
+      var M = members5(), tau = S.hand * 5, i;
+      g.fillStyle = 'rgba(216,210,192,.6)';
+      M.field.forEach(function (f) { dot(g, (f.x + f.vx * tau) * W, (f.y + f.vy * tau) * H, 1.2, 0.5); });
+      var span = M.endD - M.earliest;
+      M.list.forEach(function (m, idx) {
+        var x = (m.x + m.vx * tau) * W, y = (m.y + m.vy * tau) * H;
+        g.strokeStyle = 'rgba(216,210,192,.45)'; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(x - m.vx * W * 0.6, y - m.vy * H * 0.6); g.lineTo(x, y); g.stroke();
+        var pr = m.d ? 0.3 + 0.4 * ((dfc.apply(null, isoPairs(m.d)[0]) - M.earliest) / span) : 0.7;
+        if (m.d) {
+          var f = E.seg(p, pr, pr + 0.04);
+          g.strokeStyle = 'rgba(216,210,192,' + (0.9 * f).toFixed(3) + ')';
+          g.beginPath(); g.moveTo(x - 46 * f, y - 30 * f); g.lineTo(x, y); g.stroke();
+          dot(g, x, y, 3, f);
+        } else {
+          var f2 = E.seg(p, 0.7, 0.74);
+          g.setLineDash([2, 3]); g.strokeStyle = 'rgba(216,210,192,' + (0.8 * f2).toFixed(3) + ')';
+          g.beginPath(); g.arc(x, y, 6, 0, TAU); g.stroke(); g.setLineDash([]);
+        }
+        g.lineWidth = 1;
+      });
+      E.out('n5-days', D.c1first + ' (가장 이른 공개일부터)');
+      E.out('n5-count', '구성원 ' + M.known.length + '명 날짜 확인, ' + (M.total - M.known.length) + '명 날짜 없음');
+      void i;
+    }
+  };
+
+  /* 제6야 */
+  var J6 = [{ x: 0.22, shift: 0, j: '겹침' }, { x: 0.40, shift: 8, j: '짧은 어긋남' }, { x: 0.60, shift: 60, j: '긴 어긋남' }, { x: 0.78, shift: 80, j: '긴 어긋남' }];
+  var S6 = {
+    marks: [0.5],
+    draw: function (g, W, H, p, S) {
+      g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H);
+      g.strokeStyle = 'rgba(216,210,192,.3)';
+      g.strokeRect(W * 0.08, H * 0.3, W * 0.84, H * 0.4);
+      var mism = 0;
+      J6.forEach(function (it, k) {
+        var tx = W * it.x, ty = H * 0.45, sx = tx + it.shift * (W / 1440), sy = ty + (it.shift ? 10 : 0);
+        g.strokeStyle = 'rgba(216,210,192,.85)';
+        g.beginPath(); g.moveTo(tx - 6, ty); g.lineTo(tx + 6, ty); g.moveTo(tx, ty - 6); g.lineTo(tx, ty + 6); g.stroke();
+        var mv = E.seg(p, 0.25, 0.75);
+        g.fillStyle = '#d8d2c0'; dot(g, tx + (sx - tx) * mv, ty + (sy - ty) * mv, 2.5, 1);
+        if (it.shift > 0) {
+          mism++;
+          var f = E.seg(p, 0.5 + k * 0.07, 0.6 + k * 0.07);
+          g.strokeStyle = 'rgba(216,210,192,.9)';
+          g.beginPath(); g.moveTo(tx, ty); g.lineTo(tx + (sx - tx) * f, ty + (sy - ty) * f); g.stroke();
+        }
+      });
+      var rx = W * 0.08 + W * 0.84 * S.hand;
+      g.strokeStyle = 'rgba(216,210,192,.5)';
+      g.beginPath(); g.moveTo(rx, H * 0.3); g.lineTo(rx, H * 0.7); g.stroke();
+      E.out('n6-count', mism + ' / ' + J6.length);
+    }
+  };
+
+  /* 제7야 */
+  var LAST7 = 54;
+  var MARK7 = (function () {
+    var idx = [];
+    isoPairs(cellText(26)).concat(isoPairs(cellText(27))).forEach(function (pr) { idx.push((pr[0] - 2021) * 12 + (pr[1] - 9)); });
+    return idx;
+  })();
+  var S7 = {
+    marks: [0.5],
+    draw: function (g, W, H, p, S) {
+      g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H);
+      var n = 64, x0 = W * 0.1, pw = W * 0.8 / n, top = H * 0.2, hgt = H * 0.6;
+      var passed = Math.floor(n * E.seg(p, 0, 0.9));
+      var lo = 0, hi = n - 1, st;
+      for (st = 0; st < S.step; st++) { var mid = (lo + hi) >> 1; if (mid <= LAST7) lo = mid; else hi = mid; }
+      for (var i = 0; i < n; i++) {
+        var x = x0 + i * pw;
+        var dens = i <= LAST7 ? Math.max(0.25, Math.min(1, 1 - (i - 40) / 30)) : (i < 60 ? 0.12 : 0);
+        var al = i < passed ? 0.3 : 1;
+        g.strokeStyle = 'rgba(216,210,192,' + (0.35 * al).toFixed(3) + ')';
+        g.strokeRect(x + 1, top, pw - 2, hgt);
+        var cnt = Math.floor(120 * dens);
+        g.fillStyle = 'rgba(216,210,192,' + (0.7 * al).toFixed(3) + ')';
+        for (var j = 0; j < cnt; j++) g.fillRect(x + ((j * 0.381966 + i * 0.31) % 1) * (pw - 3), top + ((j * 0.618034 + i * 0.13) % 1) * hgt, 1.2, 1.2);
+        if (S.step > 0 && (i === lo || i === hi)) { g.strokeStyle = 'rgba(122,31,26,.95)'; g.strokeRect(x - 1, top - 6, pw + 2, hgt + 12); }
+      }
+      g.strokeStyle = 'rgba(216,210,192,.9)';
+      MARK7.forEach(function (m) { if (m >= 0 && m < n) { var mx = x0 + m * pw + pw / 2; g.beginPath(); g.moveTo(mx, top + hgt); g.lineTo(mx, top + hgt + 12); g.stroke(); } });
+      E.out('n7-bs', S.step ? '탐색 ' + S.step + '번째: 띠는 ' + lo + '번째와 ' + hi + '번째 사이' : '탐색 전');
+      E.out('n7-days', D.todayc2 + '일 (약 ' + (D.todayc2 / 30.44).toFixed(1) + '개월)');
+    }
+  };
+
+  /* 제8야 */
+  var S8 = {
+    marks: [0.75],
+    draw: function (g, W, H, p, S) {
+      g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H);
+      var cx = W * 0.5, cy = H * 0.84, rx = W * 0.36, ry = H * 0.1;
+      g.strokeStyle = 'rgba(216,210,192,.35)';
+      g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, TAU); g.stroke();
+      var th = Math.PI * S.hand;
+      g.fillStyle = '#d8d2c0';
+      dot(g, cx + rx * Math.cos(th), cy + ry * Math.sin(th), 4, 1);
+      var yrs = 1 + 15 * E.seg(p, 0, 0.9), sx = [0.2, 0.36, 0.55, 0.7, 0.26, 0.44, 0.62, 0.8], sy = [0.3, 0.42, 0.28, 0.38, 0.6, 0.52, 0.62, 0.56], far = [0, 0, 0, 0, 1, 1, 1, 1];
+      for (var k = 0; k < 8; k++) {
+        var amp = (far[k] ? 0.4 : 4) * Math.cos(th) * W * 0.004;
+        var x = sx[k] * W + amp, y = sy[k] * H;
+        dot(g, x, y, 2, 1);
+        if (far[k] && yrs > 1) {
+          var h = (0.5 / Math.sqrt(yrs)) * H * 0.12;
+          g.strokeStyle = 'rgba(216,210,192,.6)';
+          g.beginPath(); g.moveTo(x, y - h); g.lineTo(x, y + h); g.stroke();
+        }
+      }
+      var sc = [];
+      var n12 = E.cell(12) || {}, n13 = E.cell(13) || {};
+      ['osworld', 'hle_no_tools', 'terminal_bench', 'frontiercode_main', 'swe_bench_pro'].forEach(function (kk) { if (typeof n12[kk] === 'number') sc.push(n12[kk] / 100); });
+      ['gdpval_aa', 'aa_briefcase'].forEach(function (kk) { if (typeof n13[kk] === 'number') sc.push(n13[kk] / 2000); });
+      sc.forEach(function (v, i) {
+        var f = E.seg(p, 0.25 + i * 0.05, 0.4 + i * 0.05);
+        var bxp = W * 0.62 + i * W * 0.045, base = H * 0.42, hh = H * 0.3 * v * f;
+        g.strokeStyle = 'rgba(216,210,192,.5)'; g.strokeRect(bxp, base - H * 0.3, W * 0.03, H * 0.3);
+        g.fillStyle = 'rgba(216,210,192,.85)'; g.fillRect(bxp, base - hh, W * 0.03, hh);
+      });
+      E.out('n8-count', sc.length + '건');
+      E.out('n8-years', '누적 관측 ' + yrs.toFixed(1) + '년(근사)');
+    }
+  };
+
+  /* 제9야 */
+  var ST9 = (function () {
+    var r = E.mulberry(9), arr = [];
+    for (var k = 0; k < 12; k++) arr.push({ u: 0.12 + 0.76 * r(), v: 0.15 + 0.7 * r(), lam: k < 7 ? 2.2 + 1.2 * r() : 0.9 + 0.1 * r(), weak: k >= 7 });
+    return arr;
+  })();
+  var S9 = {
+    marks: [0.6],
+    draw: function (g, W, H, p, S) {
+      var T = S.T || 0, cols = E.SMALL ? 32 : 64, rows = Math.round(cols * 0.625);
+      var cw = W / cols, ch = H / rows, bgk = (1 - 0.75 * E.seg(p, 0, 0.5)) * 0.12 * T, tt = Math.floor(T * 4);
+      g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H);
+      for (var j = 0; j < rows; j++) {
+        for (var i = 0; i < cols; i++) {
+          var sig = 0;
+          for (var k = 0; k < ST9.length; k++) {
+            var du = i - ST9[k].u * cols, dv = j - ST9[k].v * rows;
+            sig += ST9[k].lam * T * Math.exp(-(du * du + dv * dv) / 2.4);
+          }
+          var val = sig + bgk + Math.sqrt(sig + bgk + 0.01) * hz(i, j, tt);
+          var a = Math.min(1, Math.max(0, val / 6));
+          if (a > 0.02) { g.fillStyle = 'rgba(216,210,192,' + a.toFixed(3) + ')'; g.fillRect(i * cw, j * ch, cw - 1, ch - 1); }
+        }
+      }
+      ST9.forEach(function (s, k) { if (s.weak) E.flag('n9-w' + (k - 6), s.lam * T >= 9); });
+      E.out('n9-T', T.toFixed(1) + ' 초');
+    }
+  };
+
+  /* 제10야 */
+  var S10 = {
+    marks: [0.44],
+    draw: function (g, W, H, p, S) {
+      g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H);
+      var R = Math.min(H * 0.3, W * 0.2), b = (S.hand * 2 - 1) * R;
+      var mx = W * (0.1 + 0.8 * E.seg(p, 0, 0.4)), my = H * 0.5;
+      var sx = W * 0.5, sy = H * 0.5 + b;
+      g.strokeStyle = 'rgba(216,210,192,.5)';
+      g.beginPath(); g.arc(mx, my, R, 0, TAU); g.stroke();
+      g.fillStyle = 'rgba(216,210,192,.08)'; g.fill();
+      var covered = Math.hypot(mx - sx, my - sy) < R;
+      g.fillStyle = '#d8d2c0';
+      if (!covered) dot(g, sx, sy, 2.5, 1);
+      var z = Math.pow(10, 3 * E.seg(p, 0.48, 0.88));
+      var px0 = W * 0.1, py0 = H * 0.9, sp = Math.min(W * 0.05, 40) * z;
+      g.strokeStyle = 'rgba(216,210,192,.6)';
+      g.beginPath(); g.moveTo(px0, py0); g.lineTo(sx, sy); g.stroke();
+      for (var t = 0; t < 40; t++) {
+        var tx = px0 + t * sp;
+        if (tx > W) break;
+        g.beginPath(); g.moveTo(tx, py0 - 5); g.lineTo(tx, py0 + 5); g.stroke();
+      }
+      var rel = Math.abs(b) <= R ? (2 * Math.sqrt(1 - (b / R) * (b / R))).toFixed(2) : '스치지 않음';
+      E.out('n10-T', Math.abs(b) <= R ? '가려진 길이 ' + rel + ' × 달 반지름 (설명용)' : rel);
+      E.out('n10-days', String(D.todayc2));
+    }
+  };
+
+  /* 제11야 */
+  var ST11A = [], ST11B = [];
+  (function () {
+    var r = E.mulberry(11), k;
+    for (k = 0; k < 420; k++) ST11A.push([r(), r()]);
+    for (k = 0; k < 420; k++) ST11B.push(ST11A[k]);
+    for (k = 0; k < 7; k++) ST11B.push([r(), r()]);
+  })();
+  var S11 = {
+    marks: [0.5],
+    draw: function (g, W, H, p, S) {
+      g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H);
+      var dx = 12 * (1 - p), ang = (2 * Math.PI / 180) * (1 - p), cx = W * 0.5, cy = H * 0.5, sc = Math.min(W, H) * 0.9;
+      var c = Math.cos(ang), s = Math.sin(ang), k;
+      var A = [], B = [];
+      for (k = 0; k < 420; k++) A.push([(ST11A[k][0] - 0.5) * sc, (ST11A[k][1] - 0.5) * sc]);
+      for (k = 0; k < ST11B.length; k++) {
+        var px = (ST11B[k][0] - 0.5) * sc, py = (ST11B[k][1] - 0.5) * sc;
+        B.push([px * c - py * s + dx, px * s + py * c]);
+      }
+      var shown = S.blink ? B : A;
+      g.fillStyle = '#d8d2c0';
+      for (k = 0; k < shown.length; k++) g.fillRect(cx + shown[k][0], cy + shown[k][1], 1.5, 1.5);
+      g.strokeStyle = 'rgba(122,31,26,.95)'; g.lineWidth = 1;
+      var rings = 0;
+      for (k = 0; k < B.length; k++) {
+        var near = false;
+        for (var m = 0; m < A.length; m++) {
+          var ex = A[m][0] - B[k][0], ey = A[m][1] - B[k][1];
+          if (ex * ex + ey * ey < 9) { near = true; break; }
+        }
+        if (!near) { rings++; g.beginPath(); g.arc(cx + B[k][0], cy + B[k][1], 7, 0, TAU); g.stroke(); }
+      }
+      E.out('n11-rings', String(rings));
+      E.out('n11-count', String(S.count));
+    }
+  };
+
+  /* 제12야 */
+  var S12 = {
+    marks: [0.25],
+    draw: function (g, W, H, p, S) {
+      g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H);
+      var jit = 0.2 + 2.2 * S.hand, cx = W * 0.5, cy = H * 0.5;
+      var ox = Math.sin(p * 40) * jit * 6, oy = Math.cos(p * 33) * jit * 6;
+      for (var r = 1; r <= 4; r++) { g.strokeStyle = 'rgba(216,210,192,' + (0.5 / r).toFixed(3) + ')'; g.beginPath(); g.arc(cx + ox, cy + oy, r * 14, 0, TAU); g.stroke(); }
+      g.fillStyle = '#d8d2c0';
+      dot(g, cx + ox, cy + oy, 3, 1);
+      var closeN = Math.max(0, Math.min(8, Math.floor((jit - 1.5) * 4 + 1)));
+      var slat = H * 0.05;
+      for (var k = 0; k < closeN; k++) {
+        g.fillStyle = 'rgba(216,210,192,.08)';
+        g.fillRect(0, k * slat, W, slat - 2);
+        g.strokeStyle = 'rgba(216,210,192,.35)';
+        g.strokeRect(0.5, k * slat + 0.5, W - 1, slat - 3);
+      }
+      E.out('n12-rms', jit.toFixed(2));
+      E.out('n12-closed', closeN + '장');
+    }
+  };
+
+  /* 마지막 칸: 조견판 */
+  var SL = {
+    marks: [0.6],
+    draw: function (g, W, H, p, S) {
+      E.sky(g, W, H, p * 0.2 + (S.day / 365) * TAU * 0.5, E.shake(), 0);
+      var cx = W * 0.5, cy = H * 0.5, R = Math.min(W, H) * 0.36;
+      g.strokeStyle = 'rgba(216,210,192,.5)';
+      g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke();
+      g.beginPath(); g.arc(cx, cy, R * 0.8, 0, TAU); g.stroke();
+      for (var d = 0; d < 365; d++) {
+        var a = (d / 365) * TAU + (-S.day / 365) * TAU;
+        g.beginPath(); g.moveTo(cx + Math.cos(a) * R * 0.94, cy + Math.sin(a) * R * 0.94); g.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.stroke();
+      }
+      for (var h = 0; h < 24; h++) {
+        var ah = (h / 24) * TAU + (-S.hour / 24) * TAU;
+        g.beginPath(); g.moveTo(cx + Math.cos(ah) * R * 0.58, cy + Math.sin(ah) * R * 0.58); g.lineTo(cx + Math.cos(ah) * R * 0.8, cy + Math.sin(ah) * R * 0.8); g.stroke();
+      }
+      g.save();
+      g.beginPath(); g.ellipse(cx, cy, R * 0.3, R * 0.18, 0, 0, TAU); g.clip();
+      E.sky(g, W, H, (S.day / 365) * TAU * 0.3, 0, 0);
+      g.restore();
+      if (S.set) {
+        var mo = 0, dd = S.day + 1;
+        while (dd > MONTH[mo]) { dd -= MONTH[mo]; mo++; }
+        E.out('last-val', (mo + 1) + '월 ' + dd + '일 ' + S.hour + '시 (독자가 맞춤, 저장되지 않음)');
+      } else {
+        E.out('last-val', '( )');
+      }
+    }
+  };
+
+  window.SCENES = { n1: S1, n2: S2, n3: S3, n4: S4, n5: S5, n6: S6, n7: S7, n8: S8, n9: S9, n10: S10, n11: S11, n12: S12, last: SL };
+})();
+
+</script>
+</body>
+</html>
