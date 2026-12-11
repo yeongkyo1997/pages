@@ -16,6 +16,7 @@ function measureGiants(sc) {
   for (const e of $$('.gn,.gv,.gx', sc.stage)) {
     const r = e.getBoundingClientRect();
     if (!r.width || !r.height) continue;
+    if (e.classList.contains('gv')) e.classList.toggle('gvl', r.left - sr.left + r.width / 2 < sr.width / 2);   // 판정 표시를 숫자의 가까운 가장자리에 맞춘다
     const fill = (e.dataset.fill || '0,1').split(',').map(Number);
     const box = { el: e, x: r.left - sr.left, y: r.top - sr.top, w: r.width, h: r.height, mat: e.dataset.mat || 'dew', fill, rec: e.dataset.rec === '1', t: -1, off: null };
     if (E.fontsOK) buildMask(box);
@@ -52,6 +53,19 @@ function buildMask(b) {
     const N = Math.round(9000 * (E.tier === 2 ? 0.5 : 1)); b.d = new Float32Array(N * 3);
     for (let i = 0; i < N && inside.length; i++) { const j = inside[(r() * inside.length) | 0]; b.d[i * 3] = (j % w) + (r() - 0.5) * 2; b.d[i * 3 + 1] = ((j / w) | 0) + (r() - 0.5) * 2; b.d[i * 3 + 2] = r(); }
   }
+}
+// 판정 표시의 자리: 숫자 밑, 가리면 숫자 위, 둘 다 라벨·단추·잔 번호에 가리면 접는다(값의 라벨이 같은 판정을 싣는다)
+let MKF = 0;
+function markPlace(sc, b) {
+  const e = b.el;
+  if (b.mw == null) { const c = document.createElement('canvas').getContext('2d'); c.font = `400 12px ${F.mono}`; b.mw = c.measureText(e.dataset.mark).width + 12; }
+  const g = e.getBoundingClientRect(), W = innerWidth, H = innerHeight, mx = Math.min(W * 0.88, 440), w = Math.min(b.mw, mx), h = 17 * Math.ceil(b.mw / mx) + 3;
+  const x0 = e.classList.contains('gvl') ? g.left : g.right - w, bot = H - (E.rowH || 40) - (E.mob ? 64 : 12);
+  const obs = [];
+  for (const o of sc.el.querySelectorAll('.pl, .hot, .gn')) { if (o.classList.contains('gn')) { const bx = sc.gnBox.find((x) => x.el === o); if (!bx || bx.t <= 0.02 || bx.ga === 0) continue; } const cs = getComputedStyle(o); if (cs.visibility !== 'visible' || cs.display === 'none' || +cs.opacity < 0.05) continue; const r = o.getBoundingClientRect(); if (r.width) obs.push(r); }
+  const free = (y) => y >= 4 && y + h <= bot && x0 >= 0 && x0 + w <= W && !obs.some((r) => Math.min(x0 + w, r.right) - Math.max(x0, r.left) > 2 && Math.min(y + h, r.bottom) - Math.max(y, r.top) > 2);
+  const k = free(g.bottom + 6) ? '' : free(g.top - 6 - h) ? 'gvu' : 'gvx';
+  if (k !== b.mk) { b.mk = k; e.classList.toggle('gvu', k === 'gvu'); e.classList.toggle('gvx', k === 'gvx'); }
 }
 function giantT(sc, b) {
   const p = sc.pL.near; let t = inv(b.fill[0], b.fill[1], p);
@@ -93,8 +107,11 @@ function drawGiants(sc, ctx) {
     if (!b.off) buildMask(b);
     const t = giantT(sc, b);
     if (Math.abs(t - b.t) > 0.002 || b.t < 0) { renderGiant(b, t, grp4); b.t = t; }
+    const done = t >= 0.999; if (done !== b.done) { b.done = done; b.el.classList.toggle('gvd', done); }
     if (t <= 0) continue;
     const xf = sc.def.gnXf ? sc.def.gnXf(sc, b) : null;   // 장면이 거대한 숫자를 캔버스의 물체와 함께 키우거나 엷게 할 때
+    const ga = xf ? (xf.a < 0.35 ? 0 : Math.round(clamp(xf.a) * 20) / 20) : 1; if (ga !== b.ga) { b.ga = ga; b.el.style.setProperty('--ga', String(ga)); }
+    if (done && ga > 0 && b.el.dataset.mark && (++MKF % 6 === 0 || b.mk == null)) markPlace(sc, b);
     if (xf && xf.a <= 0.01) continue;
     ctx.setTransform(E.dpr, 0, 0, E.dpr, 0, 0);
     if (xf) {

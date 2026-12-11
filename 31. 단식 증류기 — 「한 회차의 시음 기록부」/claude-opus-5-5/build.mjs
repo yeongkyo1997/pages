@@ -77,6 +77,14 @@ const days = (a, b) => (Date.UTC(...b.split('-').map((v, i) => i === 1 ? v - 1 :
 const S = ledger.survey;
 const nf = (v) => v.toLocaleString('en-US');
 const filled = (n) => cell(n).state === '찬 병';
+// 거대한 주 수치 밑의 판정 표시(글자 수에 세지 않는다)
+const gvMark = ([, kind, what]) => {
+  if (kind === 'verified') { const m = /(\d+)번/.exec(what), c = m ? cell(+m[1]) : null; return c ? `「검정 도수」 ${m[1]}번 · 근거 ${c.src.join('·')} · ${c.read} 열람` : '「검정 도수」'; }
+  if (kind === 'derived') return `파생 · ${what}`;
+  if (kind === 'counted') return `페이지가 센 값 · ${what}`;
+  if (kind === 'log') return `회차 기록 · ${what}`;
+  return '「미검정」';
+};
 const defaultCut = { v1: 2, v2: 10 };
 // S-09 목록에 인용한 본류의 숫자가 장부·칠판 값과 같은지
 {
@@ -112,7 +120,7 @@ function bands(r) {
   const out = sents.map((s, i) => {
     const pm = r.bands[Math.min(i, r.bands.length - 1)], pmM = r.bandsM ? r.bandsM[Math.min(i, r.bandsM.length - 1)] : pm;
     const bd = 68 + pm * (r.len[0] - 100) - 5, bm = 72 + pmM * (r.len[1] - 100) - 8;
-    const hdr = i === 0 ? `<div class="bh"><span class="deco" data-t="deco">${head(r)}</span><span class="brass" aria-hidden="true">${r.id}</span></div>` : '';
+    const hdr = i === 0 ? `<div class="bh"><span class="deco" data-t="deco">${head(r)}<small class="src mkh"> · 페이지가 센 값</small></span><span class="brass" aria-hidden="true">${r.id}</span></div>` : '';
     return `<div class="band" style="--bt-d:${bd.toFixed(1)};--bt-m:${bm.toFixed(1)}">${hdr}<p class="line self" data-t="body">${i === 0 ? `<span class="mk-self">${TULIP}<span class="sr">「자가 품평」 </span></span>` : ''}${lineHtml(s.t)}</p></div>`;
   });
   return `<div class="bands">${out.join('')}</div>`;
@@ -126,7 +134,7 @@ function sectionHtml(r) {
     const gcls = r.kind === 'trans' ? ` grp${g.t}` : '';
     const gx = GNX[r.id] || {};
     const gn = `<h2 class="gn${gx.cls ? ' ' + gx.cls : ''}" id="h-${r.id}" data-mat="${g.mat}" data-fill="${g.fill.join(',')}"${g.group ? ' data-rec="1"' : ''}${gx.until ? ` data-until="${gx.until}"` : ''}><span class="gt">${g.t}</span><span class="sr"> ${r.kind === 'trans' ? '전환 ' : ''}${esc(r.name)} — ${esc(r.sub)}</span></h2>`;
-    const gv = mv ? `<h3 class="gv" data-mat="${g.mat}" data-fill="${r.mv.fill.join(',')}" data-num="${mv[1]}" ${GPOS[r.id] || ''}>${mv[0]}<span class="sr"> ${esc(mv[2])}</span></h3>` : '';
+    const gv = mv ? `<h3 class="gv" data-mat="${g.mat}" data-fill="${r.mv.fill.join(',')}" data-num="${mv[1]}" data-mark="${esc(gvMark(mv))}" ${GPOS[r.id] || ''}>${mv[0]}<span class="sr"> ${esc(mv[2])} · ${esc(gvMark(mv))}</span></h3>` : '';
     return `<section class="sc pin ${r.kind} g${r.grp}${gcls}" id="${r.id}" style="--hd:${r.len[0]};--hm:${r.len[1]}" aria-labelledby="h-${r.id}">
 <div class="stage"><div class="gwrap">${gn}${gv}</div><div class="lay"></div></div>${bands(r)}</section>`;
   }

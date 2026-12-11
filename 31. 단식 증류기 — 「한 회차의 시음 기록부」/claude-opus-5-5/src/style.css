@@ -44,6 +44,13 @@ main { position: relative; z-index: 3; }
 .g4 .gn, .g4 .gv, .grpIV .gn { font-family: var(--sten); }
 .gx { font: 700 clamp(96px, 28vw, 520px)/1 var(--mono); left: 8vw; top: 20svh; }
 .gn .gt { display: inline-block; }
+/* 거대한 주 수치의 판정 표시: 값이 확정된 뒤에만, 숫자 밑에 작게 */
+.gv[data-mark]::after { content: attr(data-mark); position: absolute; right: 0; top: 100%; margin-top: 6px; padding: 1px 6px 2px; font: 400 12px/1.3 var(--mono); letter-spacing: 0; color: var(--paper); background: rgba(20, 16, 13, .8); white-space: normal; width: max-content; max-width: min(88vw, 440px); text-align: left; opacity: 0; pointer-events: none; }
+.gv.gvl[data-mark]::after { right: auto; left: 0; }
+.gv.gvu[data-mark]::after { top: auto; bottom: 100%; margin: 0 0 6px; }
+html:not(.rm) .gv.gvx[data-mark]::after { display: none; }
+.gv.gvd[data-mark]::after { opacity: var(--ga, 1); }
+html.rm .gv[data-mark]::after { position: static; display: block; margin: 6px 0 0; padding: 0; background: none; color: var(--chalk); opacity: 1; white-space: normal; }
 
 /* 수치 라벨: 술과 구리 곁의 DOM 글자(대비 4.5:1 이상) */
 .lab { display: inline-flex; flex-direction: column; gap: 1px; padding: 5px 8px 6px; font: 400 13px/1.3 var(--mono); font-variant-numeric: tabular-nums; max-width: 100%; }
@@ -114,6 +121,7 @@ main { position: relative; z-index: 3; }
 .band { position: absolute; left: max(3vw, env(safe-area-inset-left)); top: calc(var(--bt-d) * 1svh); width: min(28em, 46vw); max-height: 12svh; background: var(--paper); color: var(--ink); pointer-events: auto; padding: 5px 12px 7px; font-size: clamp(16px, 1.9svh, 18px); line-height: 1.42; }
 .bh { display: flex; justify-content: space-between; align-items: stretch; gap: 8px; font: 400 11px/1.3 var(--mono); color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; margin-bottom: 3px; }
 .bh .brass { border: 2px solid var(--cu-p); color: var(--cu-p); padding: 0 6px; font-weight: 700; flex: none; }
+.bh .mkh { font-size: 10px; color: var(--cu-p); }
 .line { margin: 0; }
 .line .src a { color: var(--cu-p); font-size: .7em; }
 .line.self { color: var(--cu-p); }

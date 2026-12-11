@@ -416,7 +416,7 @@
       const mv = $('[data-pint="4"]', sc.el); if (mv) mv.textContent = String(VN[3]);
       // 잔 밑 라벨: 글자 수와 남은 핵심어(받침의 못). 넷째 잔의 글자 수는 거대한 주 수치와 같은 값이라 다시 세지 않는다
       st.gl = [0, 1, 2, 3].map((i) => {
-        const l = addLab(sc, `<div class="s10gl"><span class="lab c"${i === 3 ? '' : ' data-num="counted"'}><b>${VN[i]}자</b></span><span class="lab c" data-num="counted"><b>못 ${VK[i]}</b></span></div>`,
+        const l = addLab(sc, `<div class="s10gl"><span class="lab c"${i === 3 ? '' : ' data-num="counted"'}><b>${VN[i]}자</b></span><span class="lab c" data-num="counted"><b>못 ${VK[i]}</b><small>페이지가 센 값</small></span></div>`,
           { vis: (p, s) => p >= PL[i] - 0.004 && scaleOK(s, p) });
         l.f = () => [-(l.w || 60) / 2, 8]; return l;
       });
