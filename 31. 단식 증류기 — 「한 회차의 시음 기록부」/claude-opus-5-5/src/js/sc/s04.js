@@ -180,6 +180,7 @@
   }
 
   SC['S-04'] = {
+    SG,
     init(sc) {
       const st = sc.st; st.more = false; st.mv = 0; st.mt = 0;
       // 거대한 기준 '1'(방울 하나 = 1토큰): 접사 동안만 응결로 맺힌다
@@ -280,12 +281,14 @@
       const lin = smr(0.665, 0.705, p);
       line(g, SG.x, SG.yb, -rIn(SG.yb) - WALL, SG.yb, pipe, 4); line(g, SG.x, SG.yt - 0.008, -rIn(SG.yt - 0.008) - WALL, SG.yt - 0.008, pipe, 4);
       rect(g, SG.x - SG.w / 2, SG.yt - 0.014, SG.w, SG.yb - SG.yt + 0.028, rgba('paper', 0.08)); srect(g, SG.x - SG.w / 2, SG.yt - 0.014, SG.w, SG.yb - SG.yt + 0.028, rgba('paper', 0.6), 1.5);
-      rect(g, SG.x - 0.004, SG.yt - 0.008, 0.008, SG.yb - SG.yt + 0.016, mix('paper', 'brass', 0.12));
+      // 종이 눈금: 전환 ㄱ에서는 위에서 아래로 펴지는 중이다(g.un), 이 잔에서는 다 펴져 있다
+      const un = g.un == null ? 1 : g.un, yU = SG.yt - 0.008 + (SG.yb - SG.yt + 0.016) * un;
+      if (un > 0) rect(g, SG.x - 0.004, SG.yt - 0.008, 0.008, (SG.yb - SG.yt + 0.016) * un, mix('paper', 'brass', 0.12));
       const yOf = (v) => lerp(SG.yb - (SG.yb - SG.yt) * (v <= 1 ? 0 : Math.log10(v) / Math.max(1, EMAX)), SG.yb - (SG.yb - SG.yt) * v / (V6 || 1), lin);
       if (V6) {
-        for (let e = 0; e <= EMAX; e++) { const y = yOf(Math.pow(10, e)); line(g, SG.x - 0.004, y, SG.x + 0.002, y, PAL.ink, 1.5); if (1 - lin > 0.05) wpow(g, e, SG.x - SG.w / 2 - 0.003, y + 0.002, 0.0062, F.mono, rgba('paper', 0.9 * (1 - lin)), 'right'); }
+        for (let e = 0; e <= EMAX; e++) { const y = yOf(Math.pow(10, e)); if (y > yU + 0.001) continue; line(g, SG.x - 0.004, y, SG.x + 0.002, y, PAL.ink, 1.5); if (1 - lin > 0.05) wpow(g, e, SG.x - SG.w / 2 - 0.003, y + 0.002, 0.0062, F.mono, rgba('paper', 0.9 * (1 - lin)), 'right'); }
         if (lin > 0) for (let i = 0; i <= 10; i++) { const y = SG.yb - (SG.yb - SG.yt) * i / 10; line(g, SG.x - 0.004, y, SG.x - 0.0005, y, rgba('ink', lin), 1); if (i % 5 === 0) wtext(g, i ? `${nf(V6 * i / 10 / 10000)}만` : '0', SG.x - SG.w / 2 - 0.003, y + 0.002, 0.0062, F.mono, rgba('paper', 0.9 * lin), 'right'); }
-      } else { wtext(g, '—', SG.x - SG.w / 2 - 0.003, (SG.yt + SG.yb) / 2, 0.012, F.mono, PAL.paper, 'right'); }
+      } else if (un >= 1) { wtext(g, '—', SG.x - SG.w / 2 - 0.003, (SG.yt + SG.yb) / 2, 0.012, F.mono, PAL.paper, 'right'); }
       // ④ 워시: 0.61-0.64에 더미가 녹아 충전선까지(문턱에서 12% 넘쳤다 가라앉음), 끓으면 7번만큼 수기로
       const N = nAt(p), melt = V6 ? smr(0.61, 0.64, p) : 0;
       const boil = smr(0.79, 0.84, p) + Math.max(0, g.th('receiver') - 1), out = V7 && V6 ? Math.min(V7, V6) * boil : 0;
@@ -293,7 +296,7 @@
       if (melt > 0) liquid(g, yL, boil > 0 ? mix('brass', 'ink', 0.2 + 0.35 * boil, 0.92) : mix('brass', 'paper', 0.18, 0.9));
       line(g, -rIn(CHARGE), CHARGE, rIn(CHARGE), CHARGE, rgba('brass', 0.9), 2);
       // 지금 든 양(눈금 위의 구리 선)
-      if (V6) { const y = yOf(Math.max(1, melt > 0 ? tokIn - out : N)); line(g, SG.x - SG.w / 2, y, SG.x + SG.w / 2, y, PAL.cu, 3); }
+      if (V6 && un >= 1) { const y = yOf(Math.max(1, melt > 0 ? tokIn - out : N)); line(g, SG.x - SG.w / 2, y, SG.x + SG.w / 2, y, PAL.cu, 3); }
       // ⑤ 더미(0.165-0.64): 꼭지에서 방울이 떨어져 쌓인다
       if (p >= 0.165 && melt < 1) {
         const hr = heapR(N);

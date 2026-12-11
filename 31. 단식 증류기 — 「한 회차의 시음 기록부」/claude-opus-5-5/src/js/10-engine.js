@@ -37,7 +37,22 @@ function makeScenes() {
     for (const t of sc.th) sc.thv[t.id] = 0;
     E.list.push(sc); E.byId[sc.id] = sc;
   });
+  // 이음매: 앞 핀 장면(sA)과 뒤 핀 장면(sB)
+  E.list.forEach((sc, i) => { const a = E.list[i - 1]; if (sc.pin && a && a.pin) { sc.sA = a; a.sB = sc; } });
   for (const sc of E.list) { try { sc.def.init && sc.def.init(sc); } catch (e) { console.error(sc.id, e); } }
+}
+
+// 이음매: 뒤 장면은 핀에 들 때까지 감춘다(hid). 뒤 장면이 핀에 든 뒤의 앞 장면(cov)은 그림을 뒤 장면에 넘기고
+// 글자와 거대한 숫자만 제 무대와 함께 밀려 나간다. 앞 장면 p=1과 뒤 장면 p=0이 같은 그림이라 이음이 보이지 않는다
+function seamSync(y) {
+  let ch = false;
+  for (const sc of E.list) {
+    if (!sc.sA && !sc.sB) continue;
+    const hid = !E.rm && !!sc.sA && sc.top - y > 0.5, cov = !E.rm && !!sc.sB && sc.sB.top - y < -0.5;
+    if (hid !== !!sc.hid) { sc.hid = hid; sc.el.classList.toggle('hid', hid); ch = true; }
+    if (cov !== !!sc.cov) { sc.cov = cov; ch = true; }
+  }
+  if (ch) E.force = true;
 }
 
 // 카메라(장면 표의 키프레임, 모바일 키프레임, 장면이 정한 덮어쓰기)
@@ -76,7 +91,7 @@ function stepScene(sc, dt, H) {
   const rTop = sc.top - E.y;
   let p;
   if (sc.pin && !E.rm) { p = clamp(-rTop / (sc.h - H)); sc.sTop = Math.min(Math.max(rTop, 0), rTop + sc.h - sc.hs); }
-  else { p = clamp((H - rTop) / (H + sc.h)); p = Math.min(p / 0.75, 1); sc.sTop = rTop; }
+  else { const span = Math.min(0.75 * (H + sc.h), H - (sc.top - Math.max(0, E.docH - H))); p = clamp((H - rTop) / Math.max(1, span)); sc.sTop = rTop; }
   sc.rTop = rTop; sc.pT = p;
   for (const L of LAY) {
     let c = sc.pL[L];
@@ -157,7 +172,7 @@ function drawLayer(L) {
     ctx.beginPath(); ctx.rect(0, Math.max(top, 0), E.W, Math.min(top + h, E.CH) - Math.max(top, 0)); ctx.clip();
     try {
       const g = mkG(sc, L, ctx);
-      if (sc.def[L]) sc.def[L](g, g.p, sc);
+      if (sc.def[L] && !sc.cov) sc.def[L](g, g.p, sc);
       if (L === 'near') { drawGiants(sc, ctx); drawFrame(sc, ctx); }
     } catch (e) { if (!sc.err) { sc.err = 1; console.error(sc.id, L, e); } }
     ctx.restore();
@@ -248,9 +263,10 @@ function loop(now) {
   // 계산
   let sig = '', best = null, bestA = 0;
   for (const sc of E.act) stepScene(sc, dt, H);
+  seamSync(y);
   for (const sc of E.act) {
     const h = sc.pin ? sc.hs : sc.h, top = sc.sTop;
-    const vis = top < E.CH && top + h > 0;
+    const vis = !sc.hid && top < E.CH && top + h > 0;
     if (vis) { E.vis.add(sc); sig += sc.id + (top | 0) + ';'; const a = Math.min(top + h, H) - Math.max(top, 0); if (a > bestA) { bestA = a; best = sc; } }
     else E.vis.delete(sc);
   }

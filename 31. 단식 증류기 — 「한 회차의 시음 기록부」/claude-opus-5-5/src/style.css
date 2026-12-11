@@ -25,8 +25,11 @@ a { color: inherit; }
 main { position: relative; z-index: 3; }
 
 /* 장면 상자: 높이는 장면 표의 svh */
-.sc { position: relative; height: calc(var(--hd) * 1svh); }
-@media (max-width: 720px) { .sc { height: calc(var(--hm) * 1svh); } main { padding-bottom: calc(var(--row) + 52px + var(--sb)); } }
+.sc { position: relative; height: calc((var(--hd) + var(--ex, 0)) * 1svh); }
+@media (max-width: 720px) { .sc { height: calc((var(--hm) + var(--ex, 0)) * 1svh); } main { padding-bottom: calc(var(--row) + 52px + var(--sb)); } }
+/* 이음매: 뒤 장면은 앞 장면의 마지막 화면 높이와 겹치고, 핀에 들기 전과 앞 장면이 밀려 나가는 동안은 그리지 않는다 */
+html:not(.rm) .sc.seam { margin-top: -100svh; }
+html:not(.rm) .sc.hid > .stage, html:not(.rm) .sc.hid > .stage * { visibility: hidden !important; }
 .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; will-change: transform; }
 .flow .stage { position: absolute; inset: 0; height: auto; will-change: auto; }
 .lay, .gwrap { position: absolute; inset: 0; pointer-events: none; }

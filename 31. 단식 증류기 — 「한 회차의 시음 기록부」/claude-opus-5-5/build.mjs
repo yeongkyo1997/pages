@@ -128,14 +128,21 @@ function bands(r) {
 const GPOS = { 'S-10': 'style="top:3svh" data-fitw="0.3"', 'S-11': 'style="top:3svh" data-fitw="0.36"', 'S-01': 'style="right:auto;left:4vw;top:auto;bottom:16svh"', 'S-04': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.3"', 'S-05': 'style="top:40svh" data-fitw="0.3"', 'S-06': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.26"', 'S-07': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.22"', 'S-08': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.36"', 'S-09': 'style="top:3svh" data-fitw="0.3"', 'S-16': 'style="top:46svh"' };
 // 거대한 숫자 III은 덮개 유리 한가운데에 새기고, IV는 마구리 한가운데에 칠한다(유리·통과 함께 움직이는 것은 장면의 gnXf)
 const GNX = { 'T-2': { cls: 'ctr' }, 'T-3': { cls: 'ctr' } };
-function sectionHtml(r) {
+// 이음매: 핀 장면 바로 뒤의 핀 장면(배관 없이 맞붙은 곳). 앞 장면의 p=1 화면과 뒤 장면의 p=0 화면이 같은 그림이라
+// 두 무대가 미끄러지며 갈리는 화면 높이 하나를 없애고(뒤 장면을 100svh 겹침) 그만큼을 전환의 핀 길이에 더해 문서 길이를 지킨다
+const isPin = (x) => !!x && (x.kind === 'glass' || x.kind === 'trans');
+const seamOf = (i) => isPin(table[i]) && isPin(table[i - 1]);
+table.forEach((r, i) => { if (seamOf(i) && r.kind !== 'trans' && table[i - 1].kind !== 'trans') fail.push(`${r.id}: 전환 없는 이음매`); });
+const extOf = (i) => table[i].kind === 'trans' ? 100 * ((seamOf(i) ? 1 : 0) + (seamOf(i + 1) ? 1 : 0)) : 0;
+function sectionHtml(r, i) {
   if (r.kind === 'glass' || r.kind === 'trans') {
     const g = r.gn, mv = r.mv ? MV[r.mv.key]() : null;
     const gcls = r.kind === 'trans' ? ` grp${g.t}` : '';
     const gx = GNX[r.id] || {};
     const gn = `<h2 class="gn${gx.cls ? ' ' + gx.cls : ''}" id="h-${r.id}" data-mat="${g.mat}" data-fill="${g.fill.join(',')}"${g.group ? ' data-rec="1"' : ''}${gx.until ? ` data-until="${gx.until}"` : ''}><span class="gt">${g.t}</span><span class="sr"> ${r.kind === 'trans' ? '전환 ' : ''}${esc(r.name)} — ${esc(r.sub)}</span></h2>`;
     const gv = mv ? `<h3 class="gv" data-mat="${g.mat}" data-fill="${r.mv.fill.join(',')}" data-num="${mv[1]}" data-mark="${esc(gvMark(mv))}" ${GPOS[r.id] || ''}>${mv[0]}<span class="sr"> ${esc(mv[2])} · ${esc(gvMark(mv))}</span></h3>` : '';
-    return `<section class="sc pin ${r.kind} g${r.grp}${gcls}" id="${r.id}" style="--hd:${r.len[0]};--hm:${r.len[1]}" aria-labelledby="h-${r.id}">
+    const ex = extOf(i), seam = seamOf(i) ? ' seam' : '';
+    return `<section class="sc pin ${r.kind} g${r.grp}${gcls}${seam}" id="${r.id}" style="--hd:${r.len[0]};--hm:${r.len[1]}${ex ? `;--ex:${ex}` : ''}" aria-labelledby="h-${r.id}">
 <div class="stage"><div class="gwrap">${gn}${gv}</div><div class="lay"></div></div>${bands(r)}</section>`;
   }
   if (r.kind === 'pipe') return `<section class="sc flow pipe" id="${r.id}" style="--hd:${r.len[0]};--hm:${r.len[1]}" aria-label="배관 구간: ${r.prev}에서 ${r.next}로"><div class="stage"><div class="lay"></div></div></section>`;

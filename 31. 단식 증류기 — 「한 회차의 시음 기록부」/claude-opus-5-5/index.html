@@ -36,8 +36,11 @@ a { color: inherit; }
 main { position: relative; z-index: 3; }
 
 /* 장면 상자: 높이는 장면 표의 svh */
-.sc { position: relative; height: calc(var(--hd) * 1svh); }
-@media (max-width: 720px) { .sc { height: calc(var(--hm) * 1svh); } main { padding-bottom: calc(var(--row) + 52px + var(--sb)); } }
+.sc { position: relative; height: calc((var(--hd) + var(--ex, 0)) * 1svh); }
+@media (max-width: 720px) { .sc { height: calc((var(--hm) + var(--ex, 0)) * 1svh); } main { padding-bottom: calc(var(--row) + 52px + var(--sb)); } }
+/* 이음매: 뒤 장면은 앞 장면의 마지막 화면 높이와 겹치고, 핀에 들기 전과 앞 장면이 밀려 나가는 동안은 그리지 않는다 */
+html:not(.rm) .sc.seam { margin-top: -100svh; }
+html:not(.rm) .sc.hid > .stage, html:not(.rm) .sc.hid > .stage * { visibility: hidden !important; }
 .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; will-change: transform; }
 .flow .stage { position: absolute; inset: 0; height: auto; will-change: auto; }
 .lay, .gwrap { position: absolute; inset: 0; pointer-events: none; }
@@ -418,9 +421,9 @@ html.rm .hot.s16t { display: none; }
 <section class="sc flow pipe" id="P-02" style="--hd:70;--hm:80" aria-label="배관 구간: S-02에서 S-03로"><div class="stage"><div class="lay"></div></div></section>
 <section class="sc pin glass g1" id="S-03" style="--hd:360;--hm:290" aria-labelledby="h-S-03">
 <div class="stage"><div class="gwrap"><h2 class="gn" id="h-S-03" data-mat="dew" data-fill="0,0.18"><span class="gt">03</span><span class="sr"> 검정 실린더 — 자기 제원</span></h2><h3 class="gv" data-mat="dew" data-fill="0.82,0.92" data-num="log" data-mark="회차 기록 · 계량 장부" ><small>찬 병</small><b>28</b><small>/ 28</small><span class="sr"> 계량 장부 · 회차 기록 · 계량 장부</span></h3></div><div class="lay"></div></div><div class="bands"><div class="band" style="--bt-d:148.8;--bt-m:126.7"><div class="bh"><span class="deco" data-t="deco">검정실 작업대 · <span class="len" data-num="counted">360</span>svh · 거리1–5 · 접사 1회<small class="src mkh"> · 페이지가 센 값</small></span><span class="brass" aria-hidden="true">S-03</span></div><p class="line self" data-t="body"><span class="mk-self"><svg class="tulip" viewBox="0 0 10 14" aria-hidden="true"><path d="M2 1c-1 3-1 5 1 7 1 1 1 2 1 3v1H2.5v1h5v-1H6v-1c0-1 0-2 1-3 2-2 2-4 1-7z" fill="none" stroke="currentColor" stroke-width="1"/></svg><span class="sr">「자가 품평」 </span></span>스물여덟 칸을 모두 떠서 문서로 채웠습니다. 띄워 읽기 전에는 한 병도 따르지 않았습니다.</p></div></div></section>
-<section class="sc pin trans g2 grpII" id="T-1" style="--hd:240;--hm:190" aria-labelledby="h-T-1">
+<section class="sc pin trans g2 grpII seam" id="T-1" style="--hd:240;--hm:190;--ex:200" aria-labelledby="h-T-1">
 <div class="stage"><div class="gwrap"><h2 class="gn" id="h-T-1" data-mat="dew" data-fill="0.35,0.55" data-rec="1"><span class="gt">II</span><span class="sr"> 전환 맨홀 문 — 묶음 I에서 II로</span></h2></div><div class="lay"></div></div></section>
-<section class="sc pin glass g2" id="S-04" style="--hd:440;--hm:340" aria-labelledby="h-S-04">
+<section class="sc pin glass g2 seam" id="S-04" style="--hd:440;--hm:340" aria-labelledby="h-S-04">
 <div class="stage"><div class="gwrap"><h2 class="gn" id="h-S-04" data-mat="dew" data-fill="0,0.1"><span class="gt">04</span><span class="sr"> 워시 차저 — 수치 절정 세트피스</span></h2><h3 class="gv" data-mat="dew" data-fill="0.56,0.64" data-num="verified" data-mark="「검정 도수」 6번 · 근거 1·6 · 2026-12-11 열람" style="right:auto;left:3vw;top:3svh" data-fitw="0.3"><b>100만</b><small>토큰</small><span class="sr"> 6번 충전량 · 「검정 도수」 6번 · 근거 1·6 · 2026-12-11 열람</span></h3></div><div class="lay"></div></div><div class="bands"><div class="band" style="--bt-d:97.0;--bt-m:88.0"><div class="bh"><span class="deco" data-t="deco">워시 스틸 충전구 · <span class="len" data-num="counted">440</span>svh · 거리1–5 · 접사 1회<small class="src mkh"> · 페이지가 센 값</small></span><span class="brass" aria-hidden="true">S-04</span></div><p class="line self" data-t="body"><span class="mk-self"><svg class="tulip" viewBox="0 0 10 14" aria-hidden="true"><path d="M2 1c-1 3-1 5 1 7 1 1 1 2 1 3v1H2.5v1h5v-1H6v-1c0-1 0-2 1-3 2-2 2-4 1-7z" fill="none" stroke="currentColor" stroke-width="1"/></svg><span class="sr">「자가 품평」 </span></span>긴 글을 솥 가득 받아도 수기로는 짧은 술만 냅니다.</p></div><div class="band" style="--bt-d:307.8;--bt-m:236.8"><p class="line self" data-t="body">솥에 든 줄마다 쥐는 힘이 같은지는 제가 재 볼 수 없어, 긴 글의 가운데가 흐리게 지나갈 수 있습니다.</p></div></div></section>
 <section class="sc flow pipe" id="P-04" style="--hd:70;--hm:80" aria-label="배관 구간: S-04에서 S-05로"><div class="stage"><div class="lay"></div></div></section>
 <section class="sc pin glass g2" id="S-05" style="--hd:300;--hm:240" aria-labelledby="h-S-05">
@@ -428,9 +431,9 @@ html.rm .hot.s16t { display: none; }
 <section class="sc flow pipe" id="P-05" style="--hd:70;--hm:80" aria-label="배관 구간: S-05에서 S-06로"><div class="stage"><div class="lay"></div></div></section>
 <section class="sc pin glass g2" id="S-06" style="--hd:280;--hm:220" aria-labelledby="h-S-06">
 <div class="stage"><div class="gwrap"><h2 class="gn" id="h-S-06" data-mat="dew" data-fill="0,0.2"><span class="gt">06</span><span class="sr"> 구리 접촉 — 빼는 일의 값</span></h2><h3 class="gv" data-mat="dew" data-fill="0.8,0.9" data-num="verified" data-mark="「검정 도수」 8번 · 근거 1·4 · 2026-12-11 열람" style="right:auto;left:3vw;top:3svh" data-fitw="0.26"><b>4</b><small>USD</small><span class="sr"> 8번 원료값 · 「검정 도수」 8번 · 근거 1·4 · 2026-12-11 열람</span></h3></div><div class="lay"></div></div><div class="bands"><div class="band" style="--bt-d:117.0;--bt-m:100.0"><div class="bh"><span class="deco" data-t="deco">백조목 안쪽 · <span class="len" data-num="counted">280</span>svh · 거리1–5 · 접사 1회<small class="src mkh"> · 페이지가 센 값</small></span><span class="brass" aria-hidden="true">S-06</span></div><p class="line self" data-t="body"><span class="mk-self"><svg class="tulip" viewBox="0 0 10 14" aria-hidden="true"><path d="M2 1c-1 3-1 5 1 7 1 1 1 2 1 3v1H2.5v1h5v-1H6v-1c0-1 0-2 1-3 2-2 2-4 1-7z" fill="none" stroke="currentColor" stroke-width="1"/></svg><span class="sr">「자가 품평」 </span></span>빈말을 걸러 낼수록 맑아지지만, 그 사람만의 어조도 구리벽에 함께 앉습니다.</p></div></div></section>
-<section class="sc pin trans g3 grpIII" id="T-2" style="--hd:240;--hm:190" aria-labelledby="h-T-2">
+<section class="sc pin trans g3 grpIII seam" id="T-2" style="--hd:240;--hm:190;--ex:200" aria-labelledby="h-T-2">
 <div class="stage"><div class="gwrap"><h2 class="gn ctr" id="h-T-2" data-mat="etch" data-fill="0.38,0.55" data-rec="1"><span class="gt">III</span><span class="sr"> 전환 세이프 덮개 — 묶음 II에서 III으로</span></h2></div><div class="lay"></div></div></section>
-<section class="sc pin glass g3" id="S-07" style="--hd:580;--hm:460" aria-labelledby="h-S-07">
+<section class="sc pin glass g3 seam" id="S-07" style="--hd:580;--hm:460" aria-labelledby="h-S-07">
 <div class="stage"><div class="gwrap"><h2 class="gn" id="h-S-07" data-mat="dew" data-fill="0,0.1"><span class="gt">07</span><span class="sr"> 스피릿 세이프 — 중반 절정 세트피스</span></h2><h3 class="gv" data-mat="dew" data-fill="0.78,0.84" data-num="counted" data-mark="페이지가 센 값 · 본류 수율" style="right:auto;left:3vw;top:3svh" data-fitw="0.22"><b data-yield="1">—</b><small>%</small><span class="sr"> 본류 수율 · 페이지가 센 값 · 본류 수율</span></h3></div><div class="lay"></div></div><div class="bands"><div class="band" style="--bt-d:101.4;--bt-m:92.8"><div class="bh"><span class="deco" data-t="deco">세이프 회전 주둥이 · <span class="len" data-num="counted">580</span>svh · 거리1–5 · 접사 1회<small class="src mkh"> · 페이지가 센 값</small></span><span class="brass" aria-hidden="true">S-07</span></div><p class="line self" data-t="body"><span class="mk-self"><svg class="tulip" viewBox="0 0 10 14" aria-hidden="true"><path d="M2 1c-1 3-1 5 1 7 1 1 1 2 1 3v1H2.5v1h5v-1H6v-1c0-1 0-2 1-3 2-2 2-4 1-7z" fill="none" stroke="currentColor" stroke-width="1"/></svg><span class="sr">「자가 품평」 </span></span>본류와 후류를 가르는 선은 제가 긋습니다.</p></div><div class="band" style="--bt-d:351.0;--bt-m:280.0"><p class="line self" data-t="body">그 선 밖으로 흘려보낸 줄 가운데 당신이 쓸 줄이 있을 수 있으니, 남길 줄을 알려 주시면 다시 긋습니다.</p></div></div></section>
 <section class="sc flow pipe" id="P-07" style="--hd:70;--hm:80" aria-label="배관 구간: S-07에서 S-08로"><div class="stage"><div class="lay"></div></div></section>
 <section class="sc pin glass g3" id="S-08" style="--hd:320;--hm:260" aria-labelledby="h-S-08">
@@ -444,9 +447,9 @@ html.rm .hot.s16t { display: none; }
 <section class="sc flow pipe" id="P-10" style="--hd:70;--hm:80" aria-label="배관 구간: S-10에서 S-11로"><div class="stage"><div class="lay"></div></div></section>
 <section class="sc pin glass g3" id="S-11" style="--hd:300;--hm:240" aria-labelledby="h-S-11">
 <div class="stage"><div class="gwrap"><h2 class="gn" id="h-S-11" data-mat="dew" data-fill="0,0.1"><span class="gt">11</span><span class="sr"> 공비점 — 더 줄일 수 없는 자리</span></h2><h3 class="gv" data-mat="dew" data-fill="0.8,0.9" data-num="verified" data-mark="「검정 도수」 22번 · 근거 1 · 2026-12-11 열람" style="top:3svh" data-fitw="0.36"><b>2.5</b><small>글자 / 토큰</small><span class="sr"> 22번 방울당 글자 · 「검정 도수」 22번 · 근거 1 · 2026-12-11 열람</span></h3></div><div class="lay"></div></div><div class="bands"><div class="band" style="--bt-d:123.0;--bt-m:99.0"><div class="bh"><span class="deco" data-t="deco">정류탑 점검 유리 · <span class="len" data-num="counted">300</span>svh · 거리1–5 · 접사 2회<small class="src mkh"> · 페이지가 센 값</small></span><span class="brass" aria-hidden="true">S-11</span></div><p class="line self" data-t="body"><span class="mk-self"><svg class="tulip" viewBox="0 0 10 14" aria-hidden="true"><path d="M2 1c-1 3-1 5 1 7 1 1 1 2 1 3v1H2.5v1h5v-1H6v-1c0-1 0-2 1-3 2-2 2-4 1-7z" fill="none" stroke="currentColor" stroke-width="1"/></svg><span class="sr">「자가 품평」 </span></span>이 아래로 더 졸이면 조건이 증발해, 남은 문장이 원문에 없던 주장을 합니다.</p></div></div></section>
-<section class="sc pin trans g4 grpIV" id="T-3" style="--hd:240;--hm:190" aria-labelledby="h-T-3">
+<section class="sc pin trans g4 grpIV seam" id="T-3" style="--hd:240;--hm:190;--ex:200" aria-labelledby="h-T-3">
 <div class="stage"><div class="gwrap"><h2 class="gn ctr" id="h-T-3" data-mat="stencil" data-fill="0.42,0.57" data-rec="1"><span class="gt">IV</span><span class="sr"> 전환 통 굴리기 — 묶음 III에서 IV로</span></h2></div><div class="lay"></div></div></section>
-<section class="sc pin glass g4" id="S-12" style="--hd:280;--hm:220" aria-labelledby="h-S-12">
+<section class="sc pin glass g4 seam" id="S-12" style="--hd:280;--hm:220" aria-labelledby="h-S-12">
 <div class="stage"><div class="gwrap"><h2 class="gn" id="h-S-12" data-mat="stencil" data-fill="0,0.2"><span class="gt">12</span><span class="sr"> 물 타기 — 다시 늘리면</span></h2><h3 class="gv" data-mat="stencil" data-fill="0.6,0.72" data-num="derived" data-mark="파생 · 9번 ÷ 8번" ><b>5</b><small>배</small><span class="sr"> 9번 ÷ 8번 · 파생 · 9번 ÷ 8번</span></h3></div><div class="lay"></div></div><div class="bands"><div class="band" style="--bt-d:117.0;--bt-m:100.0"><div class="bh"><span class="deco" data-t="deco">충전실 희석 실린더 · <span class="len" data-num="counted">280</span>svh · 거리1–5 · 접사 1회<small class="src mkh"> · 페이지가 센 값</small></span><span class="brass" aria-hidden="true">S-12</span></div><p class="line self" data-t="body"><span class="mk-self"><svg class="tulip" viewBox="0 0 10 14" aria-hidden="true"><path d="M2 1c-1 3-1 5 1 7 1 1 1 2 1 3v1H2.5v1h5v-1H6v-1c0-1 0-2 1-3 2-2 2-4 1-7z" fill="none" stroke="currentColor" stroke-width="1"/></svg><span class="sr">「자가 품평」 </span></span>짧은 글을 도로 늘리면 빈자리를 제 문장이 채웁니다. 원문을 되살린 것이 아닙니다.</p></div></div></section>
 <section class="sc flow pipe" id="P-12" style="--hd:70;--hm:80" aria-label="배관 구간: S-12에서 S-13로"><div class="stage"><div class="lay"></div></div></section>
 <section class="sc pin glass g4" id="S-13" style="--hd:300;--hm:240" aria-labelledby="h-S-13">
@@ -646,7 +649,22 @@ function makeScenes() {
     for (const t of sc.th) sc.thv[t.id] = 0;
     E.list.push(sc); E.byId[sc.id] = sc;
   });
+  // 이음매: 앞 핀 장면(sA)과 뒤 핀 장면(sB)
+  E.list.forEach((sc, i) => { const a = E.list[i - 1]; if (sc.pin && a && a.pin) { sc.sA = a; a.sB = sc; } });
   for (const sc of E.list) { try { sc.def.init && sc.def.init(sc); } catch (e) { console.error(sc.id, e); } }
+}
+
+// 이음매: 뒤 장면은 핀에 들 때까지 감춘다(hid). 뒤 장면이 핀에 든 뒤의 앞 장면(cov)은 그림을 뒤 장면에 넘기고
+// 글자와 거대한 숫자만 제 무대와 함께 밀려 나간다. 앞 장면 p=1과 뒤 장면 p=0이 같은 그림이라 이음이 보이지 않는다
+function seamSync(y) {
+  let ch = false;
+  for (const sc of E.list) {
+    if (!sc.sA && !sc.sB) continue;
+    const hid = !E.rm && !!sc.sA && sc.top - y > 0.5, cov = !E.rm && !!sc.sB && sc.sB.top - y < -0.5;
+    if (hid !== !!sc.hid) { sc.hid = hid; sc.el.classList.toggle('hid', hid); ch = true; }
+    if (cov !== !!sc.cov) { sc.cov = cov; ch = true; }
+  }
+  if (ch) E.force = true;
 }
 
 // 카메라(장면 표의 키프레임, 모바일 키프레임, 장면이 정한 덮어쓰기)
@@ -685,7 +703,7 @@ function stepScene(sc, dt, H) {
   const rTop = sc.top - E.y;
   let p;
   if (sc.pin && !E.rm) { p = clamp(-rTop / (sc.h - H)); sc.sTop = Math.min(Math.max(rTop, 0), rTop + sc.h - sc.hs); }
-  else { p = clamp((H - rTop) / (H + sc.h)); p = Math.min(p / 0.75, 1); sc.sTop = rTop; }
+  else { const span = Math.min(0.75 * (H + sc.h), H - (sc.top - Math.max(0, E.docH - H))); p = clamp((H - rTop) / Math.max(1, span)); sc.sTop = rTop; }
   sc.rTop = rTop; sc.pT = p;
   for (const L of LAY) {
     let c = sc.pL[L];
@@ -766,7 +784,7 @@ function drawLayer(L) {
     ctx.beginPath(); ctx.rect(0, Math.max(top, 0), E.W, Math.min(top + h, E.CH) - Math.max(top, 0)); ctx.clip();
     try {
       const g = mkG(sc, L, ctx);
-      if (sc.def[L]) sc.def[L](g, g.p, sc);
+      if (sc.def[L] && !sc.cov) sc.def[L](g, g.p, sc);
       if (L === 'near') { drawGiants(sc, ctx); drawFrame(sc, ctx); }
     } catch (e) { if (!sc.err) { sc.err = 1; console.error(sc.id, L, e); } }
     ctx.restore();
@@ -857,9 +875,10 @@ function loop(now) {
   // 계산
   let sig = '', best = null, bestA = 0;
   for (const sc of E.act) stepScene(sc, dt, H);
+  seamSync(y);
   for (const sc of E.act) {
     const h = sc.pin ? sc.hs : sc.h, top = sc.sTop;
-    const vis = top < E.CH && top + h > 0;
+    const vis = !sc.hid && top < E.CH && top + h > 0;
     if (vis) { E.vis.add(sc); sig += sc.id + (top | 0) + ';'; const a = Math.min(top + h, H) - Math.max(top, 0); if (a > bestA) { bestA = a; best = sc; } }
     else E.vis.delete(sc);
   }
@@ -1490,6 +1509,11 @@ function drawGiants(sc, ctx) {
         const gr = c.createLinearGradient(wx, wy, wx + 1.1, wy + 0.9);
         gr.addColorStop(0, rgba('paper', 0.10 * lt)); gr.addColorStop(clamp(lt * 0.9), rgba('paper', 0.05 * lt)); gr.addColorStop(Math.min(1, lt * 0.9 + 0.08), 'rgba(0,0,0,0)');
         c.fillStyle = gr; c.fillRect(-1.2, -0.6, 2.4, 1.2);
+        // 창빛이 뒷벽에 떨어진 면: 창에서 오른쪽 아래로 기운 세 칸(창살 그림자 둘 사이). 워시 스틸 뒤 벽은 밝고 웜 텁 쪽 벽은 어둡다
+        const y0 = -0.22, y1 = 0.37, sk = 0.3, x0 = -0.37, w = 0.2, m = 0.007;
+        const quad = (a, b, al) => { c.beginPath(); c.moveTo(a, y0); c.lineTo(b, y0); c.lineTo(b + sk, y1); c.lineTo(a + sk, y1); c.closePath(); c.fillStyle = rgba('paper', al); c.fill(); };
+        quad(x0 - 0.014, x0 + w + 0.014, 0.03 * lt);
+        for (let i = 0; i < 3; i++) quad(x0 + w * i / 3 + (i ? m : 0), x0 + w * (i + 1) / 3 - (i < 2 ? m : 0), 0.075 * lt);
       }
     },
     mid(g, p, sc) {
@@ -1531,7 +1555,9 @@ function drawGiants(sc, ctx) {
       }
       // 웜 텁(찬물)과 코일: 첫 출고 뒤 지난 날수만큼 감긴다
       c.fillStyle = mix('ink', 'soot', 0.2); c.fillRect(TUB.x, TUB.y, TUB.w, TUB.h);
-      c.fillStyle = rgba('paper', 0.05); c.fillRect(TUB.x + 0.006, TUB.y + 0.02, TUB.w - 0.012, TUB.h - 0.026);
+      { const wg = c.createLinearGradient(0, TUB.y + 0.02, 0, TUB.y + TUB.h); wg.addColorStop(0, rgba('paper', 0.26)); wg.addColorStop(1, rgba('paper', 0.11));
+        c.fillStyle = wg; c.fillRect(TUB.x + 0.006, TUB.y + 0.02, TUB.w - 0.012, TUB.h - 0.026);
+        line(g, TUB.x + 0.006, TUB.y + 0.02, TUB.x + TUB.w - 0.006, TUB.y + 0.02, rgba('paper', 0.6), 1.5); }   // 찬물과 수면
       c.strokeStyle = rgba('cu', 0.55); lw(g, 2); c.strokeRect(TUB.x, TUB.y, TUB.w, TUB.h);
       for (let i = 1; i < 4; i++) line(g, TUB.x, TUB.y + TUB.h * i / 4, TUB.x + TUB.w, TUB.y + TUB.h * i / 4, rgba('ink', 0.9), 3);
       if (turns > 0) {
@@ -1590,13 +1616,20 @@ function drawGiants(sc, ctx) {
       c.strokeStyle = mix('brass', 'soot', 0.55); lw(g, 4); c.strokeRect(bx - 0.0425, by - 0.035, 0.085, 0.07);
       rect(g, bx - 0.045, by + 0.037, 0.09, 0.004, mix('brass', 'soot', 0.55));
       // 새벽 전: 창빛이 닿기 전의 방은 그을음 속에 잠겨 있다(접사 동안은 열빛이 비춘다)
-      const dark = 0.93 * (1 - lt) * (1 - smr(20, 60, g.s));
-      if (dark > 0.01) { c.save(); g.screen(); c.fillStyle = rgba('soot', dark); c.fillRect(0, 0, g.W, g.H); c.restore(); g.world(); }
+      const dark = 0.93 * (1 - smr(20, 60, g.s));
+      if (dark > 0.01 && lt < 1) {
+        c.save(); g.screen();
+        const D = Math.hypot(g.W, g.H), ux = g.W / D, uy = g.H / D, sf = 0.3, e = lt * (1 + sf) * D;   // 창 쪽 모서리에서 대각선으로
+        const gr = c.createLinearGradient(ux * (e - sf * D), uy * (e - sf * D), ux * e, uy * e);
+        gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, rgba('soot', dark));
+        c.fillStyle = gr; c.fillRect(0, 0, g.W, g.H); c.restore(); g.world();
+      }
     },
     near(g, p) {
       const c = g.c;
       // 첫 화면: 아래 가장자리부터 달아오른 구리빛이 면으로 덮여 올라온다
-      if (p < 0.13) { wipe(g, 'up', smr(0.0, 0.1, p) * 0.55, rgba('cu', 0.35), 0.35); }
+      const cov = smr(0, 0.11, p) * (1 - smr(0.22, 0.33, p));
+      if (cov > 0) wipe(g, 'up', cov, rgba('cu', 0.35 * (1 - 0.7 * smr(20, 60, g.s))), 0.35);
       // 앞 유리의 물방울(세이프 거리에서만)
       if (p > 0.66 && p < 0.92) {
         const r = rng(11); c.save(); g.screen();
@@ -2137,6 +2170,7 @@ function drawGiants(sc, ctx) {
   }
 
   SC['S-04'] = {
+    SG,
     init(sc) {
       const st = sc.st; st.more = false; st.mv = 0; st.mt = 0;
       // 거대한 기준 '1'(방울 하나 = 1토큰): 접사 동안만 응결로 맺힌다
@@ -2237,12 +2271,14 @@ function drawGiants(sc, ctx) {
       const lin = smr(0.665, 0.705, p);
       line(g, SG.x, SG.yb, -rIn(SG.yb) - WALL, SG.yb, pipe, 4); line(g, SG.x, SG.yt - 0.008, -rIn(SG.yt - 0.008) - WALL, SG.yt - 0.008, pipe, 4);
       rect(g, SG.x - SG.w / 2, SG.yt - 0.014, SG.w, SG.yb - SG.yt + 0.028, rgba('paper', 0.08)); srect(g, SG.x - SG.w / 2, SG.yt - 0.014, SG.w, SG.yb - SG.yt + 0.028, rgba('paper', 0.6), 1.5);
-      rect(g, SG.x - 0.004, SG.yt - 0.008, 0.008, SG.yb - SG.yt + 0.016, mix('paper', 'brass', 0.12));
+      // 종이 눈금: 전환 ㄱ에서는 위에서 아래로 펴지는 중이다(g.un), 이 잔에서는 다 펴져 있다
+      const un = g.un == null ? 1 : g.un, yU = SG.yt - 0.008 + (SG.yb - SG.yt + 0.016) * un;
+      if (un > 0) rect(g, SG.x - 0.004, SG.yt - 0.008, 0.008, (SG.yb - SG.yt + 0.016) * un, mix('paper', 'brass', 0.12));
       const yOf = (v) => lerp(SG.yb - (SG.yb - SG.yt) * (v <= 1 ? 0 : Math.log10(v) / Math.max(1, EMAX)), SG.yb - (SG.yb - SG.yt) * v / (V6 || 1), lin);
       if (V6) {
-        for (let e = 0; e <= EMAX; e++) { const y = yOf(Math.pow(10, e)); line(g, SG.x - 0.004, y, SG.x + 0.002, y, PAL.ink, 1.5); if (1 - lin > 0.05) wpow(g, e, SG.x - SG.w / 2 - 0.003, y + 0.002, 0.0062, F.mono, rgba('paper', 0.9 * (1 - lin)), 'right'); }
+        for (let e = 0; e <= EMAX; e++) { const y = yOf(Math.pow(10, e)); if (y > yU + 0.001) continue; line(g, SG.x - 0.004, y, SG.x + 0.002, y, PAL.ink, 1.5); if (1 - lin > 0.05) wpow(g, e, SG.x - SG.w / 2 - 0.003, y + 0.002, 0.0062, F.mono, rgba('paper', 0.9 * (1 - lin)), 'right'); }
         if (lin > 0) for (let i = 0; i <= 10; i++) { const y = SG.yb - (SG.yb - SG.yt) * i / 10; line(g, SG.x - 0.004, y, SG.x - 0.0005, y, rgba('ink', lin), 1); if (i % 5 === 0) wtext(g, i ? `${nf(V6 * i / 10 / 10000)}만` : '0', SG.x - SG.w / 2 - 0.003, y + 0.002, 0.0062, F.mono, rgba('paper', 0.9 * lin), 'right'); }
-      } else { wtext(g, '—', SG.x - SG.w / 2 - 0.003, (SG.yt + SG.yb) / 2, 0.012, F.mono, PAL.paper, 'right'); }
+      } else if (un >= 1) { wtext(g, '—', SG.x - SG.w / 2 - 0.003, (SG.yt + SG.yb) / 2, 0.012, F.mono, PAL.paper, 'right'); }
       // ④ 워시: 0.61-0.64에 더미가 녹아 충전선까지(문턱에서 12% 넘쳤다 가라앉음), 끓으면 7번만큼 수기로
       const N = nAt(p), melt = V6 ? smr(0.61, 0.64, p) : 0;
       const boil = smr(0.79, 0.84, p) + Math.max(0, g.th('receiver') - 1), out = V7 && V6 ? Math.min(V7, V6) * boil : 0;
@@ -2250,7 +2286,7 @@ function drawGiants(sc, ctx) {
       if (melt > 0) liquid(g, yL, boil > 0 ? mix('brass', 'ink', 0.2 + 0.35 * boil, 0.92) : mix('brass', 'paper', 0.18, 0.9));
       line(g, -rIn(CHARGE), CHARGE, rIn(CHARGE), CHARGE, rgba('brass', 0.9), 2);
       // 지금 든 양(눈금 위의 구리 선)
-      if (V6) { const y = yOf(Math.max(1, melt > 0 ? tokIn - out : N)); line(g, SG.x - SG.w / 2, y, SG.x + SG.w / 2, y, PAL.cu, 3); }
+      if (V6 && un >= 1) { const y = yOf(Math.max(1, melt > 0 ? tokIn - out : N)); line(g, SG.x - SG.w / 2, y, SG.x + SG.w / 2, y, PAL.cu, 3); }
       // ⑤ 더미(0.165-0.64): 꼭지에서 방울이 떨어져 쌓인다
       if (p >= 0.165 && melt < 1) {
         const hr = heapR(N);
@@ -2975,6 +3011,8 @@ function drawGiants(sc, ctx) {
       slab(g, p);
     },
     near(g, p) {
+      // 깎여 나온 구리 띠 둘이 홈에서 떠올라 전환 ㄴ p=0의 자리에 선다(이 잔의 p=1 = 전환 ㄴ의 p=0)
+      if (p > 0.9 && SC['T-2'] && SC['T-2'].chips) SC['T-2'].chips(g, smr(0.9, 0.97, p));
       // 증기 결: 벽을 따라 도는 엷은 띠
       const c = g.c, a = 0.07 * (1 - smr(0.7, 0.8, p));
       if (a <= 0.005) return;
@@ -8535,8 +8573,13 @@ function drawGiants(sc, ctx) {
 // 왼쪽 x < −0.36은 S-03의 검정실(원점이 −0.99로 옮겨진 그 장면을 그대로 그린다), 오른쪽이 증류동.
 // 문을 덮은 화면 안에 볼트 고리(반지름 RB)가 있고 볼트 열둘이 별 모양 순서로 풀린다.
 // 6번 비중계는 근경에서 따라오다가 끝에 솥의 사이트 글라스에 꽂혀 로그 눈금으로 펴진다.
+// 문 너머는 S-04의 월드다(원점을 O4로 옮겨 그림). 문이 열린 뒤 맨홀 구멍이 화면 전체로 넓어지며(카메라가 솥 안으로)
+// 카메라가 S-04 p=0 카메라(+O4)에 닿으므로 끝 화면이 S-04 p=0과 같다.
 (function () {
-  const OFF = -0.99, EDGE = -0.36, RB = 0.105, SG = { x: -0.04, y0: -0.07, y1: 0.15 };
+  const OFF = -0.99, EDGE = -0.36, RB = 0.105, O4 = { x: 0.3, y: 0.14 };
+  // S-04 사이트 글라스(이 월드 좌표)
+  const SGof = () => { const s = SC['S-04'].SG; return { x: s.x + O4.x, y0: s.yt + O4.y, y1: s.yb + O4.y }; };
+  const unOf = (p) => smr(0.9, 0.98, p);
   // 별 모양 순서(마주 보는 볼트를 번갈아): 0,6,3,9,1,7,4,10,2,8,5,11
   const ORDER = [0, 6, 3, 9, 1, 7, 4, 10, 2, 8, 5, 11];
   const boltOut = (j, p) => smr(0.215 + j * 0.0275, 0.24 + j * 0.0275, p);   // 마지막 볼트가 p 0.55에 빠진다
@@ -8552,6 +8595,16 @@ function drawGiants(sc, ctx) {
     g2.world = () => { g.world(); g.c.translate(OFF, 0); };
     return { g: g2, s };
   }
+  // S-04의 월드를 O4로 옮겨 그리는 맥락(wtext가 ox/oy로 자리를 잡으므로 함께 옮긴다)
+  function s04g(g, p) {
+    const s4 = E.byId['S-04'], g2 = Object.create(g), d = g.d, k = g.k;
+    g2.ox = g.ox + O4.x * k; g2.oy = g.oy + O4.y * k;
+    g2.x0 = g.x0 - O4.x; g2.x1 = g.x1 - O4.x; g2.y0 = g.y0 - O4.y; g2.y1 = g.y1 - O4.y; g2.fx = g.fx - O4.x; g2.fy = g.fy - O4.y;
+    g2.world = () => g.c.setTransform(d * k, 0, 0, d * k, d * g2.ox, d * g2.oy);
+    g2.toS = (x, y) => g.toS(x + O4.x, y + O4.y);
+    g2.sc = s4; g2.st = s4.st; g2.p = 0; g2.th = () => 0; g2.un = unOf(p);
+    return g2;
+  }
   function drawS03(g, L) {
     const r = s03g(g); if (!r || !SC['S-03'] || !SC['S-03'][L]) return;
     const c = g.c; c.save(); c.beginPath(); c.rect(-5, -5, 5 + EDGE, 10); c.clip(); c.translate(OFF, 0);
@@ -8560,8 +8613,16 @@ function drawGiants(sc, ctx) {
   }
   SC['T-1'] = {
     init(sc) {
-      addLab(sc, rlab('로그 눈금'), { a: [SG.x, SG.y0], dx: 40, dy: -34, vis: (p) => p > 0.92 });
-      addLab(sc, v6 ? vlab(6, `${nf(v6)} 토큰`, { sub: '6번 충전량' }) : ulab('토큰', '6번 못 찾음'), { a: [SG.x, SG.y0], dx: 40, dy: 4, vis: (p) => p > 0.95 });
+      // S-04 p=0의 놋쇠 글자 '로그 눈금'과 같은 자리·같은 모양(장식 줄은 S-04에서만 센다)
+      const sg = SGof();
+      addLab(sc, '<span class="lab b plate">로그 눈금</span>', { a: [sg.x, sg.y0], dx: 16, dy: -6, vis: (p) => p > 0.92 });
+      addLab(sc, v6 ? vlab(6, `${nf(v6)} 토큰`, { sub: '6번 충전량' }) : ulab('토큰', '6번 못 찾음'), { a: [sg.x, sg.y0], dx: 16, dy: 34, vis: (p) => p > 0.95 });
+    },
+    // 끝(p 0.82-1): S-04 p=0 카메라(+O4)로 간다. 데스크톱은 장면 표의 끝 키와 같다
+    cam(sc, p, c) {
+      const s4 = E.byId['S-04']; if (!s4 || p <= 0.82) return c;
+      const c4 = camFor(s4, 0), t = smr(0.82, 1, p);
+      return { s: Math.exp(lerp(Math.log(c.s), Math.log(c4.s), t)), x: lerp(c.x, c4.x + O4.x, t), y: lerp(c.y, c4.y + O4.y, t) };
     },
     far(g, p) {
       const c = g.c;
@@ -8579,22 +8640,14 @@ function drawGiants(sc, ctx) {
       // 솥 안쪽(문이 열리며 드러남): 빈 워시 스틸, 증기 코일, 사이트 글라스
       c.fillStyle = mix('cu', 'soot', 0.82); c.beginPath(); c.arc(0, 0, DR * 1.05, 0, TAU); c.fill();
       const open = smr(0.6, 0.82, p);
-      if (open > 0) {
-        const gr = c.createRadialGradient(0.05, 0.02, 0.02, 0, 0, DR); gr.addColorStop(0, mix('cu', 'soot', 0.55)); gr.addColorStop(1, mix('cu', 'soot', 0.9));
-        c.fillStyle = gr; c.beginPath(); c.arc(0, 0, DR * 0.98, 0, TAU); c.fill();
-        c.strokeStyle = mix('cu', 'soot', 0.45); lw(g, 6); for (let i = 0; i < 4; i++) { c.beginPath(); c.ellipse(0.06, 0.2 - i * 0.02, 0.17, 0.012, 0, 0, TAU); c.stroke(); }
-        c.fillStyle = rgba('paper', 0.06); c.fillRect(SG.x - 0.007, SG.y0, 0.014, SG.y1 - SG.y0);
-        c.strokeStyle = rgba('paper', 0.6); lw(g, 1.5); c.strokeRect(SG.x - 0.007, SG.y0, 0.014, SG.y1 - SG.y0);
-        const un = smr(0.9, 0.98, p);
-        if (un > 0) {
-          c.fillStyle = PAL.paper; c.fillRect(SG.x - 0.004, SG.y0 + 0.004, 0.008, (SG.y1 - SG.y0 - 0.008) * un);
-          for (let e = 0; e <= 6; e++) {
-            const y = SG.y1 - 0.006 - (SG.y1 - SG.y0 - 0.012) * e / 6;
-            if (y < SG.y1 - (SG.y1 - SG.y0) * un) continue;
-            line(g, SG.x - 0.004, y, SG.x + (v6 ? 0.004 : 0.0), y, rgba('ink', 0.9), 1.5);
-            if (v6) wpow(g, e, SG.x - 0.009, y + 0.002, 0.006, F.mono, PAL.paper, 'right');
-          }
-        }
+      if (open > 0 && SC['S-04'] && E.byId['S-04']) {
+        // 문 너머 S-04의 빈 솥: 맨홀 구멍 안에서 보이다가 p 0.84-0.99에 구멍이 화면 전체로 넓어진다(카메라가 솥 안으로)
+        const far = Math.hypot(Math.max(Math.abs(g.x0), Math.abs(g.x1)), Math.max(Math.abs(g.y0), Math.abs(g.y1))) * 1.02;
+        const rr = lerp(DR * 0.98, Math.max(DR * 0.98, far), smr(0.84, 0.99, p));
+        c.save(); c.beginPath(); c.arc(0, 0, rr, 0, TAU); c.clip();
+        const g4 = s04g(g, p), s4 = E.byId['S-04'];
+        try { g4.world(); SC['S-04'].far(g4, 0, s4); g4.world(); SC['S-04'].mid(g4, 0, s4); } catch (e) { /* 다음 장면이 없으면 빈 솥 */ }
+        c.restore(); g.world();
       }
       // 맨홀 문: 왼쪽 경첩으로 열린다(문 너비 = cos θ)
       const cosT = Math.cos(open * Math.PI * 0.46), hx = -DR;
@@ -8626,7 +8679,7 @@ function drawGiants(sc, ctx) {
       // 6번 비중계: 작업대에서 들려 카메라 앞을 따라오다(화면 좌표) 끝에 사이트 글라스로 꽂힌다
       const c = g.c, lift = smr(0, 0.08, p), fly = smr(0.84, 0.92, p);
       if (fly >= 1) return;
-      const [tx, ty] = g.toS(SG.x, SG.y0);
+      const SG = SGof(), [tx, ty] = g.toS(SG.x, SG.y0);
       const X = lerp(g.W * 0.12, tx, fly), Y = lerp(g.H * (0.95 - 0.25 * lift), ty, fly), L = lerp(g.H * 0.5, (SG.y1 - SG.y0) * g.k, fly);
       c.save(); g.screen(); c.translate(X, Y); c.rotate(lerp(-0.25, 0, fly));
       c.fillStyle = rgba('paper', 0.14); c.fillRect(-7, 0, 14, L); c.strokeStyle = rgba('paper', 0.7); c.lineWidth = 1.5; c.strokeRect(-7, 0, 14, L);
@@ -8778,8 +8831,16 @@ function drawGiants(sc, ctx) {
       return { x: lerp(P.x, Qs.x, e), y: lerp(P.y, Qs.y, e) + arc, a: lerp(P.a, Qs.a, e), l: lg(P.l, Qs.l, e), t: lg(P.t, Qs.t, e), tag: i ? '10번' : '8번', tagA: 1 - e2 };
     });
   }
-  function strips(g, p) {
-    const S = stripState(g, p); if (!S.length) return;
+  // S-06 끝(p 0.9-1): 깎여 나온 띠가 홈에서 떠올라 이 전환 p=0의 자리(A0)에 선다. rise 0 = 홈 안, 1 = 뜬 자리
+  function chips(g, rise) {
+    const S = stripState(g, 0); if (!S.length) return;
+    const geo = SC['S-06'].geo(), L = geo.L, gys = [L.y0 + geo.GA.d, L.y0 + geo.GB.d], c0 = camT(0), k0 = c0.s * Math.min(g.W, g.H);
+    const e = sm(rise);
+    drawStrips(g, S.map((s, i) => ({ ...s, y: lerp(g.H / 2 + (gys[i] - c0.y) * k0, s.y, e), tagA: smr(0.4, 0.9, rise) })));
+  }
+  function strips(g, p) { drawStrips(g, stripState(g, p)); }
+  function drawStrips(g, S) {
+    if (!S.length) return;
     const c = g.c; c.save(); g.screen();
     for (const s of S) {
       c.save(); c.translate(s.x, s.y); c.rotate(s.a);
@@ -8822,7 +8883,12 @@ function drawGiants(sc, ctx) {
       if (s6 && s6.mid && f6 > 0) { c.save(); c.globalAlpha = f6; const g6 = Object.create(g); g6.th = () => 1; try { s6.mid(g6, 1); } catch (e) { /* 앞 장면이 없으면 빈 벽 */ } c.restore(); g.world(); }
       if (s7 && s7.scene0) {
         const geo = s6 && s6.geo ? s6.geo() : null, floor = geo && !geo.L.P ? geo.L.st.by + 0.004 - O7.y : 0.25;
-        const g2 = offG(g, O7); g2.world(); s7.scene0(g2, 'safe', lerp(0.25, Math.max(0.25, floor), f6), E.W >= E.H ? null : -0.33); g.world();
+        const rev = g.still ? 1 : smr(0, 0.14, p);
+        if (rev > 0) {
+          c.save(); g.screen(); c.beginPath(); c.rect(g.W * (1 - rev), 0, g.W * rev + 1, g.H); c.clip();
+          const g2 = offG(g, O7); g2.world(); s7.scene0(g2, 'safe', lerp(0.25, Math.max(0.25, floor), f6), E.W >= E.H ? null : -0.33);
+          c.restore(); g.world();
+        }
       }
       refract(g, lidGeo(g, g.still ? p : sc.pL.mid));
     },
@@ -8832,7 +8898,8 @@ function drawGiants(sc, ctx) {
       if (g.still) stillIII(g, p);
     },
     cuts: [0, 0.25, 0.5, 0.75, 1],
-    cutCap: (i) => ['홈에서 깎여 나온 구리 띠 둘', '덮개가 내려와 화면을 덮음', '유리에 새겨지는 III', '검정관의 걸쇠가 닫힘', '유리 너머 회전 주둥이'][i]
+    cutCap: (i) => ['홈에서 깎여 나온 구리 띠 둘', '덮개가 내려와 화면을 덮음', '유리에 새겨지는 III', '검정관의 걸쇠가 닫힘', '유리 너머 회전 주둥이'][i],
+    chips
   };
 })();
 
@@ -9108,7 +9175,7 @@ function initRow() {
     const a = e.target.closest('a[data-go]'); if (!a) return;
     e.preventDefault(); const t = document.getElementById(a.dataset.go);
     close(); E.hands++;
-    if (t) { t.scrollIntoView({ block: 'start' }); const h = $('h2,[tabindex]', t); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+    if (t) { t.scrollIntoView({ block: 'start' }); seamSync(window.scrollY); const h = $('h2,[tabindex]', t); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
   });
 }
 function updateRow() {

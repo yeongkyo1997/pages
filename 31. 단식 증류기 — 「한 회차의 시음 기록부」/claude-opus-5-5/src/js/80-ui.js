@@ -10,7 +10,7 @@ function initRow() {
     const a = e.target.closest('a[data-go]'); if (!a) return;
     e.preventDefault(); const t = document.getElementById(a.dataset.go);
     close(); E.hands++;
-    if (t) { t.scrollIntoView({ block: 'start' }); const h = $('h2,[tabindex]', t); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+    if (t) { t.scrollIntoView({ block: 'start' }); seamSync(window.scrollY); const h = $('h2,[tabindex]', t); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
   });
 }
 function updateRow() {
