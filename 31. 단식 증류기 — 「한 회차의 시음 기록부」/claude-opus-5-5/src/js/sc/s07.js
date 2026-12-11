@@ -28,7 +28,7 @@
     { k: 'l', s: 'S-03', t: LN('S-03') }, { k: 'n', s: 'S-03', t: `찬 병 ${full} / 28` },
     { k: 'l', s: 'S-04', t: LN('S-04') }, { k: 'n', s: 'S-04', t: `충전량 ${isFilled(6) ? CELL(6).v.tokens / 10000 + '만' : '—'} 토큰` },
     { k: 'l', s: 'S-05', t: LN('S-05') }, { k: 'n', s: 'S-05', t: `수기까지 ${ot != null ? nf(Math.round(ot)) : '—'}초` },
-    { k: 'l', s: 'S-06', t: LN('S-06') }, { k: 'n', s: 'S-06', t: `원료값 ${isFilled(8) ? nf(CELL(8).v.usd) : '—'} USD` },
+    { k: 'l', s: 'S-06', t: LN('S-06') }, { k: 'n', s: 'S-06', t: `원료값 ${isFilled(8) ? nf(CELL(8).v.usd) : '—'} USD / 100만 토큰` },
     { k: 'n', s: 'S-06', t: `캐시 읽기 ${isFilled(10) ? nf(CELL(10).v.cacheRead, 2) : '—'} USD` }
   ];
   const NI = IT.length, FLOW = [1, 0, 8, 7, 4, 5, 2, 9, 11, 3, 10, 12, 6];   // 휘발도 순서(「자가 품평」, 높은 것부터)

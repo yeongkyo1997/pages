@@ -86,7 +86,7 @@ main { position: relative; z-index: 3; }
 .lstack { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .lab sup.src a { color: var(--cu-p); text-decoration: underline; padding: 0 1px; }
 .lab.i { background: none; color: var(--chalk); font: 400 12px/1.3 var(--mono); padding: 2px 4px; }
-.lab.i em { font-style: normal; border: 1px solid var(--chalk); padding: 0 3px; margin-left: 4px; }
+.lab.i em { font-style: normal; border: 1px solid var(--chalk); padding: 0 3px; margin-left: 4px; align-self: flex-start; }
 .lab.n { background: none; color: var(--chalk); font: 400 19px/1.15 var(--chalkf); padding: 2px 4px; }
 .lab.u { background: none; color: var(--paper); border: 1px dashed var(--chalk); }
 .lab.u small { color: var(--chalk); }
@@ -258,3 +258,29 @@ html.rm .hot.g8 .g8n { visibility: visible; color: var(--paper); font: 700 14px/
 .lab.n.s8sec { font-size: 17px; line-height: 1.35; background: rgba(20, 16, 13, .84); }
 .mk-n { font-family: var(--chalkf); }
 .note .lab.n { color: var(--ink); background: rgba(43, 33, 25, .07); display: inline; padding: 0 4px; }
+
+/* S-09 노징 잔: 시음 카드 */
+.s9card { background: var(--paper); color: var(--ink); padding: 8px 12px 10px; width: min(19em, 86vw); font: 400 14px/1.45 var(--mono); border-top: 3px solid var(--cu); }
+.s9card p { margin: 0; }
+.s9h { font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 4px !important; }
+.s9h small { font-weight: 400; font-size: 11px; margin-left: 6px; }
+.s9r { display: flex; align-items: center; gap: 10px; min-height: 30px; border-bottom: 1px dashed rgba(43, 33, 25, .35); }
+.s9k { flex: none; width: 4.2em; font-size: 12px; color: var(--cu-p); }
+.s9x .s9k { width: auto; flex: 1 1 auto; font-weight: 700; }
+.s9v { font: 400 20px/1.2 var(--chalkf); opacity: 0; transition: opacity .3s linear; }
+.s9r.on .s9v { opacity: 1; }
+.s9b { min-height: 44px; min-width: 44px; padding: 6px 12px; background: var(--soot); color: var(--paper); border: 1px solid var(--cu-s); font: 400 13px/1.2 var(--mono); cursor: pointer; opacity: .35; }
+.s9x.on .s9b { opacity: 1; }
+.s9n { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px !important; opacity: 0; transition: opacity .3s linear; }
+.s9n.on { opacity: 1; }
+.s9n .lab { background: rgba(43, 33, 25, .06); }
+.s9nails { display: inline-flex; gap: 5px; }
+.s9nails i { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e9b787, var(--cu) 55%, #5b2e14); }
+.s9m { font-size: 11px; margin-top: 5px !important; }
+html.rm .s9v, html.rm .s9n { opacity: 1; }
+.note h5 { margin: 6px 0 2px; font: 700 13px/1.3 var(--mono); color: var(--cu-p); }
+.s9how { font-size: 13px; }
+.hot.g9 { border-color: rgba(238, 230, 211, .6); background: rgba(20, 16, 13, .35); }
+.hot.g9 span { font: 700 18px/1 var(--mono); color: var(--paper); }
+.pl.s9i .lab.i { background: rgba(20, 16, 13, .82); }
+@media (min-width: 721px) { .pl.wide.s9e { max-width: 360px; } }

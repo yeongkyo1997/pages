@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const rd = (p) => readFileSync(join(ROOT, p), 'utf8');
-const { LINES, CARD, PINTS, LAST, KEYWORDS, EXTRA, DECO2 } = await import(new URL('./src/copy.mjs', import.meta.url));
+const { LINES, CARD, PINTS, LAST, KEYWORDS, EXTRA, DECO2, NOSE_CARD, NOSING } = await import(new URL('./src/copy.mjs', import.meta.url));
 const { sceneList } = await import(new URL('./src/table.mjs', import.meta.url));
 
 const fail = [];
@@ -59,6 +59,7 @@ const LEGEND = {
   u: '「미검정」은 찾지 못했거나 공개되지 않아 확인할 수 없는 것이다.'
 };
 body += Object.values(LEGEND).reduce((a, s) => a + glen(s), 0);
+body += NOSE_CARD.reduce((a, s) => a + glen(s), 0) + glen(NOSING.how) + [...NOSING.added, ...NOSING.strong].reduce((a, r) => a + glen(r[0]) + glen(r[1]), 0);
 if (body > 2000) fail.push(`본문 ${body}자`);
 
 const head = (r) => `${r.point} · <span class="len" data-num="counted">${r.len[0]}</span>svh · 거리${r.dist} · 접사 ${r.macro}회`;
@@ -77,6 +78,11 @@ const S = ledger.survey;
 const nf = (v) => v.toLocaleString('en-US');
 const filled = (n) => cell(n).state === '찬 병';
 const defaultCut = { v1: 2, v2: 10 };
+// S-09 목록에 인용한 본류의 숫자가 장부·칠판 값과 같은지
+{
+  const q = JSON.stringify(NOSING), want = [`'${nf(Math.round(cell(7).v.tokens / cell(14).v.tps))}초'`, `'${cell(6).v.tokens / 10000}만 토큰'`, `'모름 ${chalk.items.filter((i) => i.nose === '모름').length}줄'`];
+  for (const w of want) if (!q.includes(w)) fail.push(`S-09 목록 인용 불일치: ${w}`);
+}
 const MV = {
   days: () => filled(1) ? [`<b>${days(cell(1).v.date, S)}</b><small>일</small>`, 'derived', '조사일 − 1번'] : ['<b>—</b><small>일</small>', 'none', ''],
   unknown: () => [`<b>모름 ${chalk.items.filter((i) => i.nose === '모름').length}</b>`, 'counted', '칠판의 모름 줄'],
@@ -111,7 +117,7 @@ function bands(r) {
   });
   return `<div class="bands">${out.join('')}</div>`;
 }
-const GPOS = { 'S-01': 'style="right:auto;left:4vw;top:auto;bottom:16svh"', 'S-04': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.3"', 'S-05': 'style="top:40svh" data-fitw="0.3"', 'S-06': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.26"', 'S-07': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.22"', 'S-08': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.36"', 'S-16': 'style="top:46svh"' };
+const GPOS = { 'S-01': 'style="right:auto;left:4vw;top:auto;bottom:16svh"', 'S-04': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.3"', 'S-05': 'style="top:40svh" data-fitw="0.3"', 'S-06': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.26"', 'S-07': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.22"', 'S-08': 'style="right:auto;left:3vw;top:3svh" data-fitw="0.36"', 'S-09': 'style="top:3svh" data-fitw="0.3"', 'S-16': 'style="top:46svh"' };
 // 거대한 숫자 III은 덮개 유리 한가운데에 새긴다(유리와 함께 커지며 엷어지는 것은 장면의 gnXf)
 const GNX = { 'T-2': { cls: 'ctr' } };
 function sectionHtml(r) {
@@ -143,7 +149,7 @@ const ORDER = table.filter((r) => r.kind !== 'pipe').map((r) => `<li><a href="#$
 
 // ── 데이터와 조립 ─────────────────────────────────────────────
 const tableRT = table.map(({ id, kind, grp, name, sub, len, set, point, dist, macro, cam, camM, th, meas, layers, states, alt, prev, next, mv, zoom, bands: b }) => ({ id, kind, grp, name, sub, len, set, point, dist, macro, cam, camM, th, meas, layers, states, alt, prev, next, mv, zoom, bands: b }));
-const DATA = { ledger, items, chalk, docs, dropped, notes, log, queries, table: tableRT, copy: { LINES, CARD, PINTS, LAST, KEYWORDS, EXTRA, LEGEND, DECO2 }, defaultCut, build: { body, deco, HD, HM, PD, PM } };
+const DATA = { ledger, items, chalk, docs, dropped, notes, log, queries, table: tableRT, copy: { LINES, CARD, PINTS, LAST, KEYWORDS, EXTRA, LEGEND, DECO2, NOSE_CARD, NOSING }, defaultCut, build: { body, deco, HD, HM, PD, PM } };
 const json = JSON.stringify(DATA).replace(/</g, '\\u003c');
 
 const jsDir = join(ROOT, 'src/js');
