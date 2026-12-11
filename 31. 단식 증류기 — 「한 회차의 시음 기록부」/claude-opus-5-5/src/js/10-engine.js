@@ -182,7 +182,8 @@ function drawFrame(sc, ctx) {
 
 // 라벨과 손잡이 자리(쓰기 단계)
 // 라벨이 비켜야 할 아래 띠: 휴대폰은 잔 줄과 조작 단추, 넓은 화면은 잔 줄
-function botRes(sc) { return E.mob ? (sc.pin ? 150 : 8) : (sc.pin ? (E.rowH || 0) + 8 : 8); }
+// 아래 비움: 폰의 고정 잔은 손잡이 상자 자리(150)까지, 손잡이 상자가 없는 잔(noCtl)은 잔 줄만큼
+function botRes(sc) { return E.mob ? (sc.pin ? (sc.noCtl ? (E.rowH || 0) + 8 : 150) : 8) : (sc.pin ? (E.rowH || 0) + 8 : 8); }
 function placeDom(sc) {
   const R = { w: E.W, h: sc.pin ? sc.hs : sc.h };
   const reserve = botRes(sc);

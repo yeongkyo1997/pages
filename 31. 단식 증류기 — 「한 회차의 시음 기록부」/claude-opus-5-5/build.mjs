@@ -51,7 +51,7 @@ for (const [id, v] of Object.entries(LINES)) {
 }
 [80, 40, 20].forEach((lim, i) => { if (glen(PINTS[i + 1]) > lim) fail.push(`S-10 ${i + 2}차 판 ${glen(PINTS[i + 1])}자`); body += glen(PINTS[i + 1]); });
 if (glen(LAST) > 20) fail.push('S-11 마지막 문장'); body += glen(LAST);
-body += glen(EXTRA.eraser) + 2 * glen(EXTRA.standard) + EXTRA.strands.reduce((a, s) => a + glen(s), 0) + glen(EXTRA.strandFixed);
+body += glen(EXTRA.eraser) + 2 * glen(EXTRA.standard) + EXTRA.strands.reduce((a, s) => a + glen(s), 0) + glen(EXTRA.strandFixed) + EXTRA.headspace.reduce((a, s) => a + glen(s), 0);
 const LEGEND = {
   v: '「검정 도수」는 검색으로 문서를 띄워 확인한 사실로, 근거 번호와 열람일이 붙는다.',
   n: '「코 기억」은 학습으로 알고 있으나 조사로 확인하지 못한 값이다.',

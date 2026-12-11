@@ -200,6 +200,7 @@ html.rm .sc { height: auto; padding: 6svh 0 4svh; border-top: 1px solid rgba(180
 html.rm .stage { position: relative; height: auto; overflow: visible; will-change: auto; }
 html.rm .lay, html.rm .gwrap { position: relative; inset: auto; }
 html.rm .gn, html.rm .gv, html.rm .gx { position: relative; inset: auto; display: block; color: var(--paper); padding: 0 3vw; font-size: clamp(56px, 14vw, 200px); }
+html.rm .gn, html.rm .gv, html.rm .gx { inset: auto !important; }   /* 장면마다 붙인 자리(인라인 top·left·bottom)는 흐름 속에서 풀린다 */
 html.rm .gn.ctr { left: auto; top: auto; transform: none; }
 html.rm .gv { font-size: min(clamp(64px, 16vw, 260px), var(--fit, 999px)); color: var(--cu-s); }
 html.rm .g4 .gv, html.rm .g4 .gn { color: var(--amber); }
@@ -249,7 +250,7 @@ html.rm .gx { display: none; }
 .lab.brass .hd { font: 700 13px/1.2 var(--mono); letter-spacing: .3em; color: var(--cu-s); text-shadow: none; }
 .lab.brass .lst { font: inherit; }
 .lab.brass .lst i { display: block; font-style: normal; }
-@media (max-width: 720px) { #S-05 .gv { top: 13svh !important; } }
+@media (max-width: 720px) { html:not(.rm) #S-05 .gv { top: 13svh !important; } }
 /* S-08 블라인드 잔 */
 .hot.g8 { border-color: rgba(211, 154, 60, .65); }
 .hot.g8 .g8n { visibility: hidden; }
@@ -324,3 +325,17 @@ html.rm .s9v, html.rm .s9n { opacity: 1; }
 .pl.s13s { max-width: min(72vw, 360px); }
 html.rm .hot.s13h { display: none; }   /* 정지 그림에서는 쪽지가 모두 펼쳐져 있다 */
 @media (max-width: 720px) { .pl.s13v .lab { padding: 3px 6px 4px; } .pl.s13v .lab b { font-size: 14px; } }
+/* S-14 천사의 몫 */
+.pl.s14r .lab.r, .pl.s14r .lab.i { background: rgba(20, 16, 13, .84); }
+.lab.r.s14std { font: 400 16px/1.3 var(--chalkf); border-style: dashed; background: rgba(20, 16, 13, .84); padding: 3px 8px; }
+.hot.s14k { width: 52px; height: 120px; border-radius: 26px; border: 1px dashed rgba(238, 230, 211, .6); background: rgba(20, 16, 13, .2); }
+.hot.s14k span { writing-mode: vertical-rl; font: 400 12px/1 var(--mono); letter-spacing: .25em; color: var(--paper); }
+.hot.s14k.grab { border: 2px solid var(--paper); }
+.pl.s14c { max-width: none; }
+.pl.s14c > * { pointer-events: none; }
+.s14ch { font: 400 18px/1.15 var(--chalkf); color: rgba(238, 230, 211, .8); white-space: nowrap; }
+.s14ch p { margin: 0; }
+.s14ch p.e { width: 9em; height: .65em; margin-bottom: .15em; border-bottom: 2px solid var(--chalk); }
+html.rm .hot.s14k { display: none; }
+html.rm .s14ch { white-space: normal; }
+@media (max-width: 720px) { html:not(.rm) #S-14 .gv { top: 13svh !important; } .pl.s14v .lab { padding: 3px 6px 4px; } .pl.s14v .lab b { font-size: 14px; } }
