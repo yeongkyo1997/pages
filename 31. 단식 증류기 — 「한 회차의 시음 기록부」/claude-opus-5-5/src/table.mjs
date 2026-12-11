@@ -283,7 +283,7 @@ export const ROWS = [
     th: [{ p: 0.09, ov: 0.11, sh: 6, rw: 'r', id: 'bung' }, { p: 0.62, ov: 0.10, sh: 5, rw: 'r', id: 'pour' }, { p: 0.74, ov: 0.12, sh: 8, rw: 'r', id: 'ratio' }],
     meas: { cells: [6, 7], enc: '배율', confirm: 0.74, empty: '빈 실루엣과 —배' },
     layers: { far: '숙성고 통로', mid: '통, 마개, 밸린치, 노징 잔', near: '카드, 본문 글자 면, 잔 줄' },
-    bands: [0.94], states: S9,
+    bands: [1], bandsM: [1.01], states: S9,
     alt: ['레일 위의 통과 나무 마개. 망치가 널을 두드리고 마개가 튀어 오른다',
       '마개 구멍 가장자리. 원액에 젖은 오크 결 위로 향이 흔들리는 굴절 무늬',
       '밸린치를 따라 구멍 안으로 내려간다. 거북등처럼 갈라진 그을음 면과 짙은 호박색 액면',

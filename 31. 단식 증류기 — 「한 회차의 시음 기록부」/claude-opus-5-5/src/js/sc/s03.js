@@ -89,7 +89,7 @@
       addLab(sc, ilab('y = A0 × exp(−ζ × ω × u) × cos(ω × u)'), { a: [-0.29, BY], dy: -58, vis: (p) => p > 0.18 && p < 0.3 });
       // 실린더별 검정 라벨(먹색 활자 + 위첨자 + 열람일)
       items.forEach((it, i) => {
-        const short = it.value.length > 22 ? it.value.split(/[,(]|·/)[0].trim() : it.value;
+        const short = it.value.length > 22 ? it.value.split(/[,(]|·/)[0].trim().replace(/\s*등$/, '') : it.value;
         addLab(sc, ilabV(it.n, esc(short), { sub: `${it.n}. ${D.chalk.items[i].item}` }), { a: [cx(i), BY], dy: 14, c: false, f: (s, k) => [-Math.min(150, 0.014 * k), 0],
           vis: (p, s) => p >= slot(i)[1] && camFor(s, p).s > 9 && camFor(s, p).s < 20 && (i < 4 ? p < 0.42 : p < 0.82) });
       });
