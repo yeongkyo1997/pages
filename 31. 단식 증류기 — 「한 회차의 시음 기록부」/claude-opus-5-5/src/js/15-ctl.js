@@ -8,7 +8,7 @@ function ctlSlider(sc, o) {
   const t = $('.sl-t', w), k = $('.sl-k', w), out = $('.sl-o', w);
   let v = o.val;
   const set = (nv, user) => {
-    nv = clamp(Math.round(nv / o.step) * o.step, o.min, o.max); if (nv === v && !user) { /* 같은 값 */ }
+    nv = +clamp(Math.round(nv / o.step) * o.step, o.min, o.max).toFixed(6); if (nv === v && !user) { /* 같은 값 */ }
     v = nv; const f = (v - o.min) / (o.max - o.min);
     k.style.transform = `translate3d(${(f * 100).toFixed(1)}cqw,0,0)`;
     k.style.setProperty('--f', f);

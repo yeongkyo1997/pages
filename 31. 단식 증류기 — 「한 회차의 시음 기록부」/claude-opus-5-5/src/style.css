@@ -318,3 +318,9 @@ html.rm .s9v, html.rm .s9n { opacity: 1; }
 .seg { display: flex; flex: none; }
 .seg .tg + .tg { border-left: 0; }
 .pl.s12i .lab.i, .pl.s12r .lab.r { background: rgba(20, 16, 13, .84); }
+
+/* S-13 통 마구리 */
+.pl.s13r .lab.r, .pl.s13r .lab.i { background: rgba(20, 16, 13, .84); }
+.pl.s13s { max-width: min(72vw, 360px); }
+html.rm .hot.s13h { display: none; }   /* 정지 그림에서는 쪽지가 모두 펼쳐져 있다 */
+@media (max-width: 720px) { .pl.s13v .lab { padding: 3px 6px 4px; } .pl.s13v .lab b { font-size: 14px; } }
