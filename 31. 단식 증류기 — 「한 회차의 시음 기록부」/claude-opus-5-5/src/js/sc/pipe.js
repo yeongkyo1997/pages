@@ -20,6 +20,7 @@
       const prev = E.byId[sc.row.prev], next = E.byId[sc.row.next];
       sc.st.gv = prev ? $('.gv', prev.stage) : null; sc.st.grp4 = next && next.row.grp === 4;
       sc.st.lab = addLab(sc, '', { a: [0, 0], c: true, f: (s, k) => E.mob ? [-RG * k - 110, 0] : [0, -RG * k - 54] });
+      sc.st.lab.el.innerHTML = plateHtml(sc);   // 번호판은 처음부터 채운다(근거 번호 요소의 수가 스크롤 경로에 따라 달라지지 않게)
       sc.st.txt = null;
     },
     update(sc) {

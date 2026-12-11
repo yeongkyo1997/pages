@@ -270,7 +270,7 @@ export const ROWS = [
     th: [{ p: 0.3, ov: 0.10, sh: 5, rw: 'r', id: 'gauge' }],
     meas: { cells: [12, 13], enc: '길이', confirm: 0.3, empty: '점선 빈 띠와 —' },
     layers: { far: '숙성고 벽', mid: '통 여럿, 바팅 도랑, 띠', near: '측정 눈금선, 배합 기록판' },
-    bands: [0.62], states: S5,
+    bands: [0.5], bandsM: [0.4], states: S5,
     alt: ['도랑 머리에서 첫 통의 줄기가 쇠살을 지나 떨어진다',
       '다른 통들의 줄기가 도랑의 다른 자리로 들어와 띠 여럿이 나란히 흐른다',
       '두 띠의 경계가 확산으로 넓어진다',

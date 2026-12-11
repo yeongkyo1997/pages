@@ -339,3 +339,23 @@ html.rm .hot.s13h { display: none; }   /* 정지 그림에서는 쪽지가 모�
 html.rm .hot.s14k { display: none; }
 html.rm .s14ch { white-space: normal; }
 @media (max-width: 720px) { html:not(.rm) #S-14 .gv { top: 13svh !important; } .pl.s14v .lab { padding: 3px 6px 4px; } .pl.s14v .lab b { font-size: 14px; } }
+/* S-15 바팅 */
+.pl.s15r .lab.r, .pl.s15r .lab.i { background: rgba(20, 16, 13, .84); }
+.pl.s15bp { max-width: min(94vw, 440px); }
+.s15b { background: rgba(26, 20, 15, .95); border: 2px solid var(--amber); padding: 8px 10px 6px; }
+.s15b > .lab.b { color: var(--amber); border-color: var(--amber); display: inline-block; margin: 0 0 6px; }
+.s15g { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 4px; position: relative; }
+.s15c { min-width: 44px; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 3px; background: rgba(238, 230, 211, .06); border: 1px solid rgba(211, 154, 60, .5); color: var(--paper); cursor: pointer; font: 400 11px/1.15 var(--mono); }
+.s15c.d { border-style: dashed; }
+.s15c i { font-style: normal; color: var(--chalk); }
+.s15c b { font: 700 16px/1.15 var(--mono); color: var(--paper); }
+.s15f { margin: 6px 0 0; font: 400 11px/1.4 var(--mono); color: var(--chalk); }
+.s15b.cov .s15c i, .s15b.cov .s15c b { visibility: hidden; }
+.s15b.cov .s15g::after { content: ''; position: absolute; inset: -3px; background: repeating-linear-gradient(135deg, #2b2119 0 7px, #35291f 7px 14px); border: 1px solid rgba(211, 154, 60, .35); pointer-events: none; }
+.note ol.s15l { list-style: none; padding: 0; margin: 4px 0 0; }
+.note .s15l button { display: block; width: 100%; min-height: 44px; text-align: left; background: none; border: 0; border-bottom: 1px solid rgba(43, 33, 25, .16); color: var(--ink); font: 400 14px/1.4 var(--serif); padding: 6px 2px; cursor: pointer; }
+.note .s15l small { font: 700 11px/1 var(--mono); color: var(--cu-p); margin-right: 8px; }
+.s15hl { outline: 3px solid var(--cu-s) !important; outline-offset: 3px; }
+html.rm .hot.s15h { display: none; }
+@media (max-width: 720px) { html:not(.rm) #S-15 .gv { top: 13svh !important; } .pl.s15v .lab { padding: 3px 6px 4px; } .pl.s15v .lab b { font-size: 14px; } }
+.s15b > .lab.c { display: block; margin-top: 6px; }
