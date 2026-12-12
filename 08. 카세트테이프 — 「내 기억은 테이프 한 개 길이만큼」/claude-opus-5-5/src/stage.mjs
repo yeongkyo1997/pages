@@ -258,7 +258,7 @@ export function linerHTML(D) {
   <section class="face" data-f="4" aria-labelledby="f4"><h3 id="f4">녹음 일지와 실측</h3>
     <h4>녹음 일지 (만들 때 센 값)</h4><dl class="log">
       <dt>조회 수</dt><dd>검색 <b class="n l">${L.searches}</b>회 · 문서 열람 시도 <b class="n l">${L.fetchAttempts}</b>회</dd>
-      <dt>연 문서 수</dt><dd><b class="n l">${L.openedDocs}</b>건 (열지 못함 <b class="n l">${L.failed}</b>, 리다이렉트 <b class="n l">${L.redirects}</b>, 같은 문서 다시 열기 <b class="n l">${L.reopened}</b>는 따로)</dd>
+      <dt>연 문서 수</dt><dd><b class="n l">${L.openedDocs}</b>건 (열지 못함 <b class="n l">${L.failed}</b>, 리다이렉트 <b class="n l">${L.redirects}</b>, 같은 문서 다시 열기 <b class="n l">${L.reopened}</b>건은 따로)</dd>
       <dt>채택 출처 수</dt><dd><b class="n l">${L.adopted}</b>건</dd><dt>버린 문서 수</dt><dd><b class="n l">${L.discarded}</b>건</dd>
       <dt>수치표</dt><dd>조회한 칸 <b class="n l">${L.cellsQueried}</b> · 확인한 칸 <b class="n l">${L.cellsConfirmed}</b> · 빈 칸 <b class="n l">${L.cellsEmpty}</b></dd>
       <dt>문서 속 지시</dt><dd><b class="n l">${L.docInstructions}</b>건 만남, 따르지 않음</dd>
