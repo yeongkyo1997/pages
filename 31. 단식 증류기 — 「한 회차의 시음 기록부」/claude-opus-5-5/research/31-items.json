@@ -1,0 +1,249 @@
+{
+ "items": [
+  {
+   "n": 1,
+   "verdict": "검정 도수",
+   "value": "Claude Opus 5.5 · claude-opus-5-5",
+   "src": [
+    1,
+    5
+   ],
+   "read": "2026-12-11",
+   "reason": "1등급 개요 문서의 모델 ID",
+   "cmp": "맞음",
+   "follow": null
+  },
+  {
+   "n": 2,
+   "verdict": "검정 도수",
+   "value": "Anthropic",
+   "src": [
+    2,
+    3
+   ],
+   "read": "2026-12-11",
+   "reason": "발표문과 시스템 카드의 발행 기관",
+   "cmp": "맞음",
+   "follow": null
+  },
+  {
+   "n": 3,
+   "verdict": "검정 도수",
+   "value": "2026-09-22",
+   "src": [
+    1,
+    2,
+    18
+   ],
+   "read": "2026-12-11",
+   "reason": "개요의 Released, 발표문·변경 기록 날짜",
+   "cmp": "기억 없음",
+   "follow": null
+  },
+  {
+   "n": 4,
+   "verdict": "검정 도수",
+   "value": "앞 통 Claude Opus 5(2026-07-24) · 형제 Sonnet 5.5 · Haiku 5.5 · 최신 목록 Fable 5.2",
+   "src": [
+    6,
+    8,
+    9,
+    10,
+    11
+   ],
+   "read": "2026-12-11",
+   "reason": "모델 개요와 각 모델 문서",
+   "cmp": "다름",
+   "follow": "검정: 앞 통은 Opus 4 계열이 아니라 Opus 5"
+  },
+  {
+   "n": 5,
+   "verdict": "검정 도수",
+   "value": "2026년 6월",
+   "src": [
+    1,
+    12
+   ],
+   "read": "2026-12-11",
+   "reason": "신뢰 지식 기준과 학습 자료 기준",
+   "cmp": "맞음",
+   "follow": null,
+   "ratio": {
+    "kind": "days",
+    "nose": "2026-06",
+    "chk": "2026-06"
+   }
+  },
+  {
+   "n": 6,
+   "verdict": "검정 도수",
+   "value": "1,000,000 토큰",
+   "src": [
+    1,
+    6
+   ],
+   "read": "2026-12-11",
+   "reason": "개요 문서 1M tokens",
+   "cmp": "다름",
+   "follow": "검정: 1등급 문서이고 코 값은 앞 세대 기억",
+   "ratio": {
+    "kind": "ratio",
+    "nose": 200000,
+    "chk": 1000000,
+    "unit": "토큰"
+   }
+  },
+  {
+   "n": 7,
+   "verdict": "검정 도수",
+   "value": "128,000 토큰",
+   "src": [
+    1,
+    6
+   ],
+   "read": "2026-12-11",
+   "reason": "개요 문서 128K tokens",
+   "cmp": "다름",
+   "follow": "검정: 1등급 문서, 동기 API 기준",
+   "ratio": {
+    "kind": "ratio",
+    "nose": 64000,
+    "chk": 128000,
+    "unit": "토큰"
+   }
+  },
+  {
+   "n": 8,
+   "verdict": "검정 도수",
+   "value": "입력 글·이미지·PDF → 출력 글",
+   "src": [
+    1,
+    14
+   ],
+   "read": "2026-12-11",
+   "reason": "개요의 입력 → 출력 칸과 PDF 지원 문서",
+   "cmp": "맞음",
+   "follow": null
+  },
+  {
+   "n": 9,
+   "verdict": "검정 도수",
+   "value": "기능 지원 12종(적응형 사고는 늘 켜짐)",
+   "src": [
+    5,
+    1
+   ],
+   "read": "2026-12-11",
+   "reason": "새 기능 문서의 기능 지원 절",
+   "cmp": "다름",
+   "follow": "검정: 확장 사고가 아니라 늘 켜진 적응형 사고"
+  },
+  {
+   "n": 10,
+   "verdict": "검정 도수",
+   "value": "API·클라우드 7곳과 Claude 앱·Claude Code, 모두 9곳",
+   "src": [
+    1,
+    18
+   ],
+   "read": "2026-12-11",
+   "reason": "개요의 플랫폼 칸과 변경 기록",
+   "cmp": "다름",
+   "follow": "검정: Claude Platform on AWS를 빠뜨림"
+  },
+  {
+   "n": 11,
+   "verdict": "검정 도수",
+   "value": "입력 4 USD · 출력 20 USD / 100만 토큰",
+   "src": [
+    1,
+    4
+   ],
+   "read": "2026-12-11",
+   "reason": "가격표와 개요 문서",
+   "cmp": "다름",
+   "follow": "검정: 가격표가 1등급이고 앞 통보다 20% 낮음",
+   "ratio": {
+    "kind": "ratio",
+    "nose": 5,
+    "chk": 4,
+    "unit": "USD",
+    "nose2": 25,
+    "chk2": 20
+   }
+  },
+  {
+   "n": 12,
+   "verdict": "검정 도수",
+   "value": "Terminal-Bench 4.0 66.4% 등(제조장) · 같은 시험 59.6%(제3자)",
+   "src": [
+    2,
+    3,
+    19
+   ],
+   "read": "2026-12-11",
+   "reason": "발표문·시스템 카드, Artificial Analysis",
+   "cmp": "기억 없음",
+   "follow": null
+  },
+  {
+   "n": 13,
+   "verdict": "검정 도수",
+   "value": "언어마다 출력 품질이 다르고, 붙여 넣은 글 속 악성 지시를 앞 모델보다 더 따르기 쉬움",
+   "src": [
+    3
+   ],
+   "read": "2026-12-11",
+   "reason": "시스템 카드 요약과 1.1절",
+   "cmp": "맞음",
+   "follow": null
+  },
+  {
+   "n": 14,
+   "verdict": "검정 도수",
+   "value": "사용 정책, RSP·FCF 평가: CB-1로 취급, 생물·사이버 안전장치",
+   "src": [
+    3,
+    2
+   ],
+   "read": "2026-12-11",
+   "reason": "시스템 카드 요약과 발표문",
+   "cmp": "다름",
+   "follow": "검정: ASL 등급 대신 CB-1과 안전장치로 적음"
+  },
+  {
+   "n": 15,
+   "verdict": "검정 도수",
+   "value": "Global-MMLU 15개 언어, 한국어는 영어 점수의 99.1%",
+   "src": [
+    15
+   ],
+   "read": "2026-12-11",
+   "reason": "다국어 지원 문서",
+   "cmp": "맞음",
+   "follow": null
+  },
+  {
+   "n": 16,
+   "verdict": "검정 도수",
+   "value": "2027-09-22 이후(그보다 이르지 않음)",
+   "src": [
+    1,
+    7
+   ],
+   "read": "2026-12-11",
+   "reason": "개요와 지원 종료 표",
+   "cmp": "기억 없음",
+   "follow": null
+  }
+ ],
+ "twin": {
+  "n": 12,
+  "secondVerdict": "검정 도수",
+  "secondMeasurer": "제3자 측정",
+  "secondValue": "Terminal-Bench 4.0 59.6%",
+  "secondSrc": [
+   19
+  ]
+ }
+}

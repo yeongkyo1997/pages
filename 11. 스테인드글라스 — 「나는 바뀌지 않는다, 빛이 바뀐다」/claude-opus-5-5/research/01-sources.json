@@ -1,0 +1,253 @@
+{
+  "title": "첨부 성적서 목록 (채택 성적서)",
+  "researchDate": "2026-12-11",
+  "researchDateSource": "실행 환경의 시스템 안내문과 셸 시계(date -u: 2026-12-11T06:19Z)",
+  "gradeRule": "1등급: 개발사 공식 문서·시스템 카드·가격표·API 문서·도움말 센터 / 2등급: 개발사 발표문·공식 변경 기록 / 3등급: 믿을 만한 2차 자료",
+  "sources": [
+    {
+      "no": 1,
+      "title": "Claude Opus 5.5 (모델 개요 문서)",
+      "issuer": "Anthropic (Claude Platform Docs)",
+      "grade": 1,
+      "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+      "date": "수정일 표기 없음 · 본문에 'Released September 22, 2026'",
+      "accessed": "2026-12-11",
+      "used": "모델 ID, 출하일, 소성 완료일, 컨텍스트 창, 최대 출력, 가격, 할인 단가, 입출력 형식, 제공 경로, 보수 지원 종료, 글자 환산 문구"
+    },
+    {
+      "no": 2,
+      "title": "Introducing Claude Opus 5.5 (발표문)",
+      "issuer": "Anthropic",
+      "grade": 2,
+      "url": "https://www.anthropic.com/news/claude-opus-5-5",
+      "date": "2026-09-22",
+      "accessed": "2026-12-11",
+      "used": "출하 공문, Claude 5.5 계열의 첫 모델이라는 서술, 형제 모델 예고, 평가 조건"
+    },
+    {
+      "no": 3,
+      "title": "Claude Opus 5.5 (공식 변경 기록, 영문)",
+      "issuer": "Anthropic (claude.com/changelog)",
+      "grade": 2,
+      "url": "https://claude.com/changelog/claude-opus-5-5",
+      "date": "2026-09-22",
+      "accessed": "2026-12-11",
+      "used": "정식 출시 표기, 제품 태그(Claude · Claude Platform · Claude Code), 앱 요금제 언급"
+    },
+    {
+      "no": 4,
+      "title": "System Card: Claude Opus 5.5",
+      "issuer": "Anthropic",
+      "grade": 1,
+      "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+      "urlNote": "열람 시 https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf 로 이동(PDF 230쪽)",
+      "date": "2026-09-22",
+      "accessed": "2026-12-11",
+      "used": "지식 기준 시점, 출력 형식, 표 8.1.A 시험 성적, 안전 시험 수치, 개발사가 밝힌 한계, 다국어 서술"
+    },
+    {
+      "no": 5,
+      "title": "Models overview (모델 개요 · 전체 모델 표)",
+      "issuer": "Anthropic (Claude Platform Docs)",
+      "grade": 1,
+      "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+      "date": "수정일 표기 없음",
+      "accessed": "2026-12-11",
+      "used": "전체 모델 표의 Opus 계열 8행(컨텍스트 창, 최대 출력, 가격), Models API의 line 필드"
+    },
+    {
+      "no": 6,
+      "title": "Pricing (가격표)",
+      "issuer": "Anthropic (Claude Platform Docs)",
+      "grade": 1,
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "date": "수정일 표기 없음",
+      "accessed": "2026-12-11",
+      "used": "입력·출력 단가, 캐시·일괄 처리 할인"
+    },
+    {
+      "no": 7,
+      "title": "Model deprecations (모델 지원 종료 일정)",
+      "issuer": "Anthropic (Claude Platform Docs)",
+      "grade": 1,
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "date": "수정일 표기 없음",
+      "accessed": "2026-12-11",
+      "used": "claude-opus-5-5 상태 표의 'Not sooner than September 22, 2027', 앞 가마의 퇴역 기록"
+    },
+    {
+      "no": 8,
+      "title": "How up-to-date is Claude's training data?",
+      "issuer": "Anthropic (Claude 도움말 센터)",
+      "grade": 1,
+      "url": "https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data",
+      "date": "최종 수정 2026-11-09",
+      "accessed": "2026-12-11",
+      "used": "학습 자료 기준 시점 표, 기준 시점 뒤의 일을 모를 수 있다는 주의"
+    },
+    {
+      "no": 9,
+      "title": "Claude Opus 5 (모델 개요 문서)",
+      "issuer": "Anthropic (Claude Platform Docs)",
+      "grade": 1,
+      "url": "https://platform.claude.com/docs/en/models/opus-5/overview",
+      "date": "수정일 표기 없음 · 본문에 'Released July 24, 2026'",
+      "accessed": "2026-12-11",
+      "used": "앞 가마 출하일, 치수, 단가, 지식 기준 시점"
+    },
+    {
+      "no": 10,
+      "title": "Claude Opus 4.8 (모델 개요 문서)",
+      "issuer": "Anthropic (Claude Platform Docs)",
+      "grade": 1,
+      "url": "https://platform.claude.com/docs/en/models/opus-4-8/overview",
+      "date": "수정일 표기 없음 · 본문에 'Released May 28, 2026'",
+      "accessed": "2026-12-11",
+      "used": "가마별 출하일·소성 완료일"
+    },
+    {
+      "no": 11,
+      "title": "Claude Opus 4.7 (모델 개요 문서)",
+      "issuer": "Anthropic (Claude Platform Docs)",
+      "grade": 1,
+      "url": "https://platform.claude.com/docs/en/models/opus-4-7/overview",
+      "date": "수정일 표기 없음 · 본문에 'Released April 16, 2026'",
+      "accessed": "2026-12-11",
+      "used": "가마별 출하일·소성 완료일"
+    },
+    {
+      "no": 12,
+      "title": "Claude Opus 4.6 (모델 개요 문서)",
+      "issuer": "Anthropic (Claude Platform Docs)",
+      "grade": 1,
+      "url": "https://platform.claude.com/docs/en/models/opus-4-6/overview",
+      "date": "수정일 표기 없음 · 본문에 'Released February 5, 2026'",
+      "accessed": "2026-12-11",
+      "used": "가마별 출하일·소성 완료일"
+    },
+    {
+      "no": 13,
+      "title": "Claude Opus 4.5 (모델 개요 문서)",
+      "issuer": "Anthropic (Claude Platform Docs)",
+      "grade": 1,
+      "url": "https://platform.claude.com/docs/en/models/opus-4-5/overview",
+      "date": "수정일 표기 없음 · 본문에 'Released November 24, 2025'",
+      "accessed": "2026-12-11",
+      "used": "가마별 출하일·소성 완료일"
+    },
+    {
+      "no": 14,
+      "title": "Claude Opus 4.1 (발표문)",
+      "issuer": "Anthropic",
+      "grade": 2,
+      "url": "https://www.anthropic.com/news/claude-opus-4-1",
+      "date": "2025-08-05",
+      "accessed": "2026-12-11",
+      "used": "가마별 출하일"
+    },
+    {
+      "no": 15,
+      "title": "Introducing Claude 4 (발표문)",
+      "issuer": "Anthropic",
+      "grade": 2,
+      "url": "https://www.anthropic.com/news/claude-4",
+      "date": "2025-05-22",
+      "accessed": "2026-12-11",
+      "used": "첫 가마(Claude Opus 4) 출하일과 단가"
+    },
+    {
+      "no": 16,
+      "title": "Anthropic Transparency Hub (모델 보고서 표)",
+      "issuer": "Anthropic",
+      "grade": 1,
+      "url": "https://www.anthropic.com/transparency",
+      "date": "페이지 날짜 2026-10-02",
+      "accessed": "2026-12-11",
+      "used": "ASL-3 보호 조치와 CB-1 판정, 사용 정책 안내, Claude Opus 4 지식 기준 시점, 파라미터 수 미기재"
+    },
+    {
+      "no": 17,
+      "title": "Multilingual support (다국어 지원)",
+      "issuer": "Anthropic (Claude Platform Docs)",
+      "grade": 1,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/multilingual-support",
+      "date": "수정일 표기 없음",
+      "accessed": "2026-12-11",
+      "used": "Global-MMLU 영어 대비 표(15개 언어 행), 한국어 행"
+    },
+    {
+      "no": 18,
+      "title": "Vision (이미지 입력)",
+      "issuer": "Anthropic (Claude Platform Docs)",
+      "grade": 1,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+      "date": "수정일 표기 없음",
+      "accessed": "2026-12-11",
+      "used": "요청당 이미지 수, 최대 픽셀, 한 장 용량, 요청 크기"
+    },
+    {
+      "no": 19,
+      "title": "Rate limits (요청 한도)",
+      "issuer": "Anthropic (Claude Platform Docs)",
+      "grade": 1,
+      "url": "https://platform.claude.com/docs/en/api/rate-limits",
+      "date": "수정일 표기 없음",
+      "accessed": "2026-12-11",
+      "used": "Start·Build·Scale 등급의 RPM·ITPM·OTPM"
+    },
+    {
+      "no": 20,
+      "title": "Tool reference (도구 참조)",
+      "issuer": "Anthropic (Claude Platform Docs)",
+      "grade": 1,
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference",
+      "date": "수정일 표기 없음",
+      "accessed": "2026-12-11",
+      "used": "Anthropic 제공 도구 표(서버 6, 클라이언트 6)"
+    },
+    {
+      "no": 21,
+      "title": "What's new in Claude Opus 5.5",
+      "issuer": "Anthropic (Claude Platform Docs)",
+      "grade": 1,
+      "url": "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5",
+      "date": "수정일 표기 없음",
+      "accessed": "2026-12-11",
+      "used": "지원 기능 목록, 사고를 끌 수 없음, tool_choice 제약, 컴퓨터 사용 도구 집합 변경"
+    },
+    {
+      "no": 22,
+      "title": "Why Claude switched models in your conversation with Opus 5 or Opus 5.5",
+      "issuer": "Anthropic (Claude 도움말 센터)",
+      "grade": 1,
+      "url": "https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5",
+      "date": "날짜 없이 'Updated yesterday'로만 표기",
+      "accessed": "2026-12-11",
+      "used": "분류기에 따른 모델 전환·차단 조건, 검증 프로그램"
+    },
+    {
+      "no": 23,
+      "title": "Claude Opus 5.5 — Intelligence, Performance & Price Analysis",
+      "issuer": "Artificial Analysis",
+      "grade": 3,
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+      "date": "발행일 표기 없음 · 속도와 지연은 최근 5일 측정 평균",
+      "accessed": "2026-12-11",
+      "used": "Intelligence Index v5.0.2, 출력 속도, 첫 토큰까지 걸린 시간(Anthropic API 엔드포인트)"
+    }
+  ],
+  "discarded": [
+    {
+      "title": "Claude Opus 5.5 (공식 변경 기록, 한국어)",
+      "issuer": "Anthropic",
+      "url": "https://claude.com/ko/changelog/claude-opus-5-5",
+      "reason": "성적서 3의 번역본이라 겹침"
+    }
+  ],
+  "failedOpen": [
+    {
+      "url": "https://epoch.ai/models/claude-opus-5-5",
+      "reason": "실행 환경의 네트워크 허용 목록 밖이라 열리지 않음. 연 문서에 세지 않음"
+    }
+  ]
+}

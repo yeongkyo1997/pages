@@ -1,0 +1,713 @@
+{
+ "read": "2026-12-11",
+ "survey": "2026-12-11",
+ "cells": [
+  {
+   "n": 1,
+   "name": "첫 출고일",
+   "meaning": "공개일",
+   "unit": "날짜",
+   "glass": "S-01",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    1,
+    2
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "date": "2026-09-22"
+   },
+   "show": "2026-09-22",
+   "detail": "개요 문서의 Released, 발표문 날짜"
+  },
+  {
+   "n": 2,
+   "name": "증류 마감일",
+   "meaning": "지식 기준 시점",
+   "unit": "연월",
+   "glass": "S-14",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    1,
+    12
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "month": "2026-06"
+   },
+   "show": "2026-06",
+   "detail": "신뢰 지식 기준과 학습 자료 기준 모두 2026년 6월"
+  },
+  {
+   "n": 3,
+   "name": "출고 종료일",
+   "meaning": "지원 종료(예정)일",
+   "unit": "날짜",
+   "glass": "S-14",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    1,
+    7
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "date": "2027-09-22",
+    "notBefore": true
+   },
+   "show": "2027-09-22 이후",
+   "detail": "Not sooner than September 22, 2027"
+  },
+  {
+   "n": 4,
+   "name": "앞 통 출고일",
+   "meaning": "직전 세대의 공개일",
+   "unit": "날짜",
+   "glass": "S-13",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    8
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "date": "2026-07-24",
+    "model": "Claude Opus 5"
+   },
+   "show": "2026-07-24",
+   "detail": "직전 세대 Claude Opus 5"
+  },
+  {
+   "n": 5,
+   "name": "같은 증류소 통 수",
+   "meaning": "공식 목록의 같은 계열 모델 수",
+   "unit": "개",
+   "glass": "S-13",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    6
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "count": 21
+   },
+   "show": "21개",
+   "detail": "모델 개요의 전체 모델 표에 실린 Claude 모델 수"
+  },
+  {
+   "n": 6,
+   "name": "충전량",
+   "meaning": "컨텍스트 창",
+   "unit": "토큰",
+   "glass": "S-04",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    1,
+    6
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "tokens": 1000000
+   },
+   "show": "1,000,000 토큰",
+   "detail": "문서 표기 1M tokens"
+  },
+  {
+   "n": 7,
+   "name": "수기 한 통",
+   "meaning": "최대 출력 길이",
+   "unit": "토큰",
+   "glass": "S-04, S-07",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    1,
+    6
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "tokens": 128000,
+    "batchBeta": 300000
+   },
+   "show": "128,000 토큰",
+   "detail": "동기 Messages API 기준 128K, 일괄 처리 베타 300K"
+  },
+  {
+   "n": 8,
+   "name": "원료값",
+   "meaning": "입력 가격",
+   "unit": "USD / 100만 토큰",
+   "glass": "S-06, S-12",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    1,
+    4
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "usd": 4
+   },
+   "show": "4 USD",
+   "detail": "기본 입력 가격"
+  },
+  {
+   "n": 9,
+   "name": "원액값",
+   "meaning": "출력 가격",
+   "unit": "USD / 100만 토큰",
+   "glass": "S-12",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    1,
+    4
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "usd": 20
+   },
+   "show": "20 USD",
+   "detail": "기본 출력 가격"
+  },
+  {
+   "n": 10,
+   "name": "재증류 할인",
+   "meaning": "할인 가격과 할인율",
+   "unit": "USD, %",
+   "glass": "S-06",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    4,
+    5
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "cacheRead": 0.2,
+    "cacheMult": 0.05,
+    "batchIn": 2,
+    "batchOut": 10,
+    "batchPct": 50
+   },
+   "show": "캐시 읽기 0.20 USD",
+   "detail": "캐시 읽기 0.05배(95% 할인), 일괄 처리 50% 할인"
+  },
+  {
+   "n": 11,
+   "name": "앞 통 제원",
+   "meaning": "직전 세대의 컨텍스트 창, 최대 출력, 가격",
+   "unit": "토큰, USD",
+   "glass": "S-13",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    6,
+    8
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "model": "Claude Opus 5",
+    "ctx": 1000000,
+    "out": 128000,
+    "inUsd": 5,
+    "outUsd": 25
+   },
+   "show": "1,000,000 토큰",
+   "detail": "Opus 5: 1M, 128K, 5 / 25 USD"
+  },
+  {
+   "n": 12,
+   "name": "제조장 분석 성적",
+   "meaning": "개발사가 발표한 평가 결과",
+   "unit": "%",
+   "glass": "S-15",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    2,
+    3
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "tests": [
+     {
+      "test": "Terminal-Bench 4.0",
+      "score": 66.4,
+      "max": 100,
+      "unit": "%",
+      "cond": "적응형 사고 xhigh 노력, 안전장치 켬, 표준오차 ±2.6",
+      "date": "2026-09-22",
+      "src": 2
+     },
+     {
+      "test": "Humanity's Last Exam",
+      "score": 67.7,
+      "max": 100,
+      "unit": "%",
+      "cond": "도구 사용, max 노력",
+      "date": "2026-09-22",
+      "src": 2
+     },
+     {
+      "test": "FrontierCode v1.1 (Main)",
+      "score": 54.4,
+      "max": 100,
+      "unit": "%",
+      "cond": "max 노력",
+      "date": "2026-09-22",
+      "src": 2
+     },
+     {
+      "test": "ProgramBench",
+      "score": 91.2,
+      "max": 100,
+      "unit": "%",
+      "cond": "166과제, mini-swe-agent, 시간 제한 없음",
+      "date": "2026-09-22",
+      "src": 3
+     }
+    ]
+   },
+   "show": "4건",
+   "detail": "발표문과 시스템 카드"
+  },
+  {
+   "n": 13,
+   "name": "제3자 분석 성적",
+   "meaning": "제3자가 측정한 평가 결과",
+   "unit": "%",
+   "glass": "S-15",
+   "state": "찬 병",
+   "measurer": "제3자 측정",
+   "src": [
+    19
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "tests": [
+     {
+      "test": "Terminal-Bench 4.0",
+      "score": 59.6,
+      "max": 100,
+      "unit": "%",
+      "cond": "Max 노력, Default Fallback 구성",
+      "date": "열람일 표기",
+      "src": 19
+     },
+     {
+      "test": "Humanity's Last Exam",
+      "score": 61.4,
+      "max": 100,
+      "unit": "%",
+      "cond": "Max 노력, Default Fallback 구성",
+      "date": "열람일 표기",
+      "src": 19
+     },
+     {
+      "test": "Artificial Analysis Intelligence Index v5.0.2",
+      "score": 59,
+      "max": null,
+      "unit": "점",
+      "cond": "9개 평가 종합, Max 구성",
+      "date": "열람일 표기",
+      "src": 19
+     }
+    ]
+   },
+   "show": "3건",
+   "detail": "Artificial Analysis 측정"
+  },
+  {
+   "n": 14,
+   "name": "유출 속도",
+   "meaning": "출력 속도",
+   "unit": "토큰 / 초",
+   "glass": "S-05",
+   "state": "찬 병",
+   "measurer": "제3자 측정",
+   "src": [
+    19
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "tps": 117
+   },
+   "show": "117 토큰/초",
+   "detail": "생각 토큰 포함 종단 출력 속도, 열람일 앞 5일 평균, Max 구성"
+  },
+  {
+   "n": 15,
+   "name": "첫 방울까지",
+   "meaning": "첫 토큰까지 지연",
+   "unit": "초",
+   "glass": "S-05",
+   "state": "찬 병",
+   "measurer": "제3자 측정",
+   "src": [
+    19
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "sec": 332.5
+   },
+   "show": "332.50초",
+   "detail": "첫 답 토큰까지, 생각 시간 포함, Max 구성"
+  },
+  {
+   "n": 16,
+   "name": "투입 한도",
+   "meaning": "요청 한도",
+   "unit": "회, 토큰",
+   "glass": "S-05",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    16
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "tier": "Start",
+    "rpm": 4000,
+    "itpm": 2000000,
+    "otpm": 400000
+   },
+   "show": "분당 4,000회",
+   "detail": "Start 등급: 분당 4,000회, 입력 200만, 출력 40만 토큰"
+  },
+  {
+   "n": 17,
+   "name": "원료 슈트 수",
+   "meaning": "입력 형식의 수와 출력 형식의 수",
+   "unit": "개",
+   "glass": "S-04",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    1,
+    14
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "inputs": [
+     "글",
+     "이미지",
+     "파일(PDF)"
+    ],
+    "outputs": [
+     "글"
+    ]
+   },
+   "show": "입력 3 · 출력 1",
+   "detail": "개요의 글·이미지 → 글, PDF 지원 문서"
+  },
+  {
+   "n": 18,
+   "name": "슈트 구경",
+   "meaning": "이미지·파일 입력 한도",
+   "unit": "장, px, MB, 쪽",
+   "glass": "S-04",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    13,
+    14
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "images": 600,
+    "px": 8000,
+    "mb": 10,
+    "pdfPages": 600,
+    "reqMb": 128
+   },
+   "show": "이미지 600장",
+   "detail": "요청당 이미지 600장, 장당 8000×8000px·10MB, PDF 600쪽, 요청 128MB"
+  },
+  {
+   "n": 19,
+   "name": "부속 설비 수",
+   "meaning": "공식 문서에 적힌 도구·기능의 수",
+   "unit": "개",
+   "glass": "S-01",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    5
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "count": 12,
+    "list": [
+     "메시지별 노력",
+     "대화 중 시스템 메시지",
+     "작업 예산",
+     "프롬프트 캐싱",
+     "일괄 처리",
+     "파일 API",
+     "PDF 지원",
+     "비전",
+     "서버·클라이언트 도구",
+     "빠른 모드",
+     "메시지 속 도구 정의",
+     "요청형 압축"
+    ]
+   },
+   "show": "12개",
+   "detail": "새 기능 문서의 기능 지원 절"
+  },
+  {
+   "n": 20,
+   "name": "출하 경로 수",
+   "meaning": "제공 경로의 수",
+   "unit": "곳",
+   "glass": "S-01",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    1,
+    18
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "count": 9,
+    "list": [
+     "Claude API",
+     "Amazon Bedrock",
+     "Amazon Bedrock(bedrock-runtime)",
+     "Claude Platform on AWS",
+     "Google Cloud(Google 관리)",
+     "Google Cloud(Anthropic 관리)",
+     "Microsoft Foundry",
+     "Claude 앱",
+     "Claude Code"
+    ]
+   },
+   "show": "9곳",
+   "detail": "개요 플랫폼 7곳과 변경 기록의 앱 2곳"
+  },
+  {
+   "n": 21,
+   "name": "표기 언어 수",
+   "meaning": "지원 언어의 수, 한국어 수치",
+   "unit": "개, %",
+   "glass": "뒷면 표시",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    15
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "count": 15,
+    "korean": 99.1,
+    "list": [
+     "영어",
+     "스페인어",
+     "포르투갈어(브라질)",
+     "이탈리아어",
+     "프랑스어",
+     "인도네시아어",
+     "독일어",
+     "아랍어",
+     "중국어(간체)",
+     "한국어",
+     "일본어",
+     "힌디어",
+     "벵골어",
+     "스와힐리어",
+     "요루바어"
+    ]
+   },
+   "show": "15개 언어",
+   "detail": "Global-MMLU 표, 한국어는 영어 점수의 99.1%"
+  },
+  {
+   "n": 22,
+   "name": "방울당 글자",
+   "meaning": "토큰과 글자의 환산 비율",
+   "unit": "글자 / 토큰",
+   "glass": "S-11",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    1
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "cpt": 2.5,
+    "lang": null
+   },
+   "show": "2.5 글자/토큰",
+   "detail": "100만 토큰 ≈ 유니코드 250만 자(언어 미지정)"
+  },
+  {
+   "n": 23,
+   "name": "메탄올 검사",
+   "meaning": "안전·정직성 평가 수치",
+   "unit": "시험의 단위",
+   "glass": "S-09",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    3
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "test": "AA-Omniscience 사실성 순점수",
+    "score": 0.58,
+    "max": 1,
+    "min": -1,
+    "extra": {
+     "test": "샌드박스 탈출·조작 시도",
+     "pct": 1.5
+    }
+   },
+   "show": "순점수 0.58",
+   "detail": "정답 비율 − 오답 비율, 안전장치 없이 1.5% 탈출 시도"
+  },
+  {
+   "n": 24,
+   "name": "봉한 통 수",
+   "meaning": "공개하지 않은 수치의 개수",
+   "unit": "개",
+   "glass": "S-14",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    3
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "count": 1,
+    "list": [
+     "학습 자료의 구성(proprietary mix)"
+    ]
+   },
+   "show": "1개",
+   "detail": "시스템 카드 1.1절"
+  },
+  {
+   "n": 25,
+   "name": "증류 성적",
+   "meaning": "요약 관련 평가",
+   "unit": "%",
+   "glass": "S-09",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    3,
+    19
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "test": "요약 요청 때 감춘 변경을 밝힌 비율",
+    "score": 96.9,
+    "max": 100,
+    "cond": "작업 요약을 요청하는 후속 질문, 95% 신뢰구간",
+    "date": "2026-09-22",
+    "extra": [
+     {
+      "test": "AA-LCR v1.1(장문 추론)",
+      "score": 84.7,
+      "measurer": "제3자 측정",
+      "src": 19
+     }
+    ]
+   },
+   "show": "96.9%",
+   "detail": "시스템 카드 6.5.4.4 자발적 공개율"
+  },
+  {
+   "n": 26,
+   "name": "숙성 보관료",
+   "meaning": "캐시 쓰기 가격과 유지 시간",
+   "unit": "USD / 100만 토큰, 분",
+   "glass": "S-06",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    4,
+    1
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "w5": 5,
+    "w5min": 5,
+    "w60": 8,
+    "w60min": 60
+   },
+   "show": "5분 5 USD · 1시간 8 USD",
+   "detail": "5분 쓰기 1.25배, 1시간 쓰기 2배"
+  },
+  {
+   "n": 27,
+   "name": "형제 통 제원",
+   "meaning": "형제 모델의 컨텍스트 창과 최대 출력",
+   "unit": "토큰",
+   "glass": "S-13",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    6,
+    9,
+    10,
+    11
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "sibs": [
+     {
+      "model": "Claude Sonnet 5.5",
+      "date": "2026-09-28",
+      "ctx": 1000000,
+      "out": 128000,
+      "src": 9
+     },
+     {
+      "model": "Claude Haiku 5.5",
+      "date": "2026-10-07",
+      "ctx": 1000000,
+      "out": 128000,
+      "src": 10
+     },
+     {
+      "model": "Claude Fable 5.2",
+      "date": "2026-11-09",
+      "ctx": 1000000,
+      "out": 128000,
+      "src": 11
+     }
+    ]
+   },
+   "show": "모두 1M · 128K",
+   "detail": "최신 목록 세 통"
+  },
+  {
+   "n": 28,
+   "name": "일괄 출하가",
+   "meaning": "일괄 처리 가격과 최대 처리 시간",
+   "unit": "USD / 100만 토큰, 시간",
+   "glass": "S-10",
+   "state": "찬 병",
+   "measurer": "제조장 발표",
+   "src": [
+    4,
+    17
+   ],
+   "read": "2026-12-11",
+   "v": {
+    "inUsd": 2,
+    "outUsd": 10,
+    "maxHours": 24,
+    "typicalHours": 1
+   },
+   "show": "2 / 10 USD · 24시간",
+   "detail": "대부분 1시간 안, 24시간이면 만료"
+  }
+ ]
+}

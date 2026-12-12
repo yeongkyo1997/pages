@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+._*
+
+# 에디터
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node (빌드는 내장 모듈만 쓰지만 혹시 모를 설치 흔적)
+node_modules/
+npm-debug.log*
+
+# 로컬 설정·비밀
+.env
+.env.*
+.claude/settings.local.json
