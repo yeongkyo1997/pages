@@ -1,0 +1,40 @@
+{
+  "_note": "채택 출처. 번호는 페이지의 판정 스티커와 속지 '녹음 출처' 줄 번호다. 열람일은 모두 조사일(환경이 알려 준 날짜) 2026-12-11.",
+  "surveyDate": "2026-12-11",
+  "sources": [
+    {"n":1,"grade":1,"title":"Claude Opus 5.5 (모델 개요)","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/models/opus-5-5/overview","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":2,"grade":1,"title":"Models overview","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/about-claude/models/overview","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":3,"grade":1,"title":"Pricing","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/about-claude/pricing","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":4,"grade":1,"title":"Model deprecations","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/about-claude/model-deprecations","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":5,"grade":1,"title":"Context windows","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/build-with-claude/context-windows","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":6,"grade":1,"title":"Rate limits","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/api/rate-limits","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":7,"grade":1,"title":"Vision","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/build-with-claude/vision","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":8,"grade":1,"title":"PDF support","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/build-with-claude/pdf-support","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":9,"grade":1,"title":"Multilingual support","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/build-with-claude/multilingual-support","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":10,"grade":1,"title":"Tool reference","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":11,"grade":1,"title":"Claude Opus 5 (모델 개요)","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/models/opus-5/overview","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":12,"grade":1,"title":"Claude Sonnet 5.5 (모델 개요)","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/models/sonnet-5-5/overview","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":13,"grade":1,"title":"Claude Haiku 5.5 (모델 개요)","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/models/haiku-5-5/overview","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":14,"grade":1,"title":"Claude Fable 5.2 (모델 개요)","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/models/fable-5-2/overview","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":15,"grade":1,"title":"Claude Opus 4.8 (모델 개요)","org":"Anthropic · Claude Docs","url":"https://platform.claude.com/docs/en/models/opus-4-8/overview","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":16,"grade":1,"title":"System Card: Claude Opus 5.5 (PDF)","org":"Anthropic","url":"https://www.anthropic.com/claude-opus-5-5-system-card","date":"2026-09-22 (표지 날짜)","accessed":"2026-12-11","note":"열면 assets.claude.com의 PDF로 넘어간다"},
+    {"n":17,"grade":1,"title":"How up-to-date is Claude's training data?","org":"Anthropic · Claude Help Center","url":"https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":18,"grade":1,"title":"Use Claude's chat search and memory to build on previous context","org":"Anthropic · Claude Help Center","url":"https://support.claude.com/en/articles/11817273-use-claudes-chat-search-and-memory","date":"'Updated yesterday'로만 표기(날짜 없음)","accessed":"2026-12-11"},
+    {"n":19,"grade":1,"title":"How Claude remembers your project","org":"Anthropic · Claude Code Docs","url":"https://code.claude.com/docs/en/memory","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":20,"grade":1,"title":"Use Claude Code in the cloud","org":"Anthropic · Claude Code Docs","url":"https://code.claude.com/docs/en/claude-code-on-the-web","date":"문서 날짜 표기 없음","accessed":"2026-12-11"},
+    {"n":21,"grade":1,"title":"Usage Policy","org":"Anthropic","url":"https://www.anthropic.com/legal/aup","date":"시행일 2026-12-08","accessed":"2026-12-11"},
+    {"n":22,"grade":1,"title":"Transparency Hub (Model Report)","org":"Anthropic","url":"https://www.anthropic.com/transparency","date":"'October 2, 2026' 표기(수정일인지 불명)","accessed":"2026-12-11"},
+    {"n":23,"grade":2,"title":"Introducing Claude Opus 5.5","org":"Anthropic · News","url":"https://www.anthropic.com/news/claude-opus-5-5","date":"2026-09-22","accessed":"2026-12-11"},
+    {"n":24,"grade":2,"title":"Claude Opus 5.5 (변경 기록)","org":"Anthropic · Claude 변경 기록","url":"https://claude.com/changelog/claude-opus-5-5","date":"2026-09-22","accessed":"2026-12-11"},
+    {"n":25,"grade":3,"title":"Claude Opus 5.5 Models - Intelligence, Performance & Price Comparison","org":"Artificial Analysis","url":"https://artificialanalysis.ai/models/claude-opus-5-5","date":"페이지 날짜 표기 없음(속도·지연은 지난 5일 평균)","accessed":"2026-12-11"},
+    {"n":26,"grade":3,"title":"AA-LCR(Artificial Analysis Long Context Reasoning) 소개 글","org":"Artificial Analysis","url":"https://artificialanalysis.ai/articles/announcing-aa-lcr","date":"2025-08-05","accessed":"2026-12-11"}
+  ],
+  "unopened": [
+    {"url":"https://simonwillison.net/2026/Apr/20/claude-token-counts/","why":"세션 네트워크 허용 목록 밖이라 열리지 않음"},
+    {"url":"https://www.deeplearning.ai/the-batch/claude-opus-5-5-leaps-forward","why":"세션 네트워크 허용 목록 밖이라 열리지 않음"},
+    {"url":"https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data","why":"세션 네트워크 허용 목록 밖이라 열리지 않음"}
+  ],
+  "discarded": [
+    {"url":"https://artificialanalysis.ai/models/claude-opus-5-5-medium/providers","why":"열어 보니 Max 변형 수치를 보여 주어 Medium 값의 근거로 쓰지 않음"}
+  ]
+}
