@@ -136,8 +136,16 @@
       return { x: lerp(P.x, Qs.x, e), y: lerp(P.y, Qs.y, e) + arc, a: lerp(P.a, Qs.a, e), l: lg(P.l, Qs.l, e), t: lg(P.t, Qs.t, e), tag: i ? '10번' : '8번', tagA: 1 - e2 };
     });
   }
-  function strips(g, p) {
-    const S = stripState(g, p); if (!S.length) return;
+  // S-06 끝(p 0.9-1): 깎여 나온 띠가 홈에서 떠올라 이 전환 p=0의 자리(A0)에 선다. rise 0 = 홈 안, 1 = 뜬 자리
+  function chips(g, rise) {
+    const S = stripState(g, 0); if (!S.length) return;
+    const geo = SC['S-06'].geo(), L = geo.L, gys = [L.y0 + geo.GA.d, L.y0 + geo.GB.d], c0 = camT(0), k0 = c0.s * Math.min(g.W, g.H);
+    const e = sm(rise);
+    drawStrips(g, S.map((s, i) => ({ ...s, y: lerp(g.H / 2 + (gys[i] - c0.y) * k0, s.y, e), tagA: smr(0.4, 0.9, rise) })));
+  }
+  function strips(g, p) { drawStrips(g, stripState(g, p)); }
+  function drawStrips(g, S) {
+    if (!S.length) return;
     const c = g.c; c.save(); g.screen();
     for (const s of S) {
       c.save(); c.translate(s.x, s.y); c.rotate(s.a);
@@ -180,7 +188,12 @@
       if (s6 && s6.mid && f6 > 0) { c.save(); c.globalAlpha = f6; const g6 = Object.create(g); g6.th = () => 1; try { s6.mid(g6, 1); } catch (e) { /* 앞 장면이 없으면 빈 벽 */ } c.restore(); g.world(); }
       if (s7 && s7.scene0) {
         const geo = s6 && s6.geo ? s6.geo() : null, floor = geo && !geo.L.P ? geo.L.st.by + 0.004 - O7.y : 0.25;
-        const g2 = offG(g, O7); g2.world(); s7.scene0(g2, 'safe', lerp(0.25, Math.max(0.25, floor), f6), E.W >= E.H ? null : -0.33); g.world();
+        const rev = g.still ? 1 : smr(0, 0.14, p);
+        if (rev > 0) {
+          c.save(); g.screen(); c.beginPath(); c.rect(g.W * (1 - rev), 0, g.W * rev + 1, g.H); c.clip();
+          const g2 = offG(g, O7); g2.world(); s7.scene0(g2, 'safe', lerp(0.25, Math.max(0.25, floor), f6), E.W >= E.H ? null : -0.33);
+          c.restore(); g.world();
+        }
       }
       refract(g, lidGeo(g, g.still ? p : sc.pL.mid));
     },
@@ -190,6 +203,7 @@
       if (g.still) stillIII(g, p);
     },
     cuts: [0, 0.25, 0.5, 0.75, 1],
-    cutCap: (i) => ['홈에서 깎여 나온 구리 띠 둘', '덮개가 내려와 화면을 덮음', '유리에 새겨지는 III', '검정관의 걸쇠가 닫힘', '유리 너머 회전 주둥이'][i]
+    cutCap: (i) => ['홈에서 깎여 나온 구리 띠 둘', '덮개가 내려와 화면을 덮음', '유리에 새겨지는 III', '검정관의 걸쇠가 닫힘', '유리 너머 회전 주둥이'][i],
+    chips
   };
 })();

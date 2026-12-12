@@ -94,6 +94,11 @@
         const gr = c.createLinearGradient(wx, wy, wx + 1.1, wy + 0.9);
         gr.addColorStop(0, rgba('paper', 0.10 * lt)); gr.addColorStop(clamp(lt * 0.9), rgba('paper', 0.05 * lt)); gr.addColorStop(Math.min(1, lt * 0.9 + 0.08), 'rgba(0,0,0,0)');
         c.fillStyle = gr; c.fillRect(-1.2, -0.6, 2.4, 1.2);
+        // 창빛이 뒷벽에 떨어진 면: 창에서 오른쪽 아래로 기운 세 칸(창살 그림자 둘 사이). 워시 스틸 뒤 벽은 밝고 웜 텁 쪽 벽은 어둡다
+        const y0 = -0.22, y1 = 0.37, sk = 0.3, x0 = -0.37, w = 0.2, m = 0.007;
+        const quad = (a, b, al) => { c.beginPath(); c.moveTo(a, y0); c.lineTo(b, y0); c.lineTo(b + sk, y1); c.lineTo(a + sk, y1); c.closePath(); c.fillStyle = rgba('paper', al); c.fill(); };
+        quad(x0 - 0.014, x0 + w + 0.014, 0.03 * lt);
+        for (let i = 0; i < 3; i++) quad(x0 + w * i / 3 + (i ? m : 0), x0 + w * (i + 1) / 3 - (i < 2 ? m : 0), 0.075 * lt);
       }
     },
     mid(g, p, sc) {
@@ -135,7 +140,9 @@
       }
       // 웜 텁(찬물)과 코일: 첫 출고 뒤 지난 날수만큼 감긴다
       c.fillStyle = mix('ink', 'soot', 0.2); c.fillRect(TUB.x, TUB.y, TUB.w, TUB.h);
-      c.fillStyle = rgba('paper', 0.05); c.fillRect(TUB.x + 0.006, TUB.y + 0.02, TUB.w - 0.012, TUB.h - 0.026);
+      { const wg = c.createLinearGradient(0, TUB.y + 0.02, 0, TUB.y + TUB.h); wg.addColorStop(0, rgba('paper', 0.26)); wg.addColorStop(1, rgba('paper', 0.11));
+        c.fillStyle = wg; c.fillRect(TUB.x + 0.006, TUB.y + 0.02, TUB.w - 0.012, TUB.h - 0.026);
+        line(g, TUB.x + 0.006, TUB.y + 0.02, TUB.x + TUB.w - 0.006, TUB.y + 0.02, rgba('paper', 0.6), 1.5); }   // 찬물과 수면
       c.strokeStyle = rgba('cu', 0.55); lw(g, 2); c.strokeRect(TUB.x, TUB.y, TUB.w, TUB.h);
       for (let i = 1; i < 4; i++) line(g, TUB.x, TUB.y + TUB.h * i / 4, TUB.x + TUB.w, TUB.y + TUB.h * i / 4, rgba('ink', 0.9), 3);
       if (turns > 0) {
@@ -194,13 +201,20 @@
       c.strokeStyle = mix('brass', 'soot', 0.55); lw(g, 4); c.strokeRect(bx - 0.0425, by - 0.035, 0.085, 0.07);
       rect(g, bx - 0.045, by + 0.037, 0.09, 0.004, mix('brass', 'soot', 0.55));
       // 새벽 전: 창빛이 닿기 전의 방은 그을음 속에 잠겨 있다(접사 동안은 열빛이 비춘다)
-      const dark = 0.93 * (1 - lt) * (1 - smr(20, 60, g.s));
-      if (dark > 0.01) { c.save(); g.screen(); c.fillStyle = rgba('soot', dark); c.fillRect(0, 0, g.W, g.H); c.restore(); g.world(); }
+      const dark = 0.93 * (1 - smr(20, 60, g.s));
+      if (dark > 0.01 && lt < 1) {
+        c.save(); g.screen();
+        const D = Math.hypot(g.W, g.H), ux = g.W / D, uy = g.H / D, sf = 0.3, e = lt * (1 + sf) * D;   // 창 쪽 모서리에서 대각선으로
+        const gr = c.createLinearGradient(ux * (e - sf * D), uy * (e - sf * D), ux * e, uy * e);
+        gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, rgba('soot', dark));
+        c.fillStyle = gr; c.fillRect(0, 0, g.W, g.H); c.restore(); g.world();
+      }
     },
     near(g, p) {
       const c = g.c;
       // 첫 화면: 아래 가장자리부터 달아오른 구리빛이 면으로 덮여 올라온다
-      if (p < 0.13) { wipe(g, 'up', smr(0.0, 0.1, p) * 0.55, rgba('cu', 0.35), 0.35); }
+      const cov = smr(0, 0.11, p) * (1 - smr(0.22, 0.33, p));
+      if (cov > 0) wipe(g, 'up', cov, rgba('cu', 0.35 * (1 - 0.7 * smr(20, 60, g.s))), 0.35);
       // 앞 유리의 물방울(세이프 거리에서만)
       if (p > 0.66 && p < 0.92) {
         const r = rng(11); c.save(); g.screen();
