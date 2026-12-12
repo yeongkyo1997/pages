@@ -101,7 +101,7 @@ export function stageHTML(sc, D) {
     case 'A7': return `
       ${giant('A7', '109', '토큰/초', ok(25), `Artificial Analysis 측정(제3자) · Medium effort · Anthropic API · 지난 5일 평균`)}
       <div class="sw3" role="radiogroup" aria-label="고속 더빙 배속(설명용)">
-        ${btn('A7-r1', '1배', 'role="radio" aria-checked="true" data-r="1"')}${btn('A7-r2', '2배', 'role="radio" aria-checked="false" data-r="2"')}${btn('A7-r4', '4배', 'role="radio" aria-checked="false" data-r="4"')}<span class="xs">배속은 설명용</span></div>
+        ${btn('A7-r1', '1배', 'role="radio" aria-checked="false" data-r="1"')}${btn('A7-r2', '2배', 'role="radio" aria-checked="true" data-r="2"')}${btn('A7-r4', '4배', 'role="radio" aria-checked="false" data-r="4"')}<span class="xs">배속은 설명용</span></div>
       <div class="meters" id="A7-meters" aria-label="대역 레벨"><span data-b="hi">고역</span><span data-b="mid">중역</span><span data-b="lo">저역</span></div>
       <p class="dub pane" id="A7-dub" aria-label="더빙된 글"></p>
       ${lab('A7:sec', '1초 구간 <i class="x">길이<em>설명용</em></i>')}
@@ -175,7 +175,7 @@ export function stageHTML(sc, D) {
       <div class="req" role="radiogroup" aria-label="부탁한 길이">${btn('B5-q0', '짧게', 'role="radio" aria-checked="false" data-q="0.4"')}${btn('B5-q1', '보통', 'role="radio" aria-checked="true" data-q="0.8"')}${btn('B5-q2', '아주 길게', 'role="radio" aria-checked="false" data-q="2.5"')}<span class="xs">길이 비율은 설명용</span></div>
       ${btn('B5-more', '이어서', 'hidden')}
       ${lab('B5:drv', `6번 ÷ 7번 = <b class="n d">7.8번</b> <small>(1M ÷ 128K)</small> · 9번 ÷ 8번 = <b class="n d">5배</b> <small>(바늘)</small>`, 'wide')}
-      ${lab('B5:split', `나눠 녹음한 횟수 <b class="n l" id="B5-splits">${spec.log.splits ?? '집계 안 됨'}</b>`)}`;
+      ${lab('B5:split', `나눠 녹음한 횟수 <b class="n l" id="B5-splits">${spec.log.splits ?? '집계 안 됨'}</b>${spec.log.splits ? '번' : ''}`)}`;
 
     case 'B6': return `
       ${giant('B6', '30초', '6번 ÷ 16번 × 60', '<span class="st drv">파생 값</span>', `16번 Start 등급 분당 입력 <b class="n r">2,000,000</b> 토큰 ${ok(6)}`, 'd')}
@@ -262,7 +262,7 @@ export function linerHTML(D) {
       <dt>채택 출처 수</dt><dd><b class="n l">${L.adopted}</b>건</dd><dt>버린 문서 수</dt><dd><b class="n l">${L.discarded}</b>건</dd>
       <dt>수치표</dt><dd>조회한 칸 <b class="n l">${L.cellsQueried}</b> · 확인한 칸 <b class="n l">${L.cellsConfirmed}</b> · 빈 칸 <b class="n l">${L.cellsEmpty}</b></dd>
       <dt>문서 속 지시</dt><dd><b class="n l">${L.docInstructions}</b>건 만남, 따르지 않음</dd>
-      <dt>나눠 녹음한 횟수</dt><dd><b class="n l">${L.splits ?? '집계 안 됨'}</b></dd>
+      <dt>나눠 녹음한 횟수</dt><dd><b class="n l">${L.splits ?? '집계 안 됨'}</b>${L.breaks ? `번. 끊긴 자리 <b class="n l">${L.breaks.summary + L.breaks.interrupt + L.breaks.restart}</b>곳(맥락 요약 <b class="n l">${L.breaks.summary}</b> · 사용자 중단 <b class="n l">${L.breaks.interrupt}</b> · 작업 재시작 <b class="n l">${L.breaks.restart}</b>)에서 이어 녹음` : ''}</dd>
       <dt>조사일</dt><dd><b class="n l">${SURVEY}</b></dd></dl>
     <h4>이 테이프의 실측 (페이지가 잰 값)</h4><dl class="log" id="selfcount"></dl></section>
   </div>`;

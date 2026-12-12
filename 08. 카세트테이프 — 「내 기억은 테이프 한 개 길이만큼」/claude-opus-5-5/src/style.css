@@ -51,9 +51,9 @@ main { position: relative; z-index: 1; padding-top: 0; }
 @media (max-width: 720px) { .sc.pin { height: calc(var(--hm) * 1svh); } .gap { height: 40svh; } .sc.flow.cover, .sc.flow.liner { min-height: calc(var(--hm) * 1svh); } }
 
 /* 케이스 뚜껑: 핀에 들어서는 순간 경첩을 축으로 젖혀진다 */
-.lid { position: absolute; inset: 0; background: var(--ch); transform-origin: 50% 0; transform: perspective(1400px) rotateX(-96deg); display: flex; flex-direction: column; justify-content: flex-end; padding: 6svh 6vw; backface-visibility: hidden; border-bottom: 2px solid var(--cr2); }
-.lid span { font: clamp(48px, 14vw, 180px)/0.9 var(--head); color: var(--cr2); }
-.lid b { font: 400 clamp(20px, 4vw, 40px) var(--head); color: var(--cr5); }
+.lid { position: absolute; inset: 0; background: var(--cr); transform-origin: 50% 0; transform: perspective(1400px) rotateX(-96deg); display: flex; flex-direction: column; justify-content: flex-end; padding: 6svh 6vw; backface-visibility: hidden; border-bottom: 2px solid var(--ol); box-shadow: inset 0 0 0 10px var(--cr), inset 0 0 0 11px var(--ol); }
+.lid span { font: clamp(48px, 14vw, 180px)/0.9 var(--head); color: var(--ch); }
+.lid b { font: 400 clamp(20px, 4vw, 40px) var(--head); color: var(--ol); }
 
 /* 거대한 곡 번호 (캔버스가 가닥으로 채운다. DOM 글자는 제목이자 자리) */
 .songnum { position: absolute; left: 0; right: 0; top: 50%; margin: 0; transform: translateY(-50%); text-align: center; pointer-events: none; font-weight: 400; transform-origin: 50% 50%; }
@@ -179,7 +179,7 @@ main { position: relative; z-index: 1; padding-top: 0; }
 .rm-only { display: none; }
 
 /* A6 */
-.pushed { position: absolute; z-index: 4; right: max(12px, var(--sar)); top: calc(var(--ctrh) + 20px + var(--sat)); width: min(360px, 44vw); max-height: 34svh; overflow: hidden; margin: 0; padding: 6px 8px 6px 26px; font-size: 13px; color: var(--cr5); }
+.pushed { position: absolute; z-index: 4; left: max(12px, var(--sal)); top: calc(var(--ctrh) + 92px + var(--sat)); width: min(360px, 44vw); max-height: 34svh; overflow: hidden; margin: 0; padding: 6px 8px 6px 26px; font-size: 13px; color: var(--cr5); }
 .pushed li { text-decoration: line-through; text-decoration-color: var(--cr2); }
 .pushed li.trace { opacity: .4; }
 .loopcells { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
@@ -244,7 +244,7 @@ main { position: relative; z-index: 1; padding-top: 0; }
 .case small { font: 10px var(--mono); }
 
 /* B4 */
-.hissline { position: absolute; z-index: 3; left: 6vw; right: 6vw; top: 40svh; margin: 0; text-align: center; font: 600 clamp(20px, 3.2vw, 38px)/1.4 var(--body); }
+.hissline { position: absolute; z-index: 3; left: 6vw; right: 6vw; top: 58svh; margin: 0; text-align: center; font: 600 clamp(20px, 3.2vw, 38px)/1.4 var(--body); }
 .hissline .blur { filter: blur(2.5px); }
 .knob { position: relative; width: 56px; height: 56px; border-radius: 50%; background: var(--ch); border: 2px solid var(--cr5); touch-action: pan-y; cursor: ew-resize; user-select: none; display: grid; place-items: center; font: 600 14px var(--mono); }
 .knob::after { content: ''; position: absolute; left: 50%; top: 4px; width: 2px; height: 14px; background: var(--am); transform-origin: 50% 24px; transform: translateX(-50%) rotate(var(--rot, -135deg)); }
@@ -264,9 +264,9 @@ main { position: relative; z-index: 1; padding-top: 0; }
 .card .st.self { background: var(--ch); }
 #B7-play { position: absolute; z-index: 6; left: 50%; bottom: calc(15svh + var(--sab)); transform: translateX(-50%); font-size: 20px; }
 .marks { position: absolute; z-index: 4; left: 50%; transform: translateX(-50%); top: 30svh; display: grid; gap: 8px; justify-items: center; }
-.marks span { font-size: 14px; background: var(--ch8); padding: 4px 10px; outline: 1px dashed var(--cr5); outline-offset: 3px; transform: translateX(-120vw); }
+.marks > span { font-size: 14px; background: var(--ch8); padding: 4px 10px; outline: 1px dashed var(--cr5); outline-offset: 3px; transform: translateX(-120vw); }
 .ejst { position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); bottom: calc(15svh + var(--sab)); display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: min(760px, 94vw); }
-.ejst span { background: var(--cr); color: var(--ch); padding: 4px 10px; font-size: 14px; box-shadow: 0 0 0 1px var(--ch); transform: translateY(40svh); }
+.ejst > span { background: var(--cr); color: var(--ch); padding: 4px 10px; font-size: 14px; box-shadow: 0 0 0 1px var(--ch); transform: translateY(120svh); }
 .ejst ~ .note { position: absolute; left: max(16px, var(--sal)); top: calc(var(--ctrh) + 20px + var(--sat)); }
 @media (max-width: 720px) { .ejst { bottom: calc(21svh + 8px); } .card { width: calc(100vw - 32px); } .tapes ~ .note { bottom: calc(21svh + 8px); white-space: normal; text-align: center; width: 92vw; font-size: 17px; } }
 
@@ -325,8 +325,8 @@ html.rm .songnum, html.flat .songnum { position: relative; top: auto; transform:
 html.rm .songnum .gn, html.flat .songnum .gn { font-size: clamp(56px, 12vw, 120px); color: var(--cr); }
 html.rm .giant, html.flat .giant { position: relative; top: auto; right: auto; left: auto; text-align: left; }
 html.rm .giant .gv, html.flat .giant .gv { color: var(--cr); font-size: clamp(64px, 14vw, 180px); }
-html.rm .lab, html.rm .stk, html.rm .case, html.rm .ctape, html.rm .tooltags span, html.rm .wrinkles button, html.rm .loopcells button, html.rm .pencil li, html.rm .marks span, html.rm .ejst span,
-html.flat .lab, html.flat .stk, html.flat .case, html.flat .ctape, html.flat .tooltags span, html.flat .wrinkles button, html.flat .loopcells button, html.flat .pencil li, html.flat .marks span, html.flat .ejst span { position: relative; transform: none !important; }
+html.rm .lab, html.rm .stk, html.rm .case, html.rm .ctape, html.rm .tooltags span, html.rm .wrinkles button, html.rm .loopcells button, html.rm .pencil li, html.rm .marks > span, html.rm .ejst > span,
+html.flat .lab, html.flat .stk, html.flat .case, html.flat .ctape, html.flat .tooltags span, html.flat .wrinkles button, html.flat .loopcells button, html.flat .pencil li, html.flat .marks > span, html.flat .ejst > span { position: relative; transform: none !important; }
 html.rm .net, html.rm .tooltags, html.rm .wrinkles, html.rm .loopcells, html.rm .rack, html.rm .tapes, html.flat .net, html.flat .tooltags, html.flat .wrinkles, html.flat .loopcells, html.flat .rack, html.flat .tapes { position: relative; inset: auto; display: flex; flex-wrap: wrap; gap: 6px; }
 html.rm .case, html.flat .case { writing-mode: horizontal-tb; background: var(--cr); padding: 4px 8px; }
 html.rm .ctrlrow, html.rm .viewsw, html.rm .sw3, html.rm .trans, html.rm .req, html.rm .nr, html.rm .hub, html.rm #A8-rec, html.rm #B7-play, html.rm .screw, html.rm .knob.vol, html.rm .memo, html.rm .cmp, html.rm .pushed, html.rm .dub, html.rm .meters, html.rm .droplist, html.rm .strip, html.rm .tracks, html.rm .card, html.rm .marks, html.rm .ejst, html.rm .logruler, html.rm .pencil, html.rm .spine, html.rm .tablewrap, html.rm .pop, html.rm .lyric, html.rm .hissline, html.rm #B5-more, html.rm .corner, html.rm #B2-mask, html.rm .dir, html.rm .ldr, html.rm #A5-hubnote, html.rm #A8-recnote, html.rm .wrinkles ~ .note, html.rm .trans ~ .note, html.rm .tapes ~ .note, html.rm .ejst ~ .note,
@@ -344,3 +344,64 @@ html.rm .rm-only { display: block; }
 html.flat .cuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
 html.flat .cuts img { width: 100%; height: auto; border: 1px solid var(--cr2); }
 html.flat .cuts figure { margin: 0; font-size: 12px; }
+
+/* ---- B면 장면 보강 ---- */
+.screw { touch-action: pan-y; user-select: none; cursor: ew-resize; }
+.tracks p.leak { outline: 1px dashed var(--am); outline-offset: 2px; }
+.hissline .bl { filter: blur(1.6px); opacity: .7; }
+.marks { inset: 0; left: 0; top: 0; transform: none; display: block; pointer-events: none; }
+.marks > span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.ejst > span.on { transform: none; }
+#B6-card { visibility: hidden; opacity: 0; }
+#B6-card.on { visibility: visible; opacity: 1; }
+.lyric span { opacity: .35; paint-order: stroke fill; -webkit-text-stroke: 5px var(--ch); }
+.lyric span.on { opacity: 1; }
+.dub .off { visibility: hidden; }
+.spine .sp.off { opacity: .25; }
+.stk.sm .nm { display: none; }
+html.rm #B6-card, html.flat #B6-card { visibility: visible; opacity: 1; }
+html.rm .ejst > span, html.flat .ejst > span { transform: none; }
+html.rm .lyric span, html.flat .lyric span { opacity: 1; -webkit-text-stroke: 0; }
+
+/* 속지: J카드 뒤로 이어 붙인 다섯 면. 면마다 --u(0 접힘 - 1 펼침)로 경첩을 축으로 펼쳐진다.
+   접힌 면은 뒤쪽으로 젖혀져 앞 면을 가리지 않는다. 넓은 화면은 p로(0.25 둘째, 0.5 셋째, 0.75 다섯째 면), 한 열이면 화면에 들어올 때 펼친다. */
+.faces { perspective: none; }
+.face { --u: 1; }
+.face[data-f="1"], .face[data-f="2"], .face[data-f="3"], .face[data-f="4"] { transform-origin: 50% 0; transform: perspective(1600px) rotateX(calc(-88deg * (1 - var(--u)))); }
+@media (min-width: 1000px) {
+  .faces { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "f0 f1 f2" "f4 f1 f2" "f3 f3 f3"; }
+  .face[data-f="0"] { grid-area: f0; } .face[data-f="1"] { grid-area: f1; } .face[data-f="2"] { grid-area: f2; } .face[data-f="3"] { grid-area: f3; } .face[data-f="4"] { grid-area: f4; }
+  .face[data-f="1"], .face[data-f="2"] { transform-origin: 0 50%; transform: perspective(1600px) rotateY(calc(88deg * (1 - var(--u)))); }
+}
+.srcs li { font-size: 13px; padding: 3px 0 5px 18px; }
+.srcs li::before { transform: scaleX(min(1, max(0, var(--lp, 1) * 4 - 3))); }
+.srcs a { font: 11.5px/1.45 var(--mono); word-break: break-all; }
+@media (max-width: 720px) {
+  .face { font-size: 14px; padding: 12px 12px 14px; }
+  table.spec thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.spec, table.spec tbody { display: block; }
+  table.spec tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 8px; position: relative; padding: 6px 0 6px 2em; border-bottom: 1px solid var(--ch6); }
+  table.spec tr > * { display: block; padding: 0; border: 0; min-width: 0; }
+  table.spec tr > :nth-child(1) { position: absolute; left: 0; top: 6px; width: auto; }
+  table.spec tr > :nth-child(2) { flex: 0 0 auto; font-weight: 600; }
+  table.spec tr > :nth-child(3) { flex: 1 1 10em; text-align: right; }
+  table.spec tr > :nth-child(n+4) { flex: 0 1 auto; font-size: 11px; color: rgba(27,28,25,.78); white-space: normal; }
+  .srcs li { font-size: 12.5px; }
+  .srcs a { font-size: 10.5px; }
+}
+html.rm .face, html.flat .face { transform: none; }
+table.spec th[scope="row"] { white-space: nowrap; width: 2.4em; }
+table.spec td:nth-child(2) { min-width: 8.5em; }
+table.spec td:nth-child(4) { min-width: 6em; }
+table.spec td:nth-child(5), table.spec td:nth-child(6) { white-space: nowrap; }
+.lid { z-index: 8; justify-content: flex-start; padding-top: calc(var(--ctrh) + 6svh); }
+/* 모바일 겹침 정리: 바닥 요소는 띠 위로, 표 펼침은 아래로, 거대한 숫자가 선 동안 위쪽 쪽지는 비킨다 */
+@media (max-width: 720px) {
+  .spine { bottom: calc(21svh + 8px + var(--sab)); }
+  .tablewrap { top: auto; bottom: calc(21svh + 50px + var(--sab)); left: 8px; right: auto; }
+  #B5-more { bottom: calc(21svh + 58px + var(--sab)); }
+  #B7-play { bottom: calc(21svh + 8px + var(--sab)); }
+  .gfull span.note { opacity: 0; }
+  .ctape { min-width: 64px; min-height: 48px; font-size: 11px; padding: 0 4px; }
+}
+.gfull .logruler { opacity: 0; }

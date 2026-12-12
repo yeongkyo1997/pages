@@ -85,6 +85,6 @@
     "openedDocs": 27, "adopted": 26, "discarded": 1, "failed": 3, "redirects": 1, "reopened": 1,
     "docInstructions": 4, "docInstructionDocs": 2,
     "cellsQueried": 29, "cellsConfirmed": 26, "cellsEmpty": 3,
-    "splits": null
+    "splits": 10, "breaks": { "summary": 7, "interrupt": 1, "restart": 1 }
   }
 }

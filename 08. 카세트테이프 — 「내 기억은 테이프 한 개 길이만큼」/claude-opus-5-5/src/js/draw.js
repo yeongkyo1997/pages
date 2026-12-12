@@ -280,7 +280,7 @@ function headGapOverlay(c, cam, x, kind, o = {}) {
   const gxs = kind === 'erase' ? [x - 0.5, x + 0.5] : [x];
   lw(c, cam, Math.max(1.2, 0.002 * cam.z)); c.strokeStyle = kind === 'erase' && !o.on ? col('cr', 0.35) : col('cr', o.on ? 0.95 : 0.7);
   c.beginPath(); for (const gx of gxs) { c.moveTo(gx, y0 + 0.6); c.lineTo(gx, y1 - 0.6); } c.stroke();
-  if (o.label && 6 * cam.z > 40) wtext(c, o.label, x, y1 + 2.6, 1.6, 'mono', col('cr', 0.75));
+  if (o.label && 6 * cam.z > 40 && !(V.narrow && toScreen(cam, x, y1 + 2.6)[1] > V.H * 0.6)) wtext(c, o.label, x, y1 + 2.6, 1.6, 'mono', col('cr', 0.75));   // 모바일: 아래쪽 쪽지 자리와 겹치면 생략
   c.restore();
 }
 function drawGuides(c, cam, dir = 1) {

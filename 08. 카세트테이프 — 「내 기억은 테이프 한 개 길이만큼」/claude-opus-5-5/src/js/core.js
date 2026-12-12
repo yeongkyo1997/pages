@@ -76,6 +76,16 @@ function layout() {
     if (s.gnTxt) { s.gnFs = parseFloat(getComputedStyle(s.gnTxt).fontSize); s.gnBox = relBox(s.gnTxt, s.stage); s.snBox = relBox(s.gn, s.stage); }
     s.labs = {};
     for (const el of $$('.lab', s.el)) s.labs[el.dataset.at.split(':')[1]] = { el, w: el.offsetWidth, h: el.offsetHeight };
+    // 라벨이 들어가지 않을 아래쪽 영역: 바닥에 붙은 버튼·쪽지(작은 것만)의 가장 높은 윗변, 모바일은 띠 위까지
+    if (s.shove) {
+      const st = s.stage.getBoundingClientRect(); let lim = V.narrow ? V.H * 0.79 - 6 : V.H - 6;
+      for (const el of s.shove.children) {
+        if (el.matches('canvas, .lab, .giant, .songnum, .lid, .cuts, .alt, .ejst, .band-track')) continue;
+        const r = el.getBoundingClientRect(), t = r.top - st.top;
+        if (r.height > 0 && r.height < V.H * 0.2 && t > V.H * 0.55) lim = Math.min(lim, t - 6);
+      }
+      s.botLim = lim;
+    }
     bandChars[s.id] = countBand(s.bandEl);
   }
   for (const k in SCN) if (SCN[k].layout) SCN[k].layout(byId(k));
@@ -187,17 +197,17 @@ function fireThreshold(id, key, up, o, px) {
 function checkThresholds(st, prevP) {
   if (!st.s || prevP == null) return;
   const sc = SCN[st.s.id];
-  for (const [pp, o, px, key] of sc.thr || []) {
+  for (const [pp, o, px, key, only] of sc.thr || []) {
     const p = typeof pp === 'function' ? pp() : pp;
     const up = prevP < p && st.p >= p, down = prevP >= p && st.p < p;
-    if (up || down) fireThreshold(st.s.id, key, up, o, px);
+    if (up || down) fireThreshold(st.s.id, key, up, o, only === 'down' && !up ? 0 : px);
   }
 }
 function shoveNow() {
   S.shoveX = 0; S.shoveY = 0;
   if (!S.shove) return false;
   const t = (S.now - S.shove.t0) / 1000;
-  if (t > 0.55) { S.shove = null; return false; }
+  if (t > 0.55) { S.shove = null; S.dirty = Math.max(S.dirty, 1); return false; }   // 끝난 뒤 제자리(0)를 한 번 더 그린다
   S.shoveY = S.shove.px * Math.exp(-9 * t) * Math.sin(SHOVE_W * t) / SHOVE_N;
   S.shoveX = S.shoveY * 0.2;
   return true;
@@ -212,7 +222,9 @@ function charsPassed(y) {
   let chars = 0;
   for (const s of PINS) {
     const n = bandChars[s.id] || 0; if (!n) continue;
-    chars += n * (y <= s.top ? 0 : y >= s.top + s.h - innerHeight ? 1 : pinP(s, y));
+    let f = y <= s.top ? 0 : y >= s.top + s.h - innerHeight ? 1 : pinP(s, y);
+    if (s.id === 'EJ') f = Math.min(1, f / 0.4);   // 마지막 멘트는 드럼이 걸쇠에 물리는 p 0.40까지 다 지나간다
+    chars += n * f;
   }
   return chars;
 }
@@ -234,10 +246,10 @@ function counterLive(v) {
 }
 function counterValue(y) {
   const ej = byId('EJ');
-  ctrFinal = counterRaw(Math.min(y, ej.top + 0.93 * (ej.h - innerHeight) - 1));
+  ctrFinal = counterRaw(ej.top + 0.4 * (ej.h - innerHeight) + 1);   // 최종 값: 테이프 전체(독자의 메모·더빙·감기 포함), p 0.40에서 확정
   if (y < ej.top) return counterRaw(y);
   // 이젝트 p 0.93: 이 순간에만 카운터가 000으로 거꾸로 구른다(새 테이프)
-  return ctrFinal * (1 - edge('EJ', 'ctr', pinP(ej, y), 0.93));
+  return counterRaw(y) * (1 - edge('EJ', 'ctr', pinP(ej, y), 0.93));
 }
 
 // ---------- 가닥 글자: 거대한 곡 번호와 숫자 ----------
@@ -250,7 +262,7 @@ function strandText(box, fs, txt, fill, align, opt = {}) {
   c.font = `${fs}px "Do Hyeon", "Black Han Sans", sans-serif`; c.textBaseline = 'middle'; c.textAlign = align;
   const w = c.measureText(txt).width, x = align === 'right' ? box.x + box.w : align === 'center' ? box.x + box.w / 2 : box.x;
   const x0 = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x, y = box.y + box.h / 2 + fs * 0.03;
-  const g = Math.max(3, fs * 0.045), rows = Math.ceil(fs * 1.05 / g), Ld = rows * w * clamp(fill);
+  const g = opt.rows ? fs * 1.05 / opt.rows : Math.max(3, fs * 0.045), rows = opt.rows || Math.ceil(fs * 1.05 / g), Ld = rows * w * clamp(fill);
   // 1) 획 안: 왕복하는 가닥(클립 상자 안에서 그린 뒤 글자 모양만 남긴다)
   c.save(); c.beginPath(); c.rect(x0 - 2, y - fs * 0.56, w + 4, fs * 1.12); c.clip();
   c.beginPath();
@@ -260,7 +272,7 @@ function strandText(box, fs, txt, fill, align, opt = {}) {
     xx = dir > 0 ? x0 + run : x0 + w - run; c.lineTo(xx, yy);
     if (left > 0) { yy += g; c.lineTo(xx, yy); dir = -dir; }
   }
-  c.lineWidth = g * 0.8; c.lineJoin = 'round'; c.strokeStyle = opt.color || col('cr', 0.96); c.stroke();
+  c.lineWidth = Math.max(0.6, g * 0.8); c.lineJoin = 'round'; c.strokeStyle = opt.color || col('cr', 0.96); c.stroke();
   c.globalCompositeOperation = 'destination-in'; c.fillStyle = '#000'; c.fillText(txt, x, y);
   c.restore();
   // 2) 윤곽을 따라 감기는 가닥
@@ -291,7 +303,10 @@ function frame(now) {
     else { L.y += (y - L.y) * (1 - Math.exp(-dt / L.tau)); moving = true; }
   }
   const sh = shoveNow();
-  const anim = S.anim || sh || S.v !== 0 || Object.values(S.springs).some(sp => S.now - sp.t0 < 650);
+  // 스프링: 650ms 안은 매 프레임, 지난 뒤 한 프레임 더(프레임 간격이 길어도 최종 값이 그려지게)
+  let springAnim = false;
+  for (const k in S.springs) { const sp = S.springs[k]; if (!sp.done) { springAnim = true; if (S.now - sp.t0 >= 650) sp.done = true; } }
+  const anim = S.anim || sh || S.v !== 0 || springAnim;
   if (!moving && !anim && S.dirty <= 0) return;
   S.dirty = Math.max(0, S.dirty - 1); S.anim = false;
   const t0 = performance.now();
@@ -323,7 +338,7 @@ function render(st, cams) {
 }
 function drawGlyphs(s) {
   const g = s.glyph;
-  if (g.gn) strandText(g.gn.box, g.gn.fs, s.gnTxt.textContent.trim(), g.gn.fill, 'center');
+  if (g.gn) strandText(g.gn.box, g.gn.fs, s.gnTxt.textContent.trim(), g.gn.fill, 'center', g.gn.opt);
   if (g.gv) strandText(g.gv.box, g.gv.fs, s.gv.textContent.trim(), g.gv.fill, 'right');
 }
 // 무음 동안 다음 곡 번호를 채울 가닥이 가장자리에서 들어온다
@@ -344,10 +359,12 @@ function domWrite(st, cams, y) {
   for (const s of PINS) {
     if (!s.near) { s.glyph = null; continue; }
     const top = s.top - y, stT = stageTop(s, y);
-    const active = m.s === s, p = active ? m.p : (top > 0 ? 0 : 1);
+    const active = m.s === s, p = active ? m.p : pinP(s, y);
     const sc = SCN[s.id];
-    if (s.lid) { const e = clamp((innerHeight - top) / innerHeight); s.lid.style.transform = `perspective(1400px) rotateX(${(-96 * sstep(e * 1.08)).toFixed(2)}deg)`; }
+    // 케이스 뚜껑: 들어오는 동안은 닫힌 채 무대를 덮고, 핀에 들어서는 순간(p 0-0.04) 경첩을 축으로 젖혀진다
+    if (s.lid) { const e = top > 0 ? 0 : clamp(-top / Math.max(1, 0.04 * (s.h - innerHeight))); s.lid.style.transform = `perspective(1400px) rotateX(${(-96 * sstep(e)).toFixed(2)}deg)`; }
     const glyph = {};
+    S.safeTop = 44; S.safeBot = s.botLim || V.H - 6; S.shelfT = -1e9; S.shelfB = 1e9;
     // 곡 번호: 채운 뒤 왼쪽 위로 물러나 작은 제목이 된다
     if (s.gn && s.gnBox && sc.num) {
       const k = sstep(seg(p, sc.num[1] + 0.02, sc.num[1] + 0.1));
@@ -355,16 +372,22 @@ function domWrite(st, cams, y) {
       const ty = lerp(0, -cyn + 56, k), tx = lerp(0, -(s.gnBox.x + s.gnBox.w / 2) + (V.narrow ? 46 : 70), k);
       s.gn.style.transform = `translate(${tx.toFixed(1)}px, calc(-50% + ${ty.toFixed(1)}px)) scale(${sx.toFixed(3)})`;
       const b = s.gnBox, bx = cxn + tx + sx * (b.x - cxn), by = stT + cyn + ty + sx * (b.y - cyn);
-      glyph.gn = { box: { x: bx, y: by, w: b.w * sx, h: b.h * sx }, fs: s.gnFs * sx, fill: seg(p, sc.num[0], sc.num[1]) };
+      glyph.gn = { box: { x: bx, y: by, w: b.w * sx, h: b.h * sx }, fs: s.gnFs * sx, fill: sc.numFill ? sc.numFill(p) : seg(p, sc.num[0], sc.num[1]), opt: sc.numOpt };
     }
     if (s.giantEl && s.gvBox && sc.giant) {
       const show = p >= sc.giant[0];
       const conf = edge(s.id, 'val', p, sc.giant[1]);
-      const k = show ? 0.9 + 0.1 * (p >= sc.giant[1] ? conf : seg(p, sc.giant[0], sc.giant[1])) : 1;
-      s.giantEl.style.transform = show ? `scale(${k.toFixed(4)})` : 'translateX(200vw)';
+      const k0 = show ? 0.9 + 0.1 * (p >= sc.giant[1] ? conf : seg(p, sc.giant[0], sc.giant[1])) : 1;
+      // 한 번 세운 뒤(값 문턱 + 0.10-0.18) 오른쪽 위의 작은 표시로 물러나 무대를 비운다
+      const dk = sstep(seg(p, sc.giant[1] + 0.1, sc.giant[1] + 0.18)), k = k0 * lerp(1, 0.3, dk), ty = -dk * Math.max(0, s.giBox.y - (V.narrow ? 44 : 46));
+      s.giantEl.style.transform = show ? `translate(0, ${ty.toFixed(1)}px) scale(${k.toFixed(4)})` : 'translateX(-200vw)';
+      // 모바일(또는 폭을 거의 채운 숫자): 거대한 숫자가 서 있는 동안 라벨은 그 아래로, 위쪽 쪽지·눈금은 잠시 비킨다
+      const full = show && k > 0.5 && (V.narrow || s.giBox.w * k > V.W * 0.6);   // 폭을 거의 다 차지할 때도
+      if (full) S.safeTop = Math.max(44, s.giBox.y + ty + s.giBox.h * k + 6);
+      setCls(s.el, 'gfull', full);
       if (show) {
         const o = { x: s.giBox.x + s.giBox.w, y: s.giBox.y }, b = s.gvBox;
-        glyph.gv = { box: { x: o.x + k * (b.x - o.x), y: stT + o.y + k * (b.y - o.y), w: b.w * k, h: b.h * k }, fs: s.gvFs * k, fill: p >= sc.giant[1] ? 1 : seg(p, sc.giant[0], sc.giant[1]) * 0.97 };
+        glyph.gv = { box: { x: o.x + k * (b.x - o.x), y: stT + o.y + ty + k * (b.y - o.y), w: b.w * k, h: b.h * k }, fs: s.gvFs * k, fill: p >= sc.giant[1] ? 1 : seg(p, sc.giant[0], sc.giant[1]) * 0.97 };
       }
     }
     s.glyph = glyph;
@@ -383,7 +406,11 @@ function placeLab(s, key, cam, x, y, show, dx = 0, dy = 0) {
   placeAt(L, sx + dx, sy + dy);
 }
 function placeAt(L, x, y) {
-  const px = clamp(x, 6, V.W - L.w - 6), py = clamp(y, 44, V.H - L.h - 6);
+  const t = S.safeTop || 44, b = S.safeBot || V.H - 6, px = clamp(x, 6, V.W - L.w - 6);
+  // 안전 영역 밖으로 밀린 라벨은 가장자리에 차례로 쌓는다(서로 덮지 않게)
+  let py = y;
+  if (py < Math.max(t, S.shelfT)) { py = Math.max(t, S.shelfT); S.shelfT = py + L.h + 4; }
+  else if (py > Math.min(b, S.shelfB) - L.h) { py = Math.max(t, Math.min(b, S.shelfB) - L.h); S.shelfB = py - 4; }
   L.el.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`; L.on = true;
 }
 function placeEl(el, x, y, show, w = 44, h = 44) {

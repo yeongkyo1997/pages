@@ -11,10 +11,10 @@ function drawBand(c, cam, x0, x1, y, o = {}) {
   const a = Math.max(x0, v[0]), b = Math.min(x1, v[2]);
   if (a >= b || top > v[3] || top + H < v[1]) return;
   const ya = Math.max(top, v[1]), yb = Math.min(top + H, v[3]);
-  const z = cam.z, st = 1 + clamp(o.stretch || 0, 0, 0.12), xc = cam.x, sh = o.shift || 0, sg = o.rev ? -1 : 1;
+  const z = cam.z, st = 1 + clamp(o.stretch || 0, -0.2, 0.2), xc = cam.x, sh = o.shift || 0, sg = o.rev ? -1 : 1;
   const CW = o.cw || G.cw, TOK = o.tok || G.tok, REC = o.recTo != null ? o.recTo : Infinity;
   // 테이프 좌표 s ↔ 세계 x. rev면 글이 오른쪽(하류)에서 먼저 녹음된 순서로 놓인다(A면).
-  const toS = x => sg * ((x - xc) / st + xc - sh), toX = s => (sg * s + sh - xc) * st + xc;
+  const W = o.warp || null, toS = x => sg * ((x - xc) / st + xc - sh), toX = W ? s => (sg * (s + W(s)) + sh - xc) * st + xc : s => (sg * s + sh - xc) * st + xc;
   const LDR = o.leaderFrom != null ? o.leaderFrom : Infinity;
   const xL = LDR === Infinity ? (o.rev ? a : b) : clamp(toX(LDR), a, b);
   const magA = o.rev ? xL : a, magB = o.rev ? b : xL;      // 자성층이 있는 x 구간
@@ -37,7 +37,7 @@ function drawBand(c, cam, x0, x1, y, o = {}) {
       const e0 = clamp(Math.max(0, s0), s0, s1), e1 = clamp(Math.min(N * CW, LDR, REC), s0, s1);
       if (e1 > e0) { const ra = Math.min(toX(e0), toX(e1)), rb = Math.max(toX(e0), toX(e1)); c.fillStyle = col('cr', o.veil != null ? o.veil : 0.11); c.fillRect(ra, top, rb - ra, H); }
     } else {
-      const k0 = Math.max(0, Math.floor(s0 / CW)), k1 = Math.min(N - 1, Math.ceil(s1 / CW));
+      const pad = W ? 3 : 0, k0 = Math.max(0, Math.floor(s0 / CW) - pad), k1 = Math.min(N - 1, Math.ceil(s1 / CW) + pad);
       const strong = new Path2D(), weak = new Path2D(), thin = o.lowpass || 0;
       for (let k = k0; k <= k1; k++) {
         const sk = k * CW;
@@ -174,14 +174,16 @@ function drawWorld(c, cam, w) {
   if (w.cas) drawCassette(c, cam, { ...w.cas, rot: (w.cas.rot || 0) + tilt, Ll: w.Ll, Lr: w.Lr, aL: spokeAng(rl, -1), aR: spokeAng(rr2, 1), side: w.side, title: w.title, cText: w.cText, corner: w.corner, lampB: w.lampB, lam: w.lam, leader: w.leaderWin, ringL: w.ringL, ringR: w.ringR, dashL: w.dashL, dashR: w.dashR });
   if (!w.path) return;
   const bx = -14, by = G.bandY;
-  c.save();
+  c.save(); if (w.headDY) c.translate(0, w.headDY);
   if (w.headRot) { c.translate(bx, by); c.rotate(w.headRot); c.translate(-bx, -by); }
   drawHead(c, cam, G.erase, 'erase'); drawHead(c, cam, G.rp, 'rp');
   c.restore();
   drawGuides(c, cam);
-  drawBand(c, cam, w.bandX0, w.bandX1, G.bandY, { ...w.band, stretch: Math.min(0.12, Math.abs(S.v) * 0.06) });
-  c.save();
+  drawBand(c, cam, w.bandX0, w.bandX1, G.bandY, { ...w.band, stretch: (w.band.stretch || 0) + Math.min(0.12, Math.abs(S.v) * 0.06) });
+  if (w.after) w.after(c, cam);   // 띠 바로 위에 얹는 곡별 덧그림(헤드 갭 표시보다 아래)
+  c.save(); if (w.headDY) c.translate(0, w.headDY);
   if (w.headRot) { c.translate(bx, by); c.rotate(w.headRot); c.translate(-bx, -by); }
+  if (w.gapA != null) c.globalAlpha = clamp(w.gapA);
   headGapOverlay(c, cam, G.erase, 'erase', { on: w.eraseOn, label: w.headLabels ? '소거 헤드' : '' });
   headGapOverlay(c, cam, G.rp, 'rp', { on: 1, label: w.headLabels ? '녹음·재생 헤드 갭' : '' });
   c.restore();
