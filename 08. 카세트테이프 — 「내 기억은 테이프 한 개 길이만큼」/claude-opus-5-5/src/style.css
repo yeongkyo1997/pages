@@ -405,3 +405,5 @@ table.spec td:nth-child(5), table.spec td:nth-child(6) { white-space: nowrap; }
   .ctape { min-width: 64px; min-height: 48px; font-size: 11px; padding: 0 4px; }
 }
 .gfull .logruler { opacity: 0; }
+/* 왼쪽 위로 물러난 곡 번호와 겹치지 않게 위쪽 쪽지를 내린다 */
+.corner, .ejst ~ .note { top: calc(var(--ctrh) + 60px + var(--sat)); }

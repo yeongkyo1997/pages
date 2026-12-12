@@ -748,6 +748,13 @@ SCN.EJ = {
       const rx = lerp(0, ax, back), ry = lerp(0, ay, back), rw = lerp(V.W, bx - ax, back), rh = lerp(V.H * cv, by - ay, back);
       c.fillStyle = col('ch', 0.97 * (1 - back * 0.85)); c.fillRect(rx, ry, rw, rh);
     }
+    // 카운터가 000으로 돌아간 뒤 방이 어두워지고, 책상 위의 다 감긴 테이프만 밝게 남는다
+    const dim = sstep(seg(p, 0.93, 0.98));
+    if (dim > 0) {
+      const q = casEJ(p, cam), [ax, ay] = toScreen(cam, q.x - 58 * q.s, q.y - 38 * q.s), [bx, by] = toScreen(cam, q.x + 58 * q.s, q.y + 38 * q.s);
+      c.beginPath(); c.rect(0, 0, V.W, V.H); rr(c, Math.min(ax, bx), Math.min(ay, by), Math.abs(bx - ax), Math.abs(by - ay), 10);
+      c.fillStyle = col('ch', 0.72 * dim); c.fill('evenodd');
+    }
   },
   dom(p, s, cam) {
     if (s.gv) setText(s.gv, String(finalV()).padStart(3, '0'));
@@ -757,8 +764,12 @@ SCN.EJ = {
     // 스티커 줄은 다 감긴 테이프의 아래 라벨에 붙어 다닌다(화면 안으로 묶는다)
     if (cam && p > 0.5 && !document.documentElement.matches('.rm, .flat')) {
       if (s.EJw !== V.W) { s.EJw = V.W; s.EJh = box.offsetHeight; }
-      const q = casEJ(p, cam), sy = toScreen(cam, q.x, q.y + 16 * q.s)[1] - S.shoveY;
-      const top = clamp(sy - s.EJh / 2, V.H * 0.2, V.H * (V.narrow ? 0.76 : 0.84) - s.EJh);
+      // 테이프가 화면에서 크면 아래 라벨 위에, 작으면(책상) 테이프를 가리지 않게 그 아래에 붙인다
+      const q = casEJ(p, cam), small = 100 * q.s * cam.z < V.W * 0.6;
+      const lim = V.H * (V.narrow ? 0.76 : 0.84), yAt = wy => toScreen(cam, q.x, q.y + wy * q.s)[1] - S.shoveY;
+      let top = yAt(16) - s.EJh / 2;
+      if (small) { top = yAt(34) + 6; if (top + s.EJh > lim) top = yAt(-34) - s.EJh - 6; }   // 아래 자리가 모자라면 테이프 위에
+      top = clamp(top, V.H * 0.2, lim - s.EJh);
       box.style.top = `${top.toFixed(1)}px`; box.style.bottom = 'auto';
     } else if (box.style.top) { box.style.top = ''; box.style.bottom = ''; }
   },
@@ -772,6 +783,6 @@ SCN.EJ = {
       : p < 0.64 ? '숫자 넷의 스티커가 하나씩 붙는다: 6번 C-표기, 7번 한 번 녹음 길이, 확인한 칸 수, 빈 칸 수.'
       : p < 0.76 ? '다 감긴 테이프가 독자 쪽 가장자리에 놓이고 라벨 없는 새 카세트가 데크에 꽂힌다.'
       : p < 0.88 ? '차콜 도어 면이 화면을 덮었다가 물러나며 닫힌 데크가 보인다.'
-      : '카운터가 000으로 거꾸로 구른다. 데크 안엔 빈 테이프, 책상 위엔 다 감긴 테이프.';
+      : '카운터가 000으로 거꾸로 구른다. 데크 안엔 빈 테이프, 책상 위엔 다 감긴 테이프. 방이 어두워지고 다 감긴 테이프만 밝게 남는다.';
   },
 };
