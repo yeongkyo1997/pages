@@ -104,10 +104,10 @@ RIT.prologue = {
   near(ctx, cam, base, p) {
     applyScreen(ctx, base);
     const W = E.vw, H = E.vh;
-    // 두루마리 종이: 0.08-0.18 아래에서 올라와 덮고, 0.50-0.58 아래에서부터 감겨 올라간다
-    if (p >= 0.08 && p < 0.58) {
+    // 두루마리 종이: 0.08-0.18 아래에서 올라와 덮고, 0.50-0.60 아래에서부터 감겨 올라간다
+    if (p >= 0.08 && p < 0.6) {
       const top = p < 0.18 ? lerp(H, 0, ease((p - 0.08) / 0.1)) : 0;
-      const bot = p < 0.5 ? H : lerp(H, 0, ease((p - 0.5) / 0.08));
+      const bot = p < 0.5 ? H : lerp(H, 0, ease((p - 0.5) / 0.1));
       if (bot > top) {
         fillTile(ctx, base, tilePaper, 0, -prologSigma(p), 0, top, W, bot - top);
         applyScreen(ctx, base);
@@ -130,9 +130,9 @@ RIT.prologue = {
     applyScreen(ctx, base);
     ctx.save(); ctx.beginPath(); ctx.rect(0, top, E.vw, bot - top); ctx.clip();
     const t = smooth(clamp((p - 0.42) / 0.04));
-    const n = 44, d = Math.max(9, Math.min(E.vw, E.vh) * 0.034);
+    const n = 44, d = Math.max(9, E.short * (E.mobile ? 0.05 : 0.034));
     const colX = E.vw / 2, y0 = E.vh * 0.14, y1 = E.vh * 0.86;
-    const gx = E.mobile ? E.vw * 0.34 : E.vw * 0.36, gy = E.vh * 0.42;
+    const gx = E.vw * 0.36, gy = E.vh * (E.mobile ? 0.38 : 0.42);
     for (let k = 0; k < n; k++) {
       const empty = k === 43;
       const sx = colX + (k % 2 ? 6 : -6), sy = lerp(y0, y1, k / (n - 1));

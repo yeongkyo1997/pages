@@ -54,6 +54,14 @@ function doorCam(pl, near) {
   return mkCam(Math.cos(a) * r, Math.sin(a) * r, L2 * E.s1, want + k * TAU);
 }
 function monoCam(i, p) {
+  const c = monoPath(i, p);
+  // 휴대 기기: 독백의 무대는 핀이 아니다. 원이 물러나 도는 동안 화면 가운데로 내려오고,
+  // 다음 자리의 첫 그림(원은 화면 위쪽)에 닿기 전에 다시 올라간다.
+  if (E.mobile) c.ay = lerp(E.ay, monoAy(), smooth(clamp(p / 0.28)) * (1 - smooth(clamp((p - 0.78) / 0.2))));
+  return c;
+}
+function monoAy() { return Math.max(E.ay, (E.shelfH + E.vh) / 2 + E.D1 * 0.04); }
+function monoPath(i, p) {
   const A = camAt(i - 1, 1), B = camAt(i + 1, 0);
   const D1 = doorCam(PL[i - 1], A), D2 = doorCam(PL[i + 1], B);
   const M = mkCam(0, 0, E.s1, ((D1 || A).rot + (D2 || B).rot) / 2);
@@ -204,6 +212,18 @@ function drawScene(ctx, li, i, p, base, full) {
   else drawNear(ctx, cam, base, i, p);
   return cam;
 }
+// 도설 칸의 바탕은 그늘진 회벽이다. 칸이 펼쳐지는 동안 그늘은 두루마리처럼 아래 변부터 위로 걷혀
+// 도량의 회벽(결 그대로)이 드러나고, 다 펼치면 그 자리의 p=0.06 바닥과 같다(한꺼번에 바래지 않고 면이 밀려난다).
+function boxGround(ctx, base, box) {
+  const R = RIT[PL[box.i].key], cam = camAt(box.i, box.p);
+  const f = floorCam(cam), fk = R && R.floorK ? R.floorK(cam) : E.s1 * 0.5;
+  fillTile(ctx, base, R && R.wet ? R.wet(box.p) : tilePlaster, f.cx * fk, f.cy * fk);
+  if (box.grow >= 1) return;
+  applyScreen(ctx, base);
+  const h = E.vh * (1 - smooth(box.grow));
+  ctx.fillStyle = SHADE_CSS; ctx.fillRect(0, 0, E.vw, h);
+  if (box.grow > 0) ln(ctx, 0, h, E.vw, h, 1 / base.k, 0.35);
+}
 // 도설 칸: 밑그림을 먹 테두리 칸 안에, 커지는 동안 네 변이 먹줄처럼 밀려난다.
 function drawBox(ctx, li, box) {
   const r = box.rect;
@@ -212,7 +232,7 @@ function drawBox(ctx, li, box) {
   ctx.save();
   ctx.setTransform(E.dpr, 0, 0, E.dpr, 0, 0);
   ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
-  if (li === 1) { ctx.fillStyle = PLASTER_CSS; ctx.fillRect(r.x, r.y, r.w, r.h); }
+  if (li === 1) boxGround(ctx, base, box);
   if (li === 2) ctx.clearRect(r.x, r.y, r.w, r.h);
   if (li !== 0) drawScene(ctx, li, box.i, box.p, base, false);
   ctx.restore();
