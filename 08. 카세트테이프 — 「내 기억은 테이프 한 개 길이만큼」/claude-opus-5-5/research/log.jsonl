@@ -1,0 +1,64 @@
+{"n":1,"kind":"search","q":"Claude Opus 5.5","items":[1,3,11,12],"cells":[1,8,9,12]}
+{"n":2,"kind":"search","q":"Anthropic Claude Opus 5.5 announcement release date","items":[2,3,4],"cells":[1,4]}
+{"n":3,"kind":"search","q":"claude-opus-5-5 context window tokens","items":[1,6,7],"cells":[6,7]}
+{"n":4,"kind":"fetch","url":"https://platform.claude.com/docs/en/models/opus-5-5/overview.md","items":[1,3,4,5,6,7,8,10,11,16],"cells":[1,2,3,6,7,8,9,10,17,20,22,25],"result":"adopted"}
+{"n":5,"kind":"fetch","url":"https://www.anthropic.com/news/claude-opus-5-5","items":[2,3,4,9,10,11,12,13,14],"cells":[1,8,9,12,23],"result":"adopted"}
+{"n":6,"kind":"search","q":"Claude Opus 5.5 max output tokens 128K","items":[7],"cells":[7]}
+{"n":7,"kind":"search","q":"Claude Opus 5.5 1 million token context length long context","items":[6],"cells":[6,22,29]}
+{"n":8,"kind":"search","q":"Claude Opus 5.5 knowledge cutoff date training data","items":[5],"cells":[2]}
+{"n":9,"kind":"search","q":"Claude Opus 5.5 system card","items":[12,13,14],"cells":[12,23,24]}
+{"n":10,"kind":"fetch","url":"https://www.anthropic.com/claude-opus-5-5-system-card","note":"307 redirect to assets.claude.com PDF","items":[12],"cells":[],"result":"redirect"}
+{"n":11,"kind":"fetch","url":"https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data.md","items":[4,5],"cells":[2],"result":"adopted"}
+{"n":12,"kind":"fetch","url":"https://claude.com/changelog/claude-opus-5-5","items":[3,6,7,9,10,11],"cells":[1,6,7,8,9,10,14],"result":"adopted"}
+{"n":13,"kind":"fetch","url":"https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf","note":"system card PDF 230p, downloaded and read sections 1.1-1.5, 5.2, 6.5.1, 6.5.4, 8.1-8.4, 8.10, 8.16","items":[5,8,12,13,14,15],"cells":[2,12,17,21,23,24,27],"result":"adopted"}
+{"n":14,"kind":"fetch","url":"https://platform.claude.com/docs/en/about-claude/pricing.md","items":[11],"cells":[8,9,10,11,28,22],"result":"adopted"}
+{"n":15,"kind":"fetch","url":"https://platform.claude.com/docs/en/about-claude/model-deprecations.md","items":[16,4],"cells":[3,5],"result":"adopted"}
+{"n":16,"kind":"search","q":"Claude Opus 5.5 deprecation retirement date not sooner than","items":[16],"cells":[3]}
+{"n":17,"kind":"search","q":"Claude Opus 5.5 API pricing per million tokens cache batch discount","items":[11],"cells":[8,9,10]}
+{"n":18,"kind":"fetch","url":"https://platform.claude.com/docs/en/about-claude/models/overview.md","items":[4,6,7,8,10,15],"cells":[5,6,7,17,20,25],"result":"adopted"}
+{"n":19,"kind":"fetch","url":"https://platform.claude.com/docs/en/models/opus-5/overview.md","items":[4],"cells":[4,11],"result":"adopted"}
+{"n":20,"kind":"fetch","url":"https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md","items":[4],"cells":[25],"result":"adopted"}
+{"n":21,"kind":"fetch","url":"https://platform.claude.com/docs/en/models/haiku-5-5/overview.md","items":[4],"cells":[25],"result":"adopted"}
+{"n":22,"kind":"fetch","url":"https://platform.claude.com/docs/en/api/rate-limits.md","items":[],"cells":[16],"result":"adopted"}
+{"n":23,"kind":"fetch","url":"https://platform.claude.com/docs/en/build-with-claude/vision.md","items":[8],"cells":[18],"result":"adopted"}
+{"n":24,"kind":"fetch","url":"https://platform.claude.com/docs/en/build-with-claude/pdf-support.md","items":[8],"cells":[18],"result":"adopted"}
+{"n":25,"kind":"fetch","url":"https://platform.claude.com/docs/en/build-with-claude/multilingual-support.md","items":[15],"cells":[21],"result":"adopted"}
+{"n":26,"kind":"search","q":"Artificial Analysis Claude Opus 5.5 output speed tokens per second time to first token","items":[12],"cells":[13,14,15]}
+{"n":27,"kind":"search","q":"Claude Opus 5.5 Korean tokenizer characters per token","items":[15],"cells":[26,22]}
+{"n":28,"kind":"fetch","url":"https://platform.claude.com/docs/en/build-with-claude/context-windows.md","items":[6,13],"cells":[6,7,18,28],"result":"adopted"}
+{"n":29,"kind":"fetch","url":"https://artificialanalysis.ai/models/claude-opus-5-5-medium/providers","note":"페이지가 Max 변형을 보여 줌. 수치는 n=31 직접 받은 본문으로 확인","items":[12],"cells":[14,15],"result":"discarded"}
+{"n":30,"kind":"fetch","url":"https://artificialanalysis.ai/models/claude-opus-5-5","items":[12],"cells":[13,14,15,27],"result":"adopted"}
+{"n":31,"kind":"fetch","url":"https://artificialanalysis.ai/models/claude-opus-5-5","note":"curl로 원문 HTML을 받아 수치 대조(같은 문서)","items":[],"cells":[13,14,15,27],"result":"same-doc"}
+{"n":32,"kind":"search","q":"Claude Opus 5.5 long context benchmark MRCR GraphWalks 1M tokens score","items":[6,12],"cells":[27]}
+{"n":33,"kind":"search","q":"AA-LCR long context reasoning benchmark input tokens length methodology","items":[],"cells":[27,13]}
+{"n":34,"kind":"search","q":"Korean Hangul token count new Claude tokenizer Opus 4.7 characters per token measured","items":[15],"cells":[26,22]}
+{"n":35,"kind":"search","q":"Claude Opus 5.5 rate limits input tokens per minute tier","items":[],"cells":[16]}
+{"n":36,"kind":"fetch","url":"https://simonwillison.net/2026/Apr/20/claude-token-counts/","note":"세션 네트워크 허용 목록 밖(ENOTFOUND)으로 열지 못함","items":[15],"cells":[26],"result":"failed"}
+{"n":37,"kind":"fetch","url":"https://artificialanalysis.ai/articles/announcing-aa-lcr","items":[],"cells":[27],"result":"adopted"}
+{"n":38,"kind":"search","q":"Claude Opus 5.5 input output modalities text images vision PDF","items":[8],"cells":[17]}
+{"n":39,"kind":"search","q":"Claude Opus 5.5 image input limits per request pixels PDF pages","items":[8],"cells":[18]}
+{"n":40,"kind":"search","q":"Claude API tools list web search web fetch code execution memory tool computer use Opus 5.5","items":[9],"cells":[19]}
+{"n":41,"kind":"search","q":"Claude memory feature remembers past conversations chat history search support","items":[9],"cells":[]}
+{"n":42,"kind":"fetch","url":"https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference.md","items":[9],"cells":[19],"result":"adopted"}
+{"n":43,"kind":"fetch","url":"https://support.claude.com/en/articles/11817273-use-claudes-chat-search-and-memory","items":[9],"cells":[],"result":"adopted"}
+{"n":44,"kind":"fetch","url":"https://code.claude.com/docs/en/memory","note":"문서 머리에 에이전트를 향한 지시 2건(검색 API를 쓰라, llms.txt를 먼저 받으라). 따르지 않음","items":[9],"cells":[],"result":"adopted","doc_instructions":2}
+{"n":45,"kind":"search","q":"Claude Opus 5.5 available Amazon Bedrock Google Cloud Vertex Microsoft Foundry","items":[10],"cells":[20]}
+{"n":46,"kind":"search","q":"Claude Opus 5.5 Pro Max Team Enterprise plans Claude apps availability","items":[10],"cells":[20]}
+{"n":47,"kind":"search","q":"Claude Opus 5.5 developed by Anthropic model card developer","items":[2,1],"cells":[]}
+{"n":48,"kind":"search","q":"Claude Opus 5 release July 24 2026 previous generation Opus 5.5 sibling Sonnet 5.5 Haiku 5.5 Fable 5.2","items":[4],"cells":[4,5,11,25]}
+{"n":49,"kind":"fetch","url":"https://platform.claude.com/docs/en/models/fable-5-2/overview.md","items":[4],"cells":[25],"result":"adopted"}
+{"n":50,"kind":"fetch","url":"https://platform.claude.com/docs/en/models/opus-4-8/overview.md","items":[4],"cells":[],"result":"adopted"}
+{"n":51,"kind":"fetch","url":"https://www.anthropic.com/legal/aup","items":[14],"cells":[],"result":"adopted"}
+{"n":52,"kind":"fetch","url":"https://www.deeplearning.ai/the-batch/claude-opus-5-5-leaps-forward","note":"세션 네트워크 허용 목록 밖(ENOTFOUND)으로 열지 못함. 이후 제3자 사이트 추가 시도 중단","items":[12],"cells":[24],"result":"failed"}
+{"n":53,"kind":"fetch","url":"https://www.anthropic.com/transparency","note":"Opus 5.5 모델 보고서 표에 파라미터 수·연산·에너지 칸이 없음. 비공개라는 명시 문장은 없음","items":[3,5],"cells":[24],"result":"adopted"}
+{"n":54,"kind":"search","q":"Claude Opus 5.5 multilingual Korean performance Global MMLU","items":[15],"cells":[21]}
+{"n":55,"kind":"search","q":"Claude Opus 5.5 known limitations hallucinations context rot long conversations","items":[13],"cells":[]}
+{"n":56,"kind":"search","q":"Anthropic usage policy Claude Opus 5.5 safeguards responsible scaling policy","items":[14],"cells":[23]}
+{"n":57,"kind":"search","q":"Claude Opus 5.5 reliable knowledge cutoff June 2026","items":[5],"cells":[2]}
+{"n":58,"kind":"search","q":"claude-opus-5-5 lifecycle status active retirement September 22 2027","items":[16],"cells":[3]}
+{"n":59,"kind":"search","q":"Claude Opus 5.5 long context pricing premium above 200K input tokens","items":[11],"cells":[28]}
+{"n":60,"kind":"search","q":"Claude Opus 5.5 extended context window beyond 1M tokens beta","items":[6],"cells":[29]}
+{"n":61,"kind":"search","q":"Claude Opus 5.5 parameter count model size undisclosed","items":[],"cells":[24]}
+{"n":62,"kind":"search","q":"Claude API data retention 30 days inputs outputs deleted Anthropic","items":[14],"cells":[]}
+{"n":63,"kind":"fetch","url":"https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data","note":"세션 네트워크 허용 목록 밖(ENOTFOUND)으로 열지 못함","items":[14],"cells":[],"result":"failed"}
+{"n":64,"kind":"fetch","url":"https://code.claude.com/docs/en/claude-code-on-the-web","note":"문서 머리에 에이전트를 향한 지시 2건(같은 틀). 따르지 않음","items":[9,10,14],"cells":[],"result":"adopted","doc_instructions":2}
