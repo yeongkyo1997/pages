@@ -37,6 +37,8 @@ const SHADE_CSS = '#e4ddd0';
 // 물이 빠진 뒤의 젖은 회벽: 물의 면보다 한 단 더 짙어, 물이 빠지는 자리가 보이고 한 문장에서 바래 간다
 const WET_CSS = '#d9d1c3';
 const INK_CSS = '#27231f';
+// 두루마리의 종이: 회벽보다 한 단 희어, 덮을 때와 감겨 걷힐 때 회벽과 갈린다
+const PAPER_CSS = '#fcfaf4';
 function mixRGB(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
 
 // 기기와 화면

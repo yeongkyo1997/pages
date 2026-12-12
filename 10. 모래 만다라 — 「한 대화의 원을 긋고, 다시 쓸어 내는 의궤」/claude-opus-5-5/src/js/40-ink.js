@@ -39,7 +39,7 @@ function makeTiles() {
     for (let k = 0; k < 40; k++) { x.strokeStyle = 'rgba(39,35,31,.035)'; x.lineWidth = 1; x.beginPath(); const X = r() * 256, Y = r() * 256; x.moveTo(X, Y); x.quadraticCurveTo(X + r() * 30 - 15, Y + r() * 30 - 15, X + r() * 50 - 25, Y + r() * 50 - 25); x.stroke(); }
   });
   tilePaper = mk(23, (x, r) => {
-    x.fillStyle = '#f6f1e6'; x.fillRect(0, 0, 256, 256);
+    x.fillStyle = PAPER_CSS; x.fillRect(0, 0, 256, 256);
     for (let k = 0; k < 260; k++) { x.strokeStyle = `rgba(39,35,31,${0.03 + r() * 0.03})`; x.lineWidth = 0.6; x.beginPath(); const X = r() * 256, Y = r() * 256, a = r() * TAU, L = 6 + r() * 26; x.moveTo(X, Y); x.lineTo(X + Math.cos(a) * L, Y + Math.sin(a) * L); x.stroke(); }
   });
   tileWet = mk(31, (x, r) => {
