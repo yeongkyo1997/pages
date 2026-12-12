@@ -1769,10 +1769,12 @@ SC((() => {
     cams: e => {
       st.b = baseOf(e);
       const ep = edgePt(), k14 = st.b * 14, gt = gapTarget(e), gx = ep[0] + (e.W * 0.22) / k14;
+      /* 넘김 첫머리: 표지 한 쪽이 화면 폭을 채운 채로 넘어가게(폰은 이미 쪽이 화면을 채움) */
+      const zt = e.phone ? 1 : Math.max(1, e.W / (1000 * st.b)), yt = e.phone ? 0 : -150;
       return [
         [0, 0, -4200, zRoom(e)], [0.08, DRX, MY + 1300, zFitW(e, 6200)], [0.15, DRX, DRY, e.phone ? 1.8 : 1.3], [0.18, 500, -2100, 0.42],
-        [0.205, 500, 0, 1], [0.3, 500, 0, 1], [0.4, gx, ep[1], 14], [0.46, gx, ep[1], 16], [0.53, 500, 0, 1], [0.76, 500, 0, 1],
-        [0.8, gt.x, gt.y, gt.z], [0.85, gt.x, gt.y, gt.z * 1.08], [0.9, 500, 0, 1]
+        [0.205, 500, 0, 1], [0.3, 500, 0, 1], [0.4, gx, ep[1], 14], [0.46, gx, ep[1], 16], [0.53, 500, 0, 1], [0.76, 500, 0, 1.1],
+        [0.8, gt.x, gt.y, gt.z], [0.85, gt.x, gt.y, gt.z * 1.08], [0.9, 500, yt, zt]
       ];
     },
     init(S) {
@@ -5277,14 +5279,14 @@ SC((() => {
       const sc = i => [...sheetC(e, i), zS];
       const [c1x, c1y] = sheetC(e, 1), [c2x, c2y] = sheetC(e, 2);
       const zG = (0.5 * e.H) / (40 * b), lead = (0.2 * e.W) / (b * zG), gx = cp => slitTip(c2x, cp) - lead;
-      const foldC = ph ? allC : [c1x, c1y, zS * 0.86];
+      const foldC = ph ? sc(1) : [c1x, c1y, zS * 0.86];
       const zCut = ph ? Math.min((0.94 * e.W) / (2000 * b), (0.6 * e.H) / (2828 * b)) : Math.min((0.9 * e.W) / (2300 * b), (0.9 * e.H) / (2900 * b));
       const topC = ph ? allC : [0, -707, Math.min((0.92 * e.W) / (13400 * b), (0.9 * e.H) / (2600 * b))];
       const rowC = [0, 150, Math.min((0.9 * e.W) / (3600 * b), (0.78 * e.H) / (1900 * b))];
       const zN = (0.5 * e.H) / (150 * b), fin = finalCam(e, b);
       return [[0, ...stackCam(e)], [0.1, ...allC], [0.12, ...sc(0)], [0.18, ...sc(0)], [0.2, ...sc(1)], [0.26, ...sc(1)], [0.28, ...sc(2)], [0.335, ...sc(2)],
         [0.36, gx(0.36), c2y - 4, zG], [0.38, gx(0.38), c2y - 4, zG], [0.4, gx(0.4), c2y - 4, zG], [0.42, gx(0.42), c2y - 4, zG],
-        [0.46, ...foldC], [0.6, ...foldC], [0.625, c1x - 1000, c1y, zCut], [0.69, c1x - 1000, c1y, zCut], [0.715, ...foldC], [0.745, ...topC], [0.86, ...topC], [0.89, ...rowC], [0.905, ...rowC],
+        [0.46, ...foldC], [0.6, ...foldC], [0.625, c1x - 1000, c1y, zCut], [0.69, c1x - 1000, c1y, zCut], ...(ph ? [[0.715, ...foldC]] : []), [0.745, ...topC], [0.86, ...topC], [0.89, ...rowC], [0.905, ...rowC],
         [NT[0], ROWX[0] + 500, NUMY - 70, zN], [NT[1], ROWX[1] + 500, NUMY - 70, zN], [NT[2], ROWX[2] + 500, NUMY - 70, zN], [0.94, ROWX[2] + 500, NUMY - 70, zN], [0.955, ...fin], [1, ...fin]];
     },
     init(S) {
