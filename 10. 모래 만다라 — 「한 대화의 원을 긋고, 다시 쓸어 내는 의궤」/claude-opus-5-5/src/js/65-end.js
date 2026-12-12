@@ -744,7 +744,7 @@ RIT.sentence = {
   cam(p) { return liftCam(flowLift(p)); },
   floorK(cam) { return cam.s; },
   far(ctx, cam, base, p) {
-    const X = lerp(-60, E.vw + 60, 1 - Math.pow(1 - p, 1.4)); // 처음에 빨리 바래고 끝에서 느려진다
+    const X = lerp(-60, E.vw + 60, p); // 마른 쪽이 p를 따라 왼쪽에서 오른쪽으로 고르게 번진다
     const f = floorCam(cam), ox = f.cx * cam.s, oy = f.cy * cam.s;
     for (let k = 0; k < 6; k++) { ctx.globalAlpha = (k + 1) / 7; fillTile(ctx, base, tileWet, ox, oy, X + k * 10, 0, 10, E.vh); }
     ctx.globalAlpha = 1;
