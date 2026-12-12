@@ -754,16 +754,24 @@ RIT.sentence = {
 };
 
 // ── 서고: 선반이 위로 지나간다 ─────────────────────────────
+// 한 문장의 장면 p가 1에 닿을 때 서고의 장면 p. 이때까지는 빈 회벽이고, 선반은 그 뒤 화면 아래에서 올라온다.
+function archP0() {
+  const a = PL[KEY.archive], s = PL[KEY.sentence];
+  return clamp((0.75 * (E.vh + s.h) - s.h) / (E.vh + a.h) / 0.75);
+}
 RIT.archive = {
   close: [],
   cam() { return liftCam(flowLift(1)); }, // 한 문장의 끝 그림에서 이어 받는다
   floorK(cam) { return cam.s; },
   far(ctx, cam, base, p) {
     applyScreen(ctx, base);
-    const gap = Math.max(120, E.vh * 0.3), off = p * E.vh * 2.4;
-    const k0 = Math.floor(off / gap);
-    for (let k = k0; k < k0 + E.vh / gap + 2; k++) {
-      const y = k * gap - off;
+    const gap = Math.max(120, E.vh * 0.3), off = Math.max(0, p - archP0()) * E.vh * 2.4;
+    // 선반 k의 판자 높이 y = 화면 아래 + gap·(k+1) − off. 책은 판자 위로 gap의 80%까지 선다.
+    const k0 = Math.max(0, Math.floor((off - E.vh) / gap) - 1);
+    for (let k = k0; ; k++) {
+      const y = E.vh + gap * (k + 1) - off;
+      if (y - gap > E.vh) break;
+      if (y < -2) continue;
       ln(ctx, 0, y, E.vw, y, 1, 0.35);
       let x = 6 + hash2(k, 1, 7) * 20, b = 0;
       while (x < E.vw) {
