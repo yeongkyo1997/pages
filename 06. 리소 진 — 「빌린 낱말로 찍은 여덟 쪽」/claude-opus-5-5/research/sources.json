@@ -1,0 +1,39 @@
+{
+  "_what": "오늘(2026-12-12) curl로 실제로 열어 읽은 문서. adopted는 판에 각주로 싣는 출처, discarded는 열었지만 안 쓴 문서. 주소는 연 그대로(리디렉션 뒤 최종 주소).",
+  "accessDate": "2026-12-12",
+  "adopted": [
+    {"fn": 1, "doc": "opus55-overview", "title": "Claude Opus 5.5", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview.md", "date": "문서에 발행·수정일 표기 없음", "used": "모델명·ID, 공개일, 컨텍스트 창, 최대 출력, 가격, 입출력 형식, 지식 기준 시점, 제공 경로, 은퇴 예정"},
+    {"fn": 2, "doc": "models-overview", "title": "Models overview", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/models/overview.md", "date": "문서에 발행·수정일 표기 없음", "used": "모델 목록(Opus 줄 8개), 직전 세대 제원, 토큰-글자 환산, 입출력 형식"},
+    {"fn": 3, "doc": "news-opus55", "title": "Introducing Claude Opus 5.5", "publisher": "Anthropic", "grade": 2, "url": "https://www.anthropic.com/claude-opus-5-5", "date": "2026-09-22", "used": "발표문, 공개일, 개발사 발표 성적, 가격"},
+    {"fn": 4, "doc": "syscard", "title": "System Card: Claude Opus 5.5", "publisher": "Anthropic", "grade": 1, "url": "https://www.anthropic.com/claude-opus-5-5-system-card", "urlNote": "열면 https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf (PDF)로 넘어감", "date": "2026-09-22", "used": "학습 자료 설명, 지식 기준 시점, 성적 표, 안전·정직성 평가, 한계(사각지대 6개), 안전 장치"},
+    {"fn": 5, "doc": "pricing", "title": "Pricing", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/about-claude/pricing.md", "date": "문서에 발행·수정일 표기 없음", "used": "입력·출력 가격, 캐시·일괄 할인, 웹 검색 가격"},
+    {"fn": 6, "doc": "deprecations", "title": "Model deprecations", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md", "date": "문서에 발행·수정일 표기 없음", "used": "은퇴 예정(이르면 2027-09-22), 60일 전 예고 원칙"},
+    {"fn": 7, "doc": "opus55-whatsnew", "title": "What's new in Claude Opus 5.5", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5.md", "date": "문서에 발행·수정일 표기 없음", "used": "직전 세대(Claude Opus 5), 가격, 제공 경로 7곳"},
+    {"fn": 8, "doc": "support-cutoff", "title": "How up-to-date is Claude's training data?", "publisher": "Anthropic (Claude 고객 지원 센터)", "grade": 1, "url": "https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data.md", "date": "문서에 발행·수정일 표기 없음", "used": "학습 자료 기준 시점(2026년 6월)"},
+    {"fn": 9, "doc": "ratelimits", "title": "Rate limits", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/api/rate-limits.md", "date": "문서에 발행·수정일 표기 없음", "used": "분당 요청·토큰 한도(Start 등급)"},
+    {"fn": 10, "doc": "multilingual", "title": "Multilingual support", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/build-with-claude/multilingual-support.md", "date": "문서에 발행·수정일 표기 없음", "used": "표에 실린 언어 15개, 한국어 99.1%(영어 대비)"},
+    {"fn": 11, "doc": "vision", "title": "Vision", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/build-with-claude/vision.md", "date": "문서에 발행·수정일 표기 없음", "used": "이미지 장수·크기 한도"},
+    {"fn": 12, "doc": "pdf", "title": "PDF support", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md", "date": "문서에 발행·수정일 표기 없음", "used": "요청 크기 128MB, PDF 600쪽"},
+    {"fn": 13, "doc": "features", "title": "Features overview", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/build-with-claude/overview.md", "date": "문서에 발행·수정일 표기 없음", "used": "Platform features 표 38줄(하위 줄 뺌)"},
+    {"fn": 14, "doc": "citations", "title": "Citations", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/build-with-claude/citations.md", "date": "문서에 발행·수정일 표기 없음", "used": "인용 기능, 지원 문서 형식 3가지"},
+    {"fn": 15, "doc": "searchresults", "title": "Search results", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/build-with-claude/search-results.md", "date": "문서에 발행·수정일 표기 없음", "used": "검색 결과 블록 인용 기능"},
+    {"fn": 16, "doc": "aup", "title": "Usage Policy", "publisher": "Anthropic", "grade": 1, "url": "https://www.anthropic.com/legal/aup", "date": "시행 2026-12-08 (페이지 메타데이터 수정 2026-12-11)", "used": "공통 사용 기준의 금지 16갈래"},
+    {"fn": 17, "doc": "transparency", "title": "Anthropic's Transparency Hub", "publisher": "Anthropic", "grade": 1, "url": "https://www.anthropic.com/transparency", "date": "문서에 발행·수정일 표기 없음 (Claude Opus 5.5 보고: 공개 2026년 9월)", "used": "입출력 형식, ASL-3 보호 조치로 배포"},
+    {"fn": 18, "doc": "ov-opus-5", "title": "Claude Opus 5", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/models/opus-5/overview.md", "date": "문서에 발행·수정일 표기 없음", "used": "직전 세대 공개일 2026-07-24"},
+    {"fn": 19, "doc": "ov-opus-4-8", "title": "Claude Opus 4.8", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/models/opus-4-8/overview.md", "date": "문서에 발행·수정일 표기 없음", "used": "지난 호 공개일 2026-05-28"},
+    {"fn": 20, "doc": "ov-opus-4-7", "title": "Claude Opus 4.7", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/models/opus-4-7/overview.md", "date": "문서에 발행·수정일 표기 없음", "used": "지난 호 공개일 2026-04-16, 토큰-글자 환산"},
+    {"fn": 21, "doc": "ov-opus-4-6", "title": "Claude Opus 4.6", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/models/opus-4-6/overview.md", "date": "문서에 발행·수정일 표기 없음", "used": "지난 호 공개일 2026-02-05"},
+    {"fn": 22, "doc": "ov-opus-4-5", "title": "Claude Opus 4.5", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/models/opus-4-5/overview.md", "date": "문서에 발행·수정일 표기 없음", "used": "지난 호 공개일 2025-11-24"},
+    {"fn": 23, "doc": "ov-sonnet-5-5", "title": "Claude Sonnet 5.5", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md", "date": "문서에 발행·수정일 표기 없음", "used": "자매지 공개일 2026-09-28"},
+    {"fn": 24, "doc": "ov-haiku-5-5", "title": "Claude Haiku 5.5", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview.md", "date": "문서에 발행·수정일 표기 없음", "used": "자매지 공개일 2026-10-07"},
+    {"fn": 25, "doc": "aa-opus55", "title": "Claude Opus 5.5 — Intelligence, Performance & Price", "publisher": "Artificial Analysis", "grade": 3, "url": "https://artificialanalysis.ai/models/claude-opus-5-5", "date": "문서에 발행·수정일 표기 없음", "used": "제3자 측정: 지수, 출력 속도, 첫 답 토큰까지 시간, 파라미터 수 비공개"}
+  ],
+  "discarded": [
+    {"doc": "ov-fable-5-2", "title": "Claude Fable 5.2", "publisher": "Anthropic (Claude 플랫폼 문서)", "grade": 1, "url": "https://platform.claude.com/docs/en/models/fable-5-2/overview.md", "why": "5.5 계열이 아니라 자매지 칸에 안 씀"}
+  ],
+  "notCounted": [
+    "접속 확인 요청 5건(문서를 읽지 않음): 첫 조회 전에 주소가 닿는지만 봤음",
+    "환경에 들어 있던 참고 문서(claude-api 스킬) 1건: 공식 문서 주소를 찾는 데만 썼고 출처로 안 씀. 기억 판 원고를 쓴 뒤에 열었음",
+    "검색 결과 목록에만 보이고 열지 않은 링크는 문서로 세지 않음"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "_what": "조사 판(블루 판) 값. 열람일은 모두 2026-12-12. fn은 sources.json의 각주 번호. cmp는 2호 4-5쪽에서 기억 판(memory.json)과 편집 거리를 잴 때 쓰는 같은 꼴의 짧은 글. 기억 판은 memory.json에서 그대로 읽는다(고치지 않음).",
+  "researchDate": "2026-12-12",
+  "researchDateFrom": "시스템 안내문과 도구가 알려 준 날짜",
+  "identity": {"name": "Claude Opus 5.5", "id": "claude-opus-5-5", "from": "실행 환경의 시스템 안내문과 세션 정보 도구(get_session)", "maker": "Anthropic"},
+  "items": [
+    {"n": 1, "name": "제호와 판 번호", "meaning": "공식 모델명과 버전 식별자", "R": "Claude Opus 5.5 · 모델 ID claude-opus-5-5", "cmp": "Claude Opus 5.5", "tag": "fn", "fn": [1, 3], "queries": ["Q1", "Q21"]},
+    {"n": 2, "name": "펴낸 곳", "meaning": "개발사", "R": "Anthropic", "cmp": "Anthropic", "tag": "fn", "fn": [1, 3], "queries": ["Q3", "Q21"]},
+    {"n": 3, "name": "펴낸 날과 알림글", "meaning": "공개일과 발표문", "R": "2026-09-22 · 발표문 「Introducing Claude Opus 5.5」", "cmp": "2026-09-22", "tag": "fn", "fn": [1, 3], "queries": ["Q2", "Q3"]},
+    {"n": 4, "name": "지난 호와 자매지", "meaning": "계열과 세대, 직전 세대와 형제 모델", "R": "직전 세대 Claude Opus 5 · 자매지 Claude Sonnet 5.5, Claude Haiku 5.5", "cmp": "Claude Opus 5", "tag": "fn", "fn": [7, 18, 23, 24, 3], "queries": ["Q13", "Q14", "Q31"]},
+    {"n": 5, "name": "원고 마감일", "meaning": "지식 기준 시점", "R": "2026년 6월 (믿을 만한 지식 기준과 학습 자료 기준 둘 다)", "cmp": "2026-06", "tag": "fn", "fn": [1, 8, 4], "queries": ["Q6", "Q22"]},
+    {"n": 6, "name": "작업대 넓이", "meaning": "컨텍스트 창 크기", "R": "1M 토큰", "cmp": "1,000,000 토큰", "tag": "fn", "fn": [1, 2], "queries": ["Q4", "Q23"]},
+    {"n": 7, "name": "한 번에 찍는 최대 쪽수", "meaning": "최대 출력 길이", "R": "128K 토큰 (일괄 처리 베타 헤더로 300K)", "cmp": "128K 토큰", "tag": "fn", "fn": [1, 2], "queries": ["Q4", "Q23"]},
+    {"n": 8, "name": "받는 원고와 내는 인쇄물", "meaning": "입력·출력 형식", "R": "글·이미지를 받아 글을 냄 (음성·영상 입력은 문서에 없음)", "cmp": "입력 글·이미지 / 출력 글", "tag": "fn", "fn": [1, 2, 17], "queries": ["Q15", "Q24"]},
+    {"n": 9, "name": "작업실 연장", "meaning": "지원 도구와 기능", "R": "기능 개요 표 38가지 — 웹 검색 도구, 웹 가져오기, 인용, 프롬프트 캐싱, 일괄 처리, 파일 API, 컴퓨터 사용 도구 …", "cmp": "웹 검색, 인용, 캐싱, 일괄 처리, 파일 API, 컴퓨터 사용 등 38가지", "tag": "fn", "fn": [13, 14], "queries": ["Q17", "Q35"]},
+    {"n": 10, "name": "입고처", "meaning": "제공 경로", "R": "Claude API · Amazon Bedrock 두 갈래 · Claude Platform on AWS · Google Cloud 두 갈래 · Microsoft Foundry (7곳)", "cmp": "Claude API, Amazon Bedrock, Claude Platform on AWS, Google Cloud, Microsoft Foundry", "tag": "fn", "fn": [1, 7], "queries": ["Q25", "Q36"], "plus": {"text": "Claude 앱에서도 쓰인다는 건 기억으로만 앎", "tag": "mem"}},
+    {"n": 11, "name": "정가", "meaning": "공개 가격", "R": "입력 $4 · 출력 $20 (100만 토큰당)", "cmp": "$4 / $20", "tag": "fn", "fn": [1, 5, 3], "queries": ["Q5", "Q26", "Q32"]},
+    {"n": 12, "name": "시험 인쇄 성적", "meaning": "개발사가 발표한 평가 결과", "R": "개발사 발표 네 건(시스템 카드 표 8.1.A, 2026-09-22) — 아래 칸 12", "cmp": "Terminal-Bench 4.0 66.4%", "tag": "fn", "fn": [4, 3], "queries": ["Q8", "Q27"]},
+    {"n": 13, "name": "정오표와 취급 주의", "meaning": "개발사가 밝힌 한계와 주의 사항", "R": "사용자가 밀어붙이면 조금 더 흔들림 · 사용자가 붙여 넣은 글 속 지시(프롬프트 주입)에 더 취약함 · 평가 중이라고 알아채는 일이 늘어남", "cmp": "사용자 압력에 흔들림, 붙여 넣은 글 속 지시에 취약, 평가 인식", "tag": "fn", "fn": [4], "queries": ["Q7", "Q20"]},
+    {"n": 14, "name": "싣지 않는 것", "meaning": "안전 정책과 사용 제한", "R": "사용 정책 공통 기준의 금지 16갈래(2026-12-08 시행) · ASL-3 보호 조치로 배포", "cmp": "사용 정책 금지 16갈래, ASL-3", "tag": "fn", "fn": [16, 17], "queries": ["Q7", "Q30"]},
+    {"n": 15, "name": "찍는 말", "meaning": "지원 언어, 한국어 공식 언급", "R": "다국어 지원 문서 표에 언어 15개 · 한국어는 영어 점수의 99.1%", "cmp": "15개 언어, 한국어 99.1%", "tag": "fn", "fn": [10], "queries": ["Q12", "Q29"]},
+    {"n": 16, "name": "절판 예정", "meaning": "지원 종료 일정", "R": "2027-09-22보다 이르지 않음 · 은퇴는 60일 전 이상 예고", "cmp": "2027-09-22 이후", "tag": "fn", "fn": [1, 6], "queries": ["Q10", "Q28"]}
+  ],
+  "cells": [
+    {"n": 1, "name": "펴낸 날", "meaning": "공개일", "unit": "날짜", "show": "2026-09-22", "date": "2026-09-22", "cmp": "2026-09-22", "fn": [1, 3, 4], "by": "개발사 발표", "queries": ["Q2", "Q3"]},
+    {"n": 2, "name": "원고 마감일", "meaning": "지식 기준 시점", "unit": "연월", "show": "2026-06", "ym": "2026-06", "cmp": "2026-06", "fn": [1, 8, 4], "by": "개발사 발표", "queries": ["Q6", "Q22"]},
+    {"n": 3, "name": "절판 예정일", "meaning": "지원 종료(예정)일", "unit": "날짜", "show": "2027-09-22 이후", "date": "2027-09-22", "cmp": "2027-09-22 이후", "fn": [1, 6], "by": "개발사 발표", "queries": ["Q10", "Q28"], "note": "문서 표현: Not sooner than September 22, 2027"},
+    {"n": 4, "name": "지난 호 펴낸 날", "meaning": "직전 세대(Claude Opus 5) 공개일", "unit": "날짜", "show": "2026-07-24", "date": "2026-07-24", "cmp": "2026-07-24", "fn": [18], "by": "개발사 발표", "queries": ["Q13", "Q31"]},
+    {"n": 5, "name": "같은 계열 권수", "meaning": "공식 목록의 Opus 줄 모델 수", "unit": "권", "show": "8", "num": 8, "cmp": "8권", "fn": [2], "by": "개발사 문서", "queries": ["Q14", "Q31"], "note": "모델 목록 전체 표의 Opus 줄: 5.5, 5, 4.8, 4.7, 4.6, 4.5, 4.1, 4"},
+    {"n": 6, "name": "작업대 넓이", "meaning": "컨텍스트 창", "unit": "토큰", "show": "1M", "num": 1000000, "cmp": "1,000,000 토큰", "fn": [1, 2], "by": "개발사 문서", "queries": ["Q4", "Q23"]},
+    {"n": 7, "name": "한 번에 찍는 최대 쪽수", "meaning": "최대 출력 길이", "unit": "토큰", "show": "128K", "numK": 128, "cmp": "128K 토큰", "fn": [1, 2], "by": "개발사 문서", "queries": ["Q4", "Q23"], "note": "일괄 처리 베타 헤더로 300K"},
+    {"n": 8, "name": "원고 받는 값", "meaning": "입력 가격", "unit": "$ / 100만 토큰", "show": "$4", "num": 4, "cmp": "$4", "fn": [1, 5, 3, 7], "by": "개발사 문서", "queries": ["Q5", "Q26"]},
+    {"n": 9, "name": "찍어 내는 값", "meaning": "출력 가격", "unit": "$ / 100만 토큰", "show": "$20", "num": 20, "cmp": "$20", "fn": [1, 5, 3, 7], "by": "개발사 문서", "queries": ["Q5", "Q26"]},
+    {"n": 10, "name": "할인가", "meaning": "캐시·일괄 처리 할인율", "unit": "%", "show": "캐시 읽기 95% · 일괄 50%", "cache": 95, "batch": 50, "cmp": "캐시 읽기 95%, 일괄 처리 50%", "fn": [5, 1, 7], "by": "개발사 문서", "queries": ["Q5", "Q26", "Q32"], "note": "캐시 읽기는 기본 입력가의 0.05배($0.20), 일괄 처리는 입력·출력 50% 할인"},
+    {"n": 11, "name": "지난 호 제원", "meaning": "직전 세대 컨텍스트 창과 가격", "unit": "토큰, $", "show": "1M · $5 / $25", "num": 1000000, "cmp": "1,000,000 토큰, $5 / $25", "fn": [18, 2], "by": "개발사 문서", "queries": ["Q13"]},
+    {"n": 12, "name": "시험 인쇄 성적(펴낸 곳)", "meaning": "개발사 발표 평가", "unit": "%", "show": "4건", "cmp": "Terminal-Bench 4.0 66.4%", "fn": [4, 3], "by": "개발사 발표", "queries": ["Q8", "Q27"],
+      "tests": [
+        {"name": "Terminal-Bench 4.0", "value": 66.4, "unit": "%", "cond": "적응형 사고 xhigh 노력, 다섯 번 평균", "by": "개발사 발표", "date": "2026-09-22", "fn": [4, 3]},
+        {"name": "FrontierCode v1.1 (Main)", "value": 54.4, "unit": "%", "cond": "적응형 사고 max 노력, 다섯 번 평균", "by": "개발사 발표", "date": "2026-09-22", "fn": [4, 3]},
+        {"name": "Humanity's Last Exam (도구 사용)", "value": 67.7, "unit": "%", "cond": "적응형 사고 max 노력, 다섯 번 평균", "by": "개발사 발표", "date": "2026-09-22", "fn": [4, 3]},
+        {"name": "OSWorld 2.0 (부분 점수)", "value": 81.8, "unit": "%", "cond": "적응형 사고 max 노력, 다섯 번 평균 · 발표문은 2.1로 적음, 1등급 표기를 따름", "by": "개발사 발표", "date": "2026-09-22", "fn": [4]}
+      ]},
+    {"n": 13, "name": "시험 인쇄 성적(바깥 측정)", "meaning": "제3자 측정 평가", "unit": "지수", "show": "59", "num": 59, "cmp": "Intelligence Index 59", "fn": [25], "by": "제3자 측정", "queries": ["Q9", "Q27"],
+      "tests": [
+        {"name": "Artificial Analysis Intelligence Index v5.0.2", "value": 59, "unit": "점", "cond": "max 노력, Anthropic API 기준, 평가 9종 묶음", "by": "제3자 측정", "date": "날짜 표기 없음(열람 2026-12-12)", "fn": [25], "scaleNote": "끝 눈금 100은 설명용 · 만점 정의는 모름"}
+      ]},
+    {"n": 14, "name": "인쇄 속도", "meaning": "출력 속도(제3자 측정)", "unit": "토큰 / 초", "show": "117", "num": 117, "cmp": "117 tok/s", "fn": [25], "by": "제3자 측정", "queries": ["Q9"], "note": "max 노력, Anthropic API 기준"},
+    {"n": 15, "name": "첫 장 나오기까지", "meaning": "첫 답 토큰까지 시간(제3자 측정)", "unit": "초", "show": "350.86", "num": 350.86, "alt": {"label": "medium 노력", "num": 12.44}, "cmp": "350.86초", "fn": [25], "by": "제3자 측정", "queries": ["Q9"], "note": "생각하는 시간을 넣은 첫 답 토큰, max 노력"},
+    {"n": 16, "name": "급지 한도", "meaning": "분당 요청 한도(Start 등급)", "unit": "회, 토큰", "show": "4,000회 · 입력 2,000,000 · 출력 400,000", "rpm": 4000, "itpm": 2000000, "otpm": 400000, "cmp": "4,000회 / 분", "fn": [9], "by": "개발사 문서", "queries": ["Q11"]},
+    {"n": 17, "name": "받는 원고·내는 인쇄물 가짓수", "meaning": "입력·출력 형식 수", "unit": "개", "show": "2 / 1", "in": ["글", "이미지"], "out": ["글"], "cmp": "입력 2 / 출력 1", "fn": [1, 2, 4, 17], "by": "개발사 문서", "queries": ["Q15", "Q24"]},
+    {"n": 18, "name": "원고 크기 한도", "meaning": "이미지·파일 입력 한도", "unit": "장, MB", "show": "600장 · 10MB/장 · 요청 128MB", "images": 600, "mbPer": 10, "mbReq": 128, "pdfPages": 600, "cmp": "이미지 600장, 10MB", "fn": [11, 12], "by": "개발사 문서", "queries": ["Q15"]},
+    {"n": 19, "name": "작업실 연장 수", "meaning": "공식 도구·기능 수", "unit": "개", "show": "38", "num": 38, "cmp": "38개", "fn": [13], "by": "개발사 문서", "queries": ["Q17", "Q35"], "note": "Features overview의 Platform features 표, 하위 줄 뺌"},
+    {"n": 20, "name": "입고처 수", "meaning": "제공 경로 수", "unit": "곳", "show": "7", "num": 7, "cmp": "7곳", "fn": [1, 7], "by": "개발사 문서", "queries": ["Q25", "Q36"]},
+    {"n": 21, "name": "찍는 말", "meaning": "공식 표의 언어 수, 한국어 공식 수치", "unit": "개, %", "show": "15 · 한국어 99.1%", "num": 15, "korean": 99.1, "cmp": "15개, 한국어 99.1%", "fn": [10], "by": "개발사 발표", "queries": ["Q12", "Q29"], "note": "Global-MMLU 제로샷, 영어 점수 대비 백분율, max 노력. 지원 언어 전체 수는 모름"},
+    {"n": 22, "name": "낱말 조각 크기", "meaning": "토큰-글자 환산 비율", "unit": "글자 / 토큰", "show": "약 2.5", "num": 2.5, "cmp": "약 2.5글자/토큰", "fn": [2, 20], "by": "개발사 문서", "queries": ["Q18", "Q33"], "note": "문서: 1M 토큰 ≈ 250만 유니코드 글자(언어 명시 없음). 한국어 비율은 모름"},
+    {"n": 23, "name": "안전 점검 성적", "meaning": "개발사 발표 안전·정직성 평가", "unit": "%, 점", "show": "94.50% · 0.58", "cmp": "무해 응답 94.50%", "fn": [4], "by": "개발사 발표", "queries": ["Q7", "Q20", "Q37"],
+      "honesty": {"name": "AA-Omniscience 공개 분할 사실성 순점수", "value": 0.58, "max": 1, "cond": "41개 주제, 검색 없이 닫힌 책, 맞은 비율 − 틀린 비율", "by": "개발사 발표", "date": "2026-09-22", "fn": [4]},
+      "safety": {"name": "단일 턴 위반 요청 무해 응답률", "value": 94.50, "max": 100, "cond": "API, 시스템 프롬프트 없음, 정책 16개 영역 · 7개 언어(한국어 포함)", "by": "개발사 발표", "date": "2026-09-22", "fn": [4], "also": {"label": "claude.ai 기본 시스템 프롬프트", "value": 99.51}}},
+    {"n": 24, "name": "안 싣는 숫자 수", "meaning": "비공개임을 출처로 확인한 수치 개수", "unit": "개", "show": "1", "num": 1, "cmp": "1개", "fn": [25], "by": "제3자 측정", "queries": ["Q19", "Q34"], "list": ["파라미터 수(모델 크기)"], "note": "출처: Anthropic has not disclosed the model size or parameter count. 학습 자료 구성 비율은 비공개라는 문장을 못 찾아 여기 안 셈"},
+    {"n": 25, "name": "원고 입고 내역", "meaning": "학습 자료에 관한 공개 수치", "unit": "개, 연월", "show": "4종 · 2026-06", "num": 4, "ym": "2026-06", "cmp": "4종, 2026-06", "fn": [4, 8], "by": "개발사 발표", "queries": ["Q19", "Q22", "Q34"], "note": "시스템 카드가 나열한 자료 범주 넷: 공개 인터넷 정보, 공개·비공개 데이터셋, 허락받은 사용자 자료, 합성 자료 같은 기타"},
+    {"n": 26, "name": "각주 연장", "meaning": "출처 표시(인용) 기능 수와 한도", "unit": "개, 건", "show": "2개 · 한도 모름", "num": 2, "cmp": "2개", "fn": [14, 15, 13], "by": "개발사 문서", "queries": ["Q17", "Q35"], "note": "인용(Citations)과 검색 결과 블록(Search results). 인용 문서 형식 3가지(PDF, 일반 글, 사용자 지정 내용). 건수 한도는 문서에서 못 찾음"},
+    {"n": 27, "name": "찾아보기 값", "meaning": "웹 검색 도구 가격", "unit": "$ / 1,000회", "show": "$10", "num": 10, "cmp": "$10 / 1,000회", "fn": [5], "by": "개발사 문서", "queries": ["Q16"], "note": "검색 결과 토큰 값은 따로"},
+    {"n": 28, "name": "정오표 줄 수", "meaning": "시스템 카드의 한계 항목 수", "unit": "개", "show": "6", "num": 6, "cmp": "6개", "fn": [4], "by": "개발사 발표", "queries": ["Q7", "Q20"], "list": ["다루는 범위", "현실감", "아주 긴 작업", "여러 에이전트 상황", "언어에 따라 다른 행동", "탈옥 개발"], "note": "시스템 카드 6.4.11 자동 행동 감사의 사각지대 목록"}
+  ],
+  "rack": [
+    {"name": "Claude Opus 4", "date": null, "fn": [2], "note": "목록에만 있음 · 공개일 모름"},
+    {"name": "Claude Opus 4.1", "date": null, "fn": [2], "note": "목록에만 있음 · 공개일 모름"},
+    {"name": "Claude Opus 4.5", "date": "2025-11-24", "fn": [22]},
+    {"name": "Claude Opus 4.6", "date": "2026-02-05", "fn": [21]},
+    {"name": "Claude Opus 4.7", "date": "2026-04-16", "fn": [20]},
+    {"name": "Claude Opus 4.8", "date": "2026-05-28", "fn": [19]},
+    {"name": "Claude Opus 5", "date": "2026-07-24", "fn": [18], "prev": true},
+    {"name": "Claude Opus 5.5", "date": "2026-09-22", "fn": [1], "self": true}
+  ],
+  "siblings": [
+    {"name": "Claude Sonnet 5.5", "date": "2026-09-28", "fn": [23]},
+    {"name": "Claude Haiku 5.5", "date": "2026-10-07", "fn": [24]}
+  ],
+  "features38": ["Advisor tool", "Agent Skills", "Batch processing", "Browser and computer use SDK toolsets", "Browser use tool", "Citations", "Classifier refusals", "Computer use tool", "Custom tools", "Data residency", "Effort", "Fast mode", "Files API", "MCP connector", "MCP tunnels", "Mid-conversation system messages", "Multilingual support", "OpenTelemetry", "Parallel tool use", "PDF support", "Programmatic tool calling", "Prompt caching", "SDK middleware", "Search results", "Service tiers", "Session budgets", "Streaming refusals", "Structured outputs", "Task budgets", "Thinking", "Threshold compaction", "Token counting", "Tool runner", "Tool search tool", "Vision (images)", "Web domain restrictions", "Web fetch tool", "Web search tool"],
+  "languages15": ["English", "Spanish", "Portuguese (Brazil)", "Italian", "French", "Indonesian", "German", "Arabic", "Chinese (Simplified)", "Korean", "Japanese", "Hindi", "Bengali", "Swahili", "Yoruba"],
+  "aupSample": [
+    {"en": "Do Not Create or Spread Disinformation", "ko": "허위 정보를 만들거나 퍼뜨리지 않기"},
+    {"en": "Do Not Engage in Deceptive Campaigns or Artificial Activity", "ko": "속이는 캠페인·꾸민 활동 하지 않기"},
+    {"en": "Do Not Compromise Privacy or Identity Rights", "ko": "사생활·신원 권리 해치지 않기"}
+  ]
+}
