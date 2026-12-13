@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ece4d2">
+<meta name="description" content="리소 진 세 권, 스물네 쪽. 빌린 낱말로 찍은 여덟 쪽짜리 자기소개와, 접어서 묶는 인쇄용 A4 석 장.">
+<title>빌린 낱말로 찍은 여덟 쪽 — 리소 진</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="cvFar" aria-hidden="true"></canvas>
+<canvas id="cvMid" role="img" aria-label="리소 진 무대"></canvas>
+<canvas id="cvNear" aria-hidden="true"></canvas>
+</div>
+<canvas id="cvSpine" aria-hidden="true"></canvas>
+<main id="doc" aria-label="리소 진 세 권, 스물네 쪽"></main>
+<button type="button" id="spineBtn" aria-label="책등: 세 권의 차례 열기" aria-controls="toc"></button>
+<button type="button" id="ind" aria-controls="toc" aria-expanded="false"><span class="il">차례</span><span id="indT">창간호 · 앞표지</span></button>
+<button type="button" id="cornerBack" class="kb" aria-label="앞 쪽 첫머리로 (왼쪽 화살표)">‹ 앞</button>
+<button type="button" id="corner" aria-label="다음 쪽 첫머리로 넘기기: 모서리를 왼쪽으로 끌거나 누르기 (오른쪽 화살표)"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M64 7V64H7Z" fill="#ece4d2" stroke="#1f6fb2" stroke-width="1.2"/><path d="M7 64L64 7" fill="none" stroke="#1f6fb2" stroke-width="2.2"/><path d="M38 53h14M46 47l6 6l-6 6" fill="none" stroke="#1f6fb2" stroke-width="1.8"/></svg></button>
+<div id="toc" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="tocH">
+<div class="tocin">
+<p class="toch" id="tocH">차례 · 세 권</p>
+<div id="tocCols"></div>
+<ul id="tocLegend" aria-label="꼬리표 범례"></ul>
+<button type="button" class="kb tocx" id="tocX">닫기 (Esc)</button>
+</div>
+</div>
+<div id="print"></div>
+<noscript><p style="padding:24px;font-size:18px">이 진은 스크립트로 찍혀. 스크립트를 켜면 세 권 스물네 쪽과 인쇄용 석 장이 보여.</p></noscript>
+<script>
+const DATA = /*DATA*/;
+</script>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>
