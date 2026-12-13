@@ -423,7 +423,7 @@ RIT.r4 = {
     const s = Math.max(40, 0.09 * cam.s);
     if (X < -s * 2 || X > E.vw + s * 2 || Y < -s * 2 || Y > E.vh + s * 2) return;
     applyScreen(ctx, base);
-    ctx.fillStyle = '#f6f1e6'; ctx.strokeStyle = inkA(1); ctx.lineWidth = Math.max(1, s * 0.02);
+    ctx.fillStyle = PAPER_CSS; ctx.strokeStyle = inkA(1); ctx.lineWidth = Math.max(1, s * 0.02);
     ctx.beginPath(); ctx.rect(X - s * 0.7, Y - s * 0.28, s * 1.4, s * 0.56); ctx.fill(); ctx.stroke();
     for (let q = 1; q < 4; q++) ln(ctx, X - s * 0.7, Y - s * 0.28 + q * s * 0.14, X + s * 0.7, Y - s * 0.28 + q * s * 0.14, 0.8, 0.25);
     if (!this.torn) { arc(ctx, X, Y, s * 0.2, 0, TAU, Math.max(2, s * 0.06), 1); }
@@ -442,6 +442,11 @@ RIT.r4 = {
     this.strands(ctx, cam, base, 1, false);
   },
   near(ctx, cam, base, p) { this.pot(ctx, cam, base, p); this.bundleDraw(ctx, cam, base); },
+  // 단4: 두 실 사이로 보이는 회벽의 결(접사에서 크게 드러난다)
+  far(ctx, cam, base) {
+    const c = clamp((Math.log(cam.s / E.s1) - Math.log(30)) / (Math.log(scaleOf('G') / E.s1) - Math.log(30)));
+    if (c > 0) plasterClose(ctx, base, 19, 0.09 * c);
+  },
   labels(p, cam) {
     const sp = 0.048 * cam.s;
     for (let k = 0; k < 16; k++) {

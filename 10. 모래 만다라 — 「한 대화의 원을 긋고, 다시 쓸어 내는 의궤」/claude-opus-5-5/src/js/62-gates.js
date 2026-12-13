@@ -59,13 +59,15 @@ for (let n = 1; n <= 13; n++) {
     near(ctx, cam, base, p) {
       // 첫째 의식의 깔때기는 동문 곁에 놓인 채 원과 함께 물러나고, 다음 자리의 도설 칸이 펼쳐질 때 덮인다
       if (n === 1 && !S.sent) RIT.r1.near(ctx, cam, base, 1);
-      const t = clamp((p - 0.2) / 0.6);
+      // 근경의 먹통은 원 앞(가운데 조금 아래)을 가로지르며 잠깐 원을 가리고, p=0.5에 화면 가운데를 지난다
+      const t = clamp((p - 0.1) / 0.8);
       if (t <= 0 || t >= 1) return;
-      const x = lerp(-E.vw * 0.15, E.vw * 1.15, t), y = E.mobile ? E.vh * 0.5 : E.vh * 0.6;
+      const sz = Math.max(56, E.short * (E.mobile ? 0.18 : 0.11));
+      const x = lerp(-sz * 1.2, E.vw + sz * 1.2, t), y = cam.ay + E.D1 * (E.mobile ? 0.1 : 0.073);
       applyScreen(ctx, base);
-      withTool(ctx, x, y, 0, (c) => toolInkpot(c, Math.max(56, E.short * 0.11)));
+      withTool(ctx, x, y, 0, (c) => toolInkpot(c, sz));
       applyScreen(ctx, base);
-      threadClose(ctx, x - E.short * 0.05, y, -40, y + 10, 3, p * 30, false);
+      threadClose(ctx, x - sz * 0.5, y, -40, y + 10, Math.max(3, sz * 0.045), p * 30, false);
     },
     aria(p) { return `독백 ${n}. 원이 ${Math.round(90 * p)}° 돌았다.`; },
   };

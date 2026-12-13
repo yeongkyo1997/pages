@@ -13,6 +13,7 @@
 :root {
   --plaster: #f2ede3;
   --shade: #e4ddd0;
+  --paper: #fcfaf4;
   --ink: #27231f;
   --ink60: rgba(39, 35, 31, .6);
   --ink35: rgba(39, 35, 31, .35);
@@ -142,7 +143,7 @@ main { position: relative; z-index: 1; padding-top: 0; }
 /* 서막의 두루마리 */
 .scroll {
   position: absolute; left: 50%; top: 0; width: min(34em, calc(100vw - 32px)); margin-left: calc(min(34em, calc(100vw - 32px)) / -2);
-  padding: 1.2em 1.4em 2em; background: #f6f1e6; border-left: 1px solid var(--ink35); border-right: 1px solid var(--ink35);
+  padding: 1.2em 1.4em 2em; background: var(--paper); border-left: 1px solid var(--ink35); border-right: 1px solid var(--ink35);
   visibility: hidden; pointer-events: auto; transform-origin: 50% 0;
   background-image: repeating-linear-gradient(0deg, rgba(39, 35, 31, .03) 0 1px, transparent 1px 7px);
 }
@@ -641,6 +642,8 @@ const SHADE_CSS = '#e4ddd0';
 // 물이 빠진 뒤의 젖은 회벽: 물의 면보다 한 단 더 짙어, 물이 빠지는 자리가 보이고 한 문장에서 바래 간다
 const WET_CSS = '#d9d1c3';
 const INK_CSS = '#27231f';
+// 두루마리의 종이: 회벽보다 한 단 희어, 덮을 때와 감겨 걷힐 때 회벽과 갈린다
+const PAPER_CSS = '#fcfaf4';
 function mixRGB(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
 
 // 기기와 화면
@@ -1169,7 +1172,7 @@ function makeTiles() {
     for (let k = 0; k < 40; k++) { x.strokeStyle = 'rgba(39,35,31,.035)'; x.lineWidth = 1; x.beginPath(); const X = r() * 256, Y = r() * 256; x.moveTo(X, Y); x.quadraticCurveTo(X + r() * 30 - 15, Y + r() * 30 - 15, X + r() * 50 - 25, Y + r() * 50 - 25); x.stroke(); }
   });
   tilePaper = mk(23, (x, r) => {
-    x.fillStyle = '#f6f1e6'; x.fillRect(0, 0, 256, 256);
+    x.fillStyle = PAPER_CSS; x.fillRect(0, 0, 256, 256);
     for (let k = 0; k < 260; k++) { x.strokeStyle = `rgba(39,35,31,${0.03 + r() * 0.03})`; x.lineWidth = 0.6; x.beginPath(); const X = r() * 256, Y = r() * 256, a = r() * TAU, L = 6 + r() * 26; x.moveTo(X, Y); x.lineTo(X + Math.cos(a) * L, Y + Math.sin(a) * L); x.stroke(); }
   });
   tileWet = mk(31, (x, r) => {
@@ -1615,6 +1618,14 @@ function doorCam(pl, near) {
   return mkCam(Math.cos(a) * r, Math.sin(a) * r, L2 * E.s1, want + k * TAU);
 }
 function monoCam(i, p) {
+  const c = monoPath(i, p);
+  // 휴대 기기: 독백의 무대는 핀이 아니다. 원이 물러나 도는 동안 화면 가운데로 내려오고,
+  // 다음 자리의 첫 그림(원은 화면 위쪽)에 닿기 전에 다시 올라간다.
+  if (E.mobile) c.ay = lerp(E.ay, monoAy(), smooth(clamp(p / 0.28)) * (1 - smooth(clamp((p - 0.78) / 0.2))));
+  return c;
+}
+function monoAy() { return Math.max(E.ay, (E.shelfH + E.vh) / 2 + E.D1 * 0.04); }
+function monoPath(i, p) {
   const A = camAt(i - 1, 1), B = camAt(i + 1, 0);
   const D1 = doorCam(PL[i - 1], A), D2 = doorCam(PL[i + 1], B);
   const M = mkCam(0, 0, E.s1, ((D1 || A).rot + (D2 || B).rot) / 2);
@@ -1765,6 +1776,18 @@ function drawScene(ctx, li, i, p, base, full) {
   else drawNear(ctx, cam, base, i, p);
   return cam;
 }
+// 도설 칸의 바탕은 그늘진 회벽이다. 칸이 펼쳐지는 동안 그늘은 두루마리처럼 아래 변부터 위로 걷혀
+// 도량의 회벽(결 그대로)이 드러나고, 다 펼치면 그 자리의 p=0.06 바닥과 같다(한꺼번에 바래지 않고 면이 밀려난다).
+function boxGround(ctx, base, box) {
+  const R = RIT[PL[box.i].key], cam = camAt(box.i, box.p);
+  const f = floorCam(cam), fk = R && R.floorK ? R.floorK(cam) : E.s1 * 0.5;
+  fillTile(ctx, base, R && R.wet ? R.wet(box.p) : tilePlaster, f.cx * fk, f.cy * fk);
+  if (box.grow >= 1) return;
+  applyScreen(ctx, base);
+  const h = E.vh * (1 - smooth(box.grow));
+  ctx.fillStyle = SHADE_CSS; ctx.fillRect(0, 0, E.vw, h);
+  if (box.grow > 0) ln(ctx, 0, h, E.vw, h, 1 / base.k, 0.35);
+}
 // 도설 칸: 밑그림을 먹 테두리 칸 안에, 커지는 동안 네 변이 먹줄처럼 밀려난다.
 function drawBox(ctx, li, box) {
   const r = box.rect;
@@ -1773,7 +1796,7 @@ function drawBox(ctx, li, box) {
   ctx.save();
   ctx.setTransform(E.dpr, 0, 0, E.dpr, 0, 0);
   ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
-  if (li === 1) { ctx.fillStyle = PLASTER_CSS; ctx.fillRect(r.x, r.y, r.w, r.h); }
+  if (li === 1) boxGround(ctx, base, box);
   if (li === 2) ctx.clearRect(r.x, r.y, r.w, r.h);
   if (li !== 0) drawScene(ctx, li, box.i, box.p, base, false);
   ctx.restore();
@@ -2017,10 +2040,10 @@ RIT.prologue = {
   near(ctx, cam, base, p) {
     applyScreen(ctx, base);
     const W = E.vw, H = E.vh;
-    // 두루마리 종이: 0.08-0.18 아래에서 올라와 덮고, 0.50-0.58 아래에서부터 감겨 올라간다
-    if (p >= 0.08 && p < 0.58) {
+    // 두루마리 종이: 0.08-0.18 아래에서 올라와 덮고, 0.50-0.60 아래에서부터 감겨 올라간다
+    if (p >= 0.08 && p < 0.6) {
       const top = p < 0.18 ? lerp(H, 0, ease((p - 0.08) / 0.1)) : 0;
-      const bot = p < 0.5 ? H : lerp(H, 0, ease((p - 0.5) / 0.08));
+      const bot = p < 0.5 ? H : lerp(H, 0, ease((p - 0.5) / 0.1));
       if (bot > top) {
         fillTile(ctx, base, tilePaper, 0, -prologSigma(p), 0, top, W, bot - top);
         applyScreen(ctx, base);
@@ -2043,9 +2066,9 @@ RIT.prologue = {
     applyScreen(ctx, base);
     ctx.save(); ctx.beginPath(); ctx.rect(0, top, E.vw, bot - top); ctx.clip();
     const t = smooth(clamp((p - 0.42) / 0.04));
-    const n = 44, d = Math.max(9, Math.min(E.vw, E.vh) * 0.034);
+    const n = 44, d = Math.max(9, E.short * (E.mobile ? 0.05 : 0.034));
     const colX = E.vw / 2, y0 = E.vh * 0.14, y1 = E.vh * 0.86;
-    const gx = E.mobile ? E.vw * 0.34 : E.vw * 0.36, gy = E.vh * 0.42;
+    const gx = E.vw * 0.36, gy = E.vh * (E.mobile ? 0.38 : 0.42);
     for (let k = 0; k < n; k++) {
       const empty = k === 43;
       const sx = colX + (k % 2 ? 6 : -6), sy = lerp(y0, y1, k / (n - 1));
@@ -2525,7 +2548,7 @@ RIT.r4 = {
     const s = Math.max(40, 0.09 * cam.s);
     if (X < -s * 2 || X > E.vw + s * 2 || Y < -s * 2 || Y > E.vh + s * 2) return;
     applyScreen(ctx, base);
-    ctx.fillStyle = '#f6f1e6'; ctx.strokeStyle = inkA(1); ctx.lineWidth = Math.max(1, s * 0.02);
+    ctx.fillStyle = PAPER_CSS; ctx.strokeStyle = inkA(1); ctx.lineWidth = Math.max(1, s * 0.02);
     ctx.beginPath(); ctx.rect(X - s * 0.7, Y - s * 0.28, s * 1.4, s * 0.56); ctx.fill(); ctx.stroke();
     for (let q = 1; q < 4; q++) ln(ctx, X - s * 0.7, Y - s * 0.28 + q * s * 0.14, X + s * 0.7, Y - s * 0.28 + q * s * 0.14, 0.8, 0.25);
     if (!this.torn) { arc(ctx, X, Y, s * 0.2, 0, TAU, Math.max(2, s * 0.06), 1); }
@@ -2544,6 +2567,11 @@ RIT.r4 = {
     this.strands(ctx, cam, base, 1, false);
   },
   near(ctx, cam, base, p) { this.pot(ctx, cam, base, p); this.bundleDraw(ctx, cam, base); },
+  // 단4: 두 실 사이로 보이는 회벽의 결(접사에서 크게 드러난다)
+  far(ctx, cam, base) {
+    const c = clamp((Math.log(cam.s / E.s1) - Math.log(30)) / (Math.log(scaleOf('G') / E.s1) - Math.log(30)));
+    if (c > 0) plasterClose(ctx, base, 19, 0.09 * c);
+  },
   labels(p, cam) {
     const sp = 0.048 * cam.s;
     for (let k = 0; k < 16; k++) {
@@ -2636,13 +2664,15 @@ for (let n = 1; n <= 13; n++) {
     near(ctx, cam, base, p) {
       // 첫째 의식의 깔때기는 동문 곁에 놓인 채 원과 함께 물러나고, 다음 자리의 도설 칸이 펼쳐질 때 덮인다
       if (n === 1 && !S.sent) RIT.r1.near(ctx, cam, base, 1);
-      const t = clamp((p - 0.2) / 0.6);
+      // 근경의 먹통은 원 앞(가운데 조금 아래)을 가로지르며 잠깐 원을 가리고, p=0.5에 화면 가운데를 지난다
+      const t = clamp((p - 0.1) / 0.8);
       if (t <= 0 || t >= 1) return;
-      const x = lerp(-E.vw * 0.15, E.vw * 1.15, t), y = E.mobile ? E.vh * 0.5 : E.vh * 0.6;
+      const sz = Math.max(56, E.short * (E.mobile ? 0.18 : 0.11));
+      const x = lerp(-sz * 1.2, E.vw + sz * 1.2, t), y = cam.ay + E.D1 * (E.mobile ? 0.1 : 0.073);
       applyScreen(ctx, base);
-      withTool(ctx, x, y, 0, (c) => toolInkpot(c, Math.max(56, E.short * 0.11)));
+      withTool(ctx, x, y, 0, (c) => toolInkpot(c, sz));
       applyScreen(ctx, base);
-      threadClose(ctx, x - E.short * 0.05, y, -40, y + 10, 3, p * 30, false);
+      threadClose(ctx, x - sz * 0.5, y, -40, y + 10, Math.max(3, sz * 0.045), p * 30, false);
     },
     aria(p) { return `독백 ${n}. 원이 ${Math.round(90 * p)}° 돌았다.`; },
   };

@@ -1,6 +1,7 @@
 :root {
   --plaster: #f2ede3;
   --shade: #e4ddd0;
+  --paper: #fcfaf4;
   --ink: #27231f;
   --ink60: rgba(39, 35, 31, .6);
   --ink35: rgba(39, 35, 31, .35);
@@ -130,7 +131,7 @@ main { position: relative; z-index: 1; padding-top: 0; }
 /* 서막의 두루마리 */
 .scroll {
   position: absolute; left: 50%; top: 0; width: min(34em, calc(100vw - 32px)); margin-left: calc(min(34em, calc(100vw - 32px)) / -2);
-  padding: 1.2em 1.4em 2em; background: #f6f1e6; border-left: 1px solid var(--ink35); border-right: 1px solid var(--ink35);
+  padding: 1.2em 1.4em 2em; background: var(--paper); border-left: 1px solid var(--ink35); border-right: 1px solid var(--ink35);
   visibility: hidden; pointer-events: auto; transform-origin: 50% 0;
   background-image: repeating-linear-gradient(0deg, rgba(39, 35, 31, .03) 0 1px, transparent 1px 7px);
 }
